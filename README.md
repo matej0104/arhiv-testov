@@ -51,6 +51,8 @@ To datoteko lahko urejas rocno ali preko WordPress vticnika.
 
 - `sync-overleaf.yml` tece samo ob rocnem zagonu ali ko ga
   sprozi WordPress vticnik (`repository_dispatch`, event `sync-overleaf`).
+  Z `client_payload.project` (npr. `2026_27-G3A`) oziroma vnosom `project`
+  pri rocnem zagonu se sinhronizira in prevede samo ta razred.
 - Ce so se `.tex` datoteke spremenile, samodejno pozene `build-pdf.yml`.
 - `build-pdf.yml` prevede samo spremenjene datoteke (`--force` prevede vse).
 - WordPress se ne obvesca samodejno: vticnik prenese nove PDF-je sele,

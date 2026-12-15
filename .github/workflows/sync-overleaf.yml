@@ -2,8 +2,14 @@ name: Sync Overleaf
 
 on:
   workflow_dispatch:
+    inputs:
+      project:
+        description: "ID razreda iz config/projects.json, npr. 2026_27-G3A (prazno = vsi)"
+        type: string
+        default: ""
   # WordPress vticnik sprozi z: POST /repos/<owner>/<repo>/dispatches
-  # body: {"event_type": "sync-overleaf"}
+  # body: {"event_type": "sync-overleaf", "client_payload": {"project": "2026_27-G3A"}}
+  # Brez "project" se sinhronizirajo vsi razredi.
   repository_dispatch:
     types: [sync-overleaf]
 
@@ -19,6 +25,7 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       changed: ${{ steps.commit.outputs.changed }}
+      only: ${{ steps.target.outputs.only }}
 
     steps:
       - name: Checkout
@@ -31,18 +38,42 @@ jobs:
         with:
           python-version: "3.12"
 
+      # Kateri razred? Iz WordPressa (client_payload.project) ali iz rocnega
+      # zagona (inputs.project). Prazno = vsi razredi.
+      - name: Determine project
+        id: target
+        env:
+          PROJECT: ${{ github.event.client_payload.project || inputs.project || '' }}
+        run: |
+          echo "project=$PROJECT" >> "$GITHUB_OUTPUT"
+          if [ -z "$PROJECT" ]; then
+            echo "Sinhroniziram vse razrede."
+            echo "only=" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          only=$(python scripts/sync_overleaf.py --print-path "$PROJECT") || exit 1
+          echo "Sinhroniziram razred $PROJECT ($only)."
+          echo "only=$only" >> "$GITHUB_OUTPUT"
+
       - name: Sync projects from Overleaf
         env:
           OVERLEAF_TOKEN: ${{ secrets.OVERLEAF_TOKEN }}
+          PROJECT: ${{ steps.target.outputs.project }}
         run: |
           if [ -z "$OVERLEAF_TOKEN" ]; then
             echo "::error title=Manjka OVERLEAF_TOKEN::V GitHubu dodaj repository secret OVERLEAF_TOKEN (Settings -> Secrets and variables -> Actions). Token ustvaris v Overleafu: Account Settings -> Git Integration."
             exit 1
           fi
-          python scripts/sync_overleaf.py
+          if [ -n "$PROJECT" ]; then
+            python scripts/sync_overleaf.py --only "$PROJECT"
+          else
+            python scripts/sync_overleaf.py
+          fi
 
       - name: Commit source files
         id: commit
+        env:
+          PROJECT: ${{ steps.target.outputs.project }}
         run: |
           set -u
 
@@ -65,7 +96,7 @@ jobs:
             exit 0
           fi
 
-          git commit -m "Sync from Overleaf"
+          git commit -m "Sync from Overleaf${PROJECT:+ ($PROJECT)}"
           echo "changed=true" >> "$GITHUB_OUTPUT"
 
           for attempt in 1 2 3 4 5; do
@@ -84,4 +115,6 @@ jobs:
     needs: sync
     if: ${{ needs.sync.outputs.changed == 'true' }}
     uses: ./.github/workflows/build-pdf.yml
+    with:
+      only: ${{ needs.sync.outputs.only }}
     secrets: inherit

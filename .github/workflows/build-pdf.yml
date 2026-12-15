@@ -16,11 +16,18 @@ on:
         description: "Prevedi vse, tudi ze aktualne PDF-je"
         type: boolean
         default: false
+      only:
+        description: "Samo en razred, npr. 2026_27/G3A (prazno = vsi)"
+        type: string
+        default: ""
   workflow_call:
     inputs:
       force:
         type: boolean
         default: false
+      only:
+        type: string
+        default: ""
 
 permissions:
   contents: write
@@ -65,9 +72,16 @@ jobs:
             latexmk \
             ghostscript
 
-      - name: Compile all TEX files
+      - name: Compile TEX files
+        env:
+          FORCE_FLAG: ${{ (inputs.force && '--force') || '' }}
+          ONLY: ${{ inputs.only }}
         run: |
-          python scripts/build_project.py ${{ (inputs.force && '--force') || '' }}
+          if [ -n "$ONLY" ]; then
+            python scripts/build_project.py $FORCE_FLAG --only "$ONLY"
+          else
+            python scripts/build_project.py $FORCE_FLAG
+          fi
 
       - name: Generate index.json
         run: python scripts/generate_index.py
@@ -80,6 +94,7 @@ jobs:
       - name: Commit PDFs and index
         env:
           FORCE_FLAG: ${{ (inputs.force && '--force') || '' }}
+          ONLY: ${{ inputs.only }}
         run: |
           set -u
 
@@ -112,7 +127,11 @@ jobs:
             sleep $((attempt * 5))
             git fetch -q origin "$GITHUB_REF_NAME"
             git reset -q --hard "origin/$GITHUB_REF_NAME"
-            python scripts/build_project.py $FORCE_FLAG
+            if [ -n "$ONLY" ]; then
+              python scripts/build_project.py $FORCE_FLAG --only "$ONLY"
+            else
+              python scripts/build_project.py $FORCE_FLAG
+            fi
             python scripts/generate_index.py
           done
 

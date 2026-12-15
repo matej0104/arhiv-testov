@@ -206,7 +206,26 @@ def main():
     parser.add_argument("--only", help="Sinhroniziraj samo projekt s tem 'id'.")
     parser.add_argument("--dry-run", action="store_true", help="Samo izpisi, ne zapisuj.")
     parser.add_argument("--config", default=str(CONFIG_PATH), help="Pot do projects.json.")
+    parser.add_argument(
+        "--print-path",
+        metavar="ID",
+        help="Samo izpisi mapo razreda (<leto>/<razred>) za projekt s tem 'id' in koncaj.",
+    )
     args = parser.parse_args()
+
+    if args.print_path:
+        config = json.loads(Path(args.config).read_text(encoding="utf-8"))
+        for p in config.get("projects", []):
+            if p.get("id") == args.print_path:
+                year, klass = p.get("school_year"), p.get("class")
+                ok = re.compile(r"^[A-Za-z0-9_.-]+$")
+                if not (year and klass and ok.match(year) and ok.match(klass)):
+                    log(f"NAPAKA: neveljavno leto/razred za {args.print_path!r}.")
+                    return 1
+                print(f"{year}/{klass}")
+                return 0
+        log(f"NAPAKA: projekt z id={args.print_path!r} ne obstaja.")
+        return 1
 
     token = os.environ.get("OVERLEAF_TOKEN", "").strip()
     if not token and not args.dry_run:
