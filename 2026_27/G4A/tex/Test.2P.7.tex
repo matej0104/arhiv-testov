@@ -1,0 +1,410 @@
+\PassOptionsToPackage{usenames,dvipsnames}{xcolor}
+\documentclass[a4paper,12pt]{letter}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[english,slovene]{babel}
+\usepackage[tikz]{bclogo}
+\usepackage{qrcode,marvosym}
+\usepackage{pgf,tikz,pgfplots}
+\pgfplotsset{compat=1.14}
+\usepackage{mathrsfs}
+\usetikzlibrary{arrows}
+\usepackage{graphicx}
+\newcommand{\ds}{\displaystyle}
+\usepackage{fancybox}
+\usepackage{amsfonts}
+\usepackage{amsmath}
+\usepackage{wallpaper}
+\usepackage{hyperref}
+\usepackage{array}
+\newcolumntype{M}[1]{>{\centering\arraybackslash}m{#1}}
+\newcolumntype{N}{@{}m{0pt}@{}}
+\usepackage{fancyhdr,enumerate}
+\newcommand{\ora}{\overrightarrow}
+\renewcommand{\headrulewidth}{3pt}
+\renewcommand{\headrule}{\hbox to\headwidth{%
+  \color{gray}\leaders\hrule height \headrulewidth\hfill}}
+\renewcommand{\footrulewidth}{2pt}
+\renewcommand{\footrule}{\hbox to\headwidth{%
+  \color{brown}\leaders\hrule height \footrulewidth\hfill}}
+\usepackage{gensymb}
+\usepackage{amssymb}
+  \textwidth 20 true cm
+  \oddsidemargin -2 true cm
+  \evensidemargin -2 true cm
+  \topmargin -3.5 true cm
+  \textheight 27.5 true cm
+  \linespread{1.2}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\footrulewidth}{1.9pt}
+\definecolor{qqwuqq}{rgb}{1,0,0}
+\definecolor{qqqqff}{rgb}{0,0,1}
+\definecolor{qqffqq}{rgb}{0,1,0}
+\definecolor{ffqqqq}{rgb}{1,0,0}
+\definecolor{zzuxux}{rgb}{0,0,0}
+\usepackage{mdframed}
+\usepackage{multicol}
+\definecolor{bgblue}{RGB}{0,0,253}
+\usepackage{eurosym}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newcounter{tocke}
+\setcounter{tocke}{0}
+\usepackage{tikz-3dplot}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\mdfdefinestyle{theoremstyle}{%
+linecolor=brown!40,linewidth=1pt,%
+frametitlerule=true,%
+frametitlebackgroundcolor=brown!50,
+innertopmargin=\topskip,
+}
+\mdfdefinestyle{theoremstyle1}{%
+linecolor=brown,middlelinewidth=1pt,%
+frametitlerule=true,%
+apptotikzsetting={\tikzset{mdfframetitlebackground/.append style={%
+shade,left color=black!40, right color=gray!10},
+mdfbackground/.append style={
+top color=white!100!white,
+bottom color=black!5
+},
+}},
+frametitlerulecolor=gray,
+frametitlerulewidth=2pt,
+innertopmargin=\topskip,
+innerbottommargin=\topskip,
+}
+\mdtheorem[style=theoremstyle1]{naloga}{Naloga}
+\mdtheorem[style=theoremstyle]{resitev}{Analiza Naloge}
+\mdtheorem[style=theoremstyle]{kriterij}{\v{S}tevilo dose\v{z}enih to\v{c}k na testu}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\usepackage[table]{xcolor}
+\usepackage[printwatermark]{xwatermark}
+\newwatermark[allpages,color=brown!2,angle=45,scale=5,
+xpos=-5,ypos=0]{matej.info}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{document}
+\pagestyle{fancy}
+\renewcommand\headrulewidth{0pt}
+\lhead{}\chead{}\rhead{}
+\rfoot{\vspace*{-2\baselineskip}}
+\renewcommand{\vec}{\overrightarrow}
+%%%%%%%%%%%%%%%%%%%% podatki testa -- tu spreminjaj
+\def\programletnik{Gim - 4}
+\def\naslov{Test preverjanja - }
+\def\sklop{Zaporedja in vrste}
+%%%%%%%%%%%%%%%%%%%% tocke po nalogah
+\def\tockeA{2+2+2+2}
+\def\tockeB{3+1+3}
+\def\tockeC{4}
+\def\tockeD{2+2}
+\def\tockeE{2+2+2}
+\def\tockeF{2+2}
+\def\tockeG{2+2+2}
+%%%%%%%%%%%%%%%%%%%%
+\begin{minipage}{20cm}
+\begin{bclogo}[couleur=brown!30,
+  arrondi=0,ombre=true, couleurOmbre=gray!50,
+logo =\bcplume,
+  noborder=true]
+{\textrm{{\Large{\naslov \sklop} \Huge{}
+\large{} \hfill \small{verzija 2.7 P} \quad \large{$\programletnik$}}}}
+\end{bclogo}
+\end{minipage}
+\begin{minipage}{20cm}
+\begin{bclogo}[couleur=brown!30,
+  arrondi=0,ombre=true, couleurOmbre=gray!50,
+logo =\bcplume,
+  noborder=true]
+{\textrm{{\raisebox{-0.3cm}{\large{Ime in Priimek: \rule{10cm}{0.1mm}} \Huge{}
+\large{} \hfill $ $}}}}
+\end{bclogo}
+\end{minipage}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% (po zgledu 1d, 1e, 1h)
+\begin{naloga}[\hfill $\tockeA$] \addtocounter{tocke}{\numexpr\tockeA\relax}
+Izra\v{c}unaj limite:
+\begin{enumerate}[a)]
+\item $\ds\lim_{n\to\infty}\frac{2n^3-5n+3}{5n^4+1}$
+\item $\ds\lim_{n\to\infty}\sqrt{\frac{9n^2-2n+1}{4n^2+n+5}}$
+\item $\ds\lim_{n\to\infty}\frac{7^n+3^{2n+1}}{2+5\cdot9^n}$
+\item $\ds\lim_{n\to\infty}\left(\frac{2n+3}{2n}\right)^{3n}$
+\end{enumerate}
+\end{naloga}\newpage
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% (po zgledu 2)
+\begin{naloga}[\hfill $\tockeB$] \addtocounter{tocke}{\numexpr\tockeB\relax}
+Dano je zaporedje $a_n=\dfrac{6n-1}{3n+2}$.
+\begin{enumerate}[a)]
+\item Poka\v{z}i, da je zaporedje nara\v{s}\v{c}ajo\v{c}e in navzgor omejeno.
+\item Nari\v{s}i graf zaporedja (prvih nekaj \v{c}lenov).
+\item Izra\v{c}unaj limito in ugotovi, od katerega \v{c}lena naprej se \v{c}leni od limite razlikujejo za manj kot $\dfrac{1}{200}$.
+\end{enumerate}
+\end{naloga}\newpage
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% (po zgledu 17g, 17h)
+\begin{naloga}[\hfill $\tockeC$] \addtocounter{tocke}{\numexpr\tockeC\relax}
+Vsota prvih $n$ \v{c}lenov aritmeti\v{c}nega zaporedja, v kateri je prvi \v{c}len enak $-\dfrac{13}{6}$, zadnji \v{c}len v vsoti pa $\dfrac{19}{6}$, je $\dfrac92$. Izra\v{c}unaj splo\v{s}ni \v{c}len aritmeti\v{c}nega zaporedja.
+\end{naloga}\newpage
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% (po zgledu 9b)
+\begin{naloga}[\hfill $\tockeD$] \addtocounter{tocke}{\numexpr\tockeD\relax}
+\v{S}tevila $x^2$, $4x+2$, $16$ so zaporedni \v{c}leni aritmeti\v{c}nega zaporedja.
+\begin{enumerate}[a)]
+\item Dolo\v{c}i $x$ in zapi\v{s}i \v{c}lene zaporedja.
+\item Izra\v{c}unaj vsoto prvih $25$ \v{c}lenov zaporedja.
+\end{enumerate}
+\end{naloga}\newpage
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% (po zgledu 15)
+\begin{naloga}[\hfill $\tockeE$] \addtocounter{tocke}{\numexpr\tockeE\relax}
+Vsota prvih treh \v{c}lenov aritmeti\v{c}nega zaporedja je enaka $228$. Prvi \v{c}len zaporedja je enak $70$.
+\begin{enumerate}[a)]
+\item Izra\v{c}unaj splo\v{s}ni \v{c}len.
+\item Med prvi in tretji \v{c}len zaporedja vrinemo $11$ \v{c}lenov, tako da dobimo novo aritmeti\v{c}no zaporedje. Dolo\v{c}i diferenco novega zaporedja.
+\item Izra\v{c}unaj vsoto vseh vrinjenih \v{c}lenov.
+\end{enumerate}
+\end{naloga}\newpage
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% (po zgledu 22c, 43a)
+\begin{naloga}[\hfill $\tockeF$] \addtocounter{tocke}{\numexpr\tockeF\relax}
+Izra\v{c}unaj vsoto vrste:
+\begin{enumerate}[a)]
+\item $\ds\sum_{n=1}^{\infty}5\cdot\left(\frac34\right)^n$
+\item $432-144+48-16+\dots$
+\end{enumerate}
+\end{naloga}\newpage
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% (po zgledu 48)
+\begin{naloga}[\hfill $\tockeG$] \addtocounter{tocke}{\numexpr\tockeG\relax}
+Glavnica $2400$ \euro{} se obrestuje z letno obrestno mero $4\,\%$. Koliko zna\v{s}ajo obresti, \v{c}e je:
+\begin{enumerate}[a)]
+\item obrestovanje navadno in je \v{c}as var\v{c}evanja $7$ mesecev,
+\item obrestovanje konformno in je \v{c}as var\v{c}evanja $9$ mesecev,
+\item obrestovanje relativno (mese\v{c}na kapitalizacija) in je \v{c}as var\v{c}evanja $10$ mesecev?
+\end{enumerate}
+\end{naloga}
+
+
+
+\end{document}
+
+\vfill
+\begin{kriterij*} \begin{center} \renewcommand{\arraystretch}{2.5}
+\begin{tabular}{|>{\columncolor{gray!20}}c||c|c|c|c|c||c|c|c|} \hline Odstotki &$[0,45)$ & $[45,60)$ & $[60,75)$ & $[75,90)$ & $[90,100]$& \v{S}t. mo\v{z}nih to\v{c}k& Dose\v{z}ene to\v{c}ke & OCENA \\ \hline Ocena & 1 & 2 & 3 & 4 & 5 &\cellcolor{gray!20} $\thetocke$&\cellcolor{gray!20} \phantom{ocena} & \cellcolor{gray!20} \phantom{a} \\ \hline \end{tabular} \end{center} \vspace{0.3cm}  \end{kriterij*}
+
+
+\newpage
+\textsc{\Large Re\v{s}itve s postopki}
+\vspace{0.4cm}
+
+%%%%%%%%%%%%%%%%%%%% pregled rezultatov
+\begin{center}
+\small
+\renewcommand{\arraystretch}{2.1}
+\begin{tabular}{|>{\columncolor{gray!20}}c|c|c|c|c|}
+\hline
+\textbf{Naloga}\textbf{Naloga} & \textbf{a)} & \textbf{b)} & \textbf{c)} & \textbf{d)} \\ \hline
+\textbf{1} & $0$ & $\frac32$ & $\frac35$ & $e^{\frac92}\approx90{,}02$ \\ \hline
+\textbf{2} & nara\v{s}\v{c}a, $1\le a_n<2$ & graf & $\lim a_n=2$, od $333.$ \v{c}lena & -- \\ \hline
+\textbf{3} & $n=9$, $d=\frac23$, $a_n=\frac{4n-17}{6}$ & -- & -- & -- \\ \hline
+\textbf{4} & \begin{tabular}{@{}c@{}}$x=2$: $4,10,16$\\ $x=6$: $36,26,16$\end{tabular} & \begin{tabular}{@{}c@{}}$s_{25}=1900$\\ $s_{25}=-2100$\end{tabular} & -- & -- \\ \hline
+\textbf{5} & $a_n=6n+64$ & $d'=1$ & $836$ & -- \\ \hline
+\textbf{6} & $15$ & $324$ & -- & -- \\ \hline
+\textbf{7} & $o=56{,}00$ \euro & $o\approx71{,}65$ \euro & $o\approx81{,}21$ \euro & -- \\ \hline
+\end{tabular}
+\end{center}
+\vspace{0.2cm}
+
+%%%%%%%%%%%%%%%%%%%% naloga 1
+\begin{resitev}[-- limite zaporedij]
+\textbf{a)} Deljenje z $n^4$ (stopnja \v{s}tevca je manj\v{s}a od stopnje imenovalca):
+\[
+\lim_{n\to\infty}\frac{2n^3-5n+3}{5n^4+1}=\lim_{n\to\infty}\frac{\frac2n-\frac{5}{n^3}+\frac{3}{n^4}}{5+\frac{1}{n^4}}=\frac{0}{5}=0.
+\]
+\[
+\boxed{0}
+\]
+
+\textbf{b)} Limito izra\v{c}unamo pod korenom (deljenje z $n^2$):
+\[
+\lim_{n\to\infty}\sqrt{\frac{9n^2-2n+1}{4n^2+n+5}}=\sqrt{\lim_{n\to\infty}\frac{9-\frac2n+\frac{1}{n^2}}{4+\frac1n+\frac{5}{n^2}}}=\sqrt{\frac94}=\frac32.
+\]
+\[
+\boxed{\frac32}
+\]
+
+\textbf{c)} $3^{2n+1}=3\cdot9^n$. Deljenje z $9^n$:
+\[
+\lim_{n\to\infty}\frac{7^n+3\cdot9^n}{2+5\cdot9^n}=\lim_{n\to\infty}\frac{\left(\frac79\right)^n+3}{\frac{2}{9^n}+5}=\frac{0+3}{0+5}=\frac35.
+\]
+\[
+\boxed{\frac35}
+\]
+
+\textbf{d)} Uporabimo $\ds\lim_{n\to\infty}\left(1+\frac{a}{n}\right)^{n}=e^a$:
+\[
+\lim_{n\to\infty}\left(\frac{2n+3}{2n}\right)^{3n}=\lim_{n\to\infty}\left[\left(1+\frac{\frac32}{n}\right)^{n}\right]^{3}=\left(e^{\frac32}\right)^3=e^{\frac92}.
+\]
+\[
+\boxed{e^{\frac92}\approx90{,}02}
+\]
+\end{resitev}
+
+\newpage
+%%%%%%%%%%%%%%%%%%%% naloga 2
+\begin{resitev}[-- monotonost, omejenost, limita in $\varepsilon$-okolica]
+\textbf{a)} Razlika zaporednih \v{c}lenov:
+\[
+a_{n+1}-a_n=\frac{6n+5}{3n+5}-\frac{6n-1}{3n+2}=\frac{(6n+5)(3n+2)-(6n-1)(3n+5)}{(3n+5)(3n+2)}=\frac{15}{(3n+5)(3n+2)}>0.
+\]
+Zaporedje je \textbf{strogo nara\v{s}\v{c}ajo\v{c}e}. Zapi\v{s}emo $a_n=\dfrac{2(3n+2)-5}{3n+2}=2-\dfrac{5}{3n+2}<2$, zato je navzgor omejeno z $2$; najmanj\v{s}i \v{c}len je $a_1=1$.
+\[
+\boxed{\text{zaporedje nara\v{s}\v{c}a, } 1\le a_n<2\ \text{(omejeno)}}
+\]
+
+\textbf{b)} Nekaj \v{c}lenov: $a_1=1$, $a_2=\frac{11}{8}=1{,}375$, $a_3=\frac{17}{11}\approx1{,}55$, $a_4=\frac{23}{14}\approx1{,}64$, $a_5=\frac{29}{17}\approx1{,}71$. To\v{c}ke $(n,a_n)$ le\v{z}ijo pod premico $y=2$ in se ji pribli\v{z}ujejo.
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\draw[->] (0,0) -- (9,0) node[right] {$n$};
+\draw[->] (0,0) -- (0,4.6) node[above] {$a_n$};
+\foreach \y/\l in {2/1,4/2} \draw (0.1,\y) -- (-0.1,\y) node[left] {$\l$};
+\foreach \x in {1,...,8} \draw (\x,0.1) -- (\x,-0.1) node[below] {\small $\x$};
+\draw[dashed,red] (0,4) -- (9,4) node[right] {$y=2$};
+\foreach \x in {1,...,8} \fill[blue] (\x,{2*(6*\x-1)/(3*\x+2)}) circle (2pt);
+\end{tikzpicture}
+\end{center}
+
+\textbf{c)} Ker gre $\frac{5}{3n+2}\to0$, je $\lim a_n=2$. Pogoj $|a_n-2|<\frac{1}{200}$:
+\[
+\frac{5}{3n+2}<\frac{1}{200}\ \Rightarrow\ 3n+2>1000\ \Rightarrow\ n>332{,}\overline{6}\ \Rightarrow\ n\ge333.
+\]
+\[
+\boxed{\lim_{n\to\infty}a_n=2,\quad \text{od } 333.\ \text{\v{c}lena naprej}}
+\]
+\end{resitev}
+
+\newpage
+%%%%%%%%%%%%%%%%%%%% naloga 3
+\begin{resitev}[-- vsota aritmeti\v{c}nega zaporedja]
+$a_1=-\frac{13}{6}$, $a_n=\frac{19}{6}$, $s_n=\frac92$.
+
+Iz formule za vsoto dolo\v{c}imo \v{s}tevilo \v{c}lenov:
+\[
+s_n=\frac n2\,(a_1+a_n)=\frac n2\left(-\frac{13}{6}+\frac{19}{6}\right)=\frac n2\ \Rightarrow\ \frac n2=\frac92\ \Rightarrow\ n=9.
+\]
+Diferenca iz $a_9=a_1+8d$:
+\[
+\frac{19}{6}=-\frac{13}{6}+8d\ \Rightarrow\ 8d=\frac{32}{6}\ \Rightarrow\ d=\frac23.
+\]
+Splo\v{s}ni \v{c}len:
+\[
+a_n=a_1+(n-1)d=-\frac{13}{6}+\frac23(n-1)=\frac{4n-17}{6}.
+\]
+\[
+\boxed{a_n=\frac{4n-17}{6}}
+\]
+\end{resitev}
+
+\newpage
+%%%%%%%%%%%%%%%%%%%% naloga 4
+\begin{resitev}[-- aritmeti\v{c}no zaporedje s parametrom]
+\textbf{a)} Za tri zaporedne \v{c}lene aritmeti\v{c}nega zaporedja velja $2a_2=a_1+a_3$:
+\[
+2(4x+2)=x^2+16\ \Rightarrow\ x^2-8x+12=0\ \Rightarrow\ (x-2)(x-6)=0.
+\]
+\begin{itemize}
+\item $x=2$: \v{c}leni $4,\ 10,\ 16$, $d=6$,
+\item $x=6$: \v{c}leni $36,\ 26,\ 16$, $d=-10$.
+\end{itemize}
+\[
+\boxed{x_1=2\ (4,10,16),\qquad x_2=6\ (36,26,16)}
+\]
+
+\textbf{b)} $s_n=\dfrac n2\big(2a_1+(n-1)d\big)$:
+\[
+x=2:\ s_{25}=\frac{25}{2}(8+24\cdot6)=1900,\qquad x=6:\ s_{25}=\frac{25}{2}\big(72+24\cdot(-10)\big)=-2100.
+\]
+\[
+\boxed{s_{25}=1900\ \ \text{oz.}\ \ s_{25}=-2100}
+\]
+\end{resitev}
+
+\newpage
+%%%%%%%%%%%%%%%%%%%% naloga 5
+\begin{resitev}[-- aritmeti\v{c}no zaporedje, vrivanje \v{c}lenov]
+\textbf{a)} $a_1+a_2+a_3=3a_2=228\Rightarrow a_2=76$, zato $d=a_2-a_1=6$.
+\[
+\boxed{a_n=70+(n-1)\cdot6=6n+64}
+\]
+
+\textbf{b)} $a_3=82$. Novo zaporedje ima $11+2=13$ \v{c}lenov, prvi je $70$, trinajsti $82$:
+\[
+82=70+12d'\ \Rightarrow\ d'=1.
+\]
+\[
+\boxed{d'=1\quad(70,71,72,\dots,82)}
+\]
+
+\textbf{c)} Vrinjeni \v{c}leni so $71,72,\dots,81$:
+\[
+s=\frac{11}{2}(71+81)=836.
+\]
+\[
+\boxed{836}
+\]
+\end{resitev}
+
+\newpage
+%%%%%%%%%%%%%%%%%%%% naloga 6
+\begin{resitev}[-- vsota geometrijske vrste]
+Geometrijska vrsta konvergira za $|q|<1$, njena vsota je $s=\dfrac{a_1}{1-q}$.
+
+\textbf{a)} $a_1=5\cdot\frac34=\frac{15}{4}$, $q=\frac34$:
+\[
+s=\frac{\frac{15}{4}}{1-\frac34}=\frac{\frac{15}{4}}{\frac14}=15.
+\]
+\[
+\boxed{15}
+\]
+
+\textbf{b)} $a_1=432$, $q=-\frac{144}{432}=-\frac13$:
+\[
+s=\frac{432}{1+\frac13}=\frac{432}{\frac43}=324.
+\]
+\[
+\boxed{324}
+\]
+\end{resitev}
+
+\newpage
+%%%%%%%%%%%%%%%%%%%% naloga 7
+\begin{resitev}[-- obrestni ra\v{c}un]
+$G_0=2400$ \euro, $p=4\,\%$, $r=1{,}04$.
+
+\textbf{a)} Navadno obrestovanje, $m=7$ mesecev:
+\[
+o=\frac{G_0\cdot p\cdot m}{100\cdot12}=\frac{2400\cdot4\cdot7}{1200}=56\ \text{\euro}.
+\]
+\[
+\boxed{o=56{,}00\ \text{\euro}}
+\]
+
+\textbf{b)} Konformno obrestovanje, $m=9$ mesecev ($r_m=\sqrt[12]{1{,}04}$):
+\[
+G_9=2400\cdot1{,}04^{\frac{9}{12}}\approx2471{,}65\ \text{\euro},\qquad o=G_9-G_0\approx71{,}65\ \text{\euro}.
+\]
+\[
+\boxed{o\approx71{,}65\ \text{\euro}}
+\]
+
+\textbf{c)} Relativno obrestovanje: mese\v{c}na mera $\frac{4}{12}\,\%$, $r_m=1+\frac{0{,}04}{12}$, $m=10$:
+\[
+G_{10}=2400\cdot\left(1+\frac{0{,}04}{12}\right)^{10}\approx2481{,}21\ \text{\euro},\qquad o\approx81{,}21\ \text{\euro}.
+\]
+\[
+\boxed{o\approx81{,}21\ \text{\euro}}
+\]
+\end{resitev}
+
+\end{document}

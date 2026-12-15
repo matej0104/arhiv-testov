@@ -1,0 +1,272 @@
+\PassOptionsToPackage{usenames,dvipsnames}{xcolor}
+\documentclass[a4paper,12pt]{letter}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[english,slovene]{babel}
+\usepackage[tikz]{bclogo}
+\usepackage{qrcode,marvosym}
+\usepackage{pgf,tikz,pgfplots}
+\pgfplotsset{compat=1.14}
+\usepackage{mathrsfs}
+\usetikzlibrary{arrows}
+\usepackage{graphicx}
+\newcommand{\ds}{\displaystyle}
+\usepackage{fancybox}
+\usepackage{amsfonts}
+\usepackage{amsmath}
+\usepackage{wallpaper}
+\usepackage{hyperref}
+\usepackage{array}
+\newcolumntype{M}[1]{>{\centering\arraybackslash}m{#1}}
+\newcolumntype{N}{@{}m{0pt}@{}}
+\usepackage{fancyhdr,enumerate}
+\newcommand{\ora}{\overrightarrow}
+\renewcommand{\headrulewidth}{3pt}
+\renewcommand{\headrule}{\hbox to\headwidth{%
+  \color{gray}\leaders\hrule height \headrulewidth\hfill}}
+\renewcommand{\footrulewidth}{2pt}
+\renewcommand{\footrule}{\hbox to\headwidth{%
+  \color{brown}\leaders\hrule height \footrulewidth\hfill}}
+\usepackage{gensymb}
+\usepackage{amssymb}
+  \textwidth 20 true cm
+  \oddsidemargin -2 true cm
+  \evensidemargin -2 true cm
+  \topmargin -3.5 true cm
+  \textheight 27.5 true cm
+  \linespread{1.2}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\footrulewidth}{1.9pt}
+\definecolor{qqwuqq}{rgb}{1,0,0}
+\definecolor{qqqqff}{rgb}{0,0,1}
+\definecolor{qqffqq}{rgb}{0,1,0}
+\definecolor{ffqqqq}{rgb}{1,0,0}
+\definecolor{zzuxux}{rgb}{0,0,0}
+\definecolor{zelena}{rgb}{0,0.55,0}
+\usepackage{mdframed}
+\usepackage{multicol}
+\definecolor{bgblue}{RGB}{0,0,253}
+\usepackage{eurosym}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newcounter{tocke}
+\setcounter{tocke}{0}
+\usepackage{tikz-3dplot}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% koordinatni sistem: \ks{xmin}{xmax}{ymin}{ymax}
+\newcommand{\ks}[4]{%
+\draw[very thin,gray!35] (#1,#3) grid (#2,#4);
+\draw[->,thick] (#1-0.4,0) -- (#2+0.7,0) node[below left] {$x$};
+\draw[->,thick] (0,#3-0.4) -- (0,#4+0.7) node[below left] {$y$};
+\foreach \i in {#1,...,#2} {\ifnum\i=0\else
+  \draw (\i,0.12) -- (\i,-0.12) node[below] {\tiny $\i$};\fi}
+\foreach \i in {#3,...,#4} {\ifnum\i=0\else
+  \draw (0.12,\i) -- (-0.12,\i) node[left] {\tiny $\i$};\fi}
+}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\mdfdefinestyle{theoremstyle}{%
+linecolor=brown!40,linewidth=1pt,%
+frametitlerule=true,%
+frametitlebackgroundcolor=brown!50,
+innertopmargin=\topskip,
+}
+\mdfdefinestyle{theoremstyle1}{%
+linecolor=brown,middlelinewidth=1pt,%
+frametitlerule=true,%
+apptotikzsetting={\tikzset{mdfframetitlebackground/.append style={%
+shade,left color=black!40, right color=gray!10},
+mdfbackground/.append style={
+top color=white!100!white,
+bottom color=black!5
+},
+}},
+frametitlerulecolor=gray,
+frametitlerulewidth=2pt,
+innertopmargin=\topskip,
+innerbottommargin=\topskip,
+}
+\mdtheorem[style=theoremstyle1]{naloga}{Naloga}
+\mdtheorem[style=theoremstyle]{resitev}{Analiza Naloge}
+\mdtheorem[style=theoremstyle]{kriterij}{\v{S}tevilo dose\v{z}enih to\v{c}k na testu}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\usepackage[table]{xcolor}
+\usepackage[printwatermark]{xwatermark}
+\newwatermark[allpages,color=brown!2,angle=45,scale=5,
+xpos=-5,ypos=0]{matej.info}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{document}
+\pagestyle{fancy}
+\renewcommand\headrulewidth{0pt}
+\lhead{}\chead{}\rhead{}
+\rfoot{\vspace*{-2\baselineskip}}
+\renewcommand{\vec}{\overrightarrow}
+%%%%%%%%%%%%%%%%%%%% podatki testa -- tu spreminjaj
+\def\programletnik{\text{SSI - 2}}
+\def\naslov{Test 1.2 - }
+\def\sklop{Linearna funkcija in linearna ena\v{c}ba.}
+%%%%%%%%%%%%%%%%%%%% tocke po nalogah
+\def\tockeA{1+3+2+3}
+\def\tockeB{6+2+3+2}
+\def\tockeC{4+3}
+\def\tockeD{5}
+\def\tockeE{2+2+2}
+%%%%%%%%%%%%%%%%%%%%
+\begin{minipage}{20cm}
+\begin{bclogo}[couleur=brown!30,
+  arrondi=0,ombre=true, couleurOmbre=gray!50,
+logo =\bcplume,
+  noborder=true]
+{\textrm{{\Large{\naslov \sklop} \Huge{}
+\large{} \hfill $\programletnik$}}}
+\end{bclogo}
+\end{minipage}
+\begin{minipage}{20cm}
+\begin{bclogo}[couleur=brown!30,
+  arrondi=0,ombre=true, couleurOmbre=gray!50,
+logo =\bcplume,
+  noborder=true]
+{\textrm{{\raisebox{-0.3cm}{\large{Ime in Priimek: \rule{10cm}{0.1mm}} \Huge{}
+\large{} \hfill $ $}}}}
+\end{bclogo}
+\end{minipage}
+
+%%%%%%%%%%%%%%%%%%%% NALOGA 1
+\begin{naloga}[\hfill $\tockeA$] \addtocounter{tocke}{\numexpr\tockeA\relax}
+\begin{minipage}[t]{9.5cm}
+V koordinatnem sistemu sta vrisani to\v{c}ki $A$ in $B$.
+\begin{enumerate}[a)]
+\item Od\v{c}itaj koordinati to\v{c}k $A$ in $B$.
+\item Izra\v{c}unaj razdaljo $d(A,B)$.
+\item Izra\v{c}unaj koordinati razpolovi\v{s}\v{c}a $M$ daljice $AB$.
+\item Zapi\v{s}i ena\v{c}bo premice skozi to\v{c}ki $A$ in $B$.
+\end{enumerate}
+\end{minipage}
+\begin{minipage}[t]{5cm}
+\vspace{0pt}
+\begin{tikzpicture}[scale=0.65,>=stealth]
+\ks{-6}{6}{-6}{6}
+\fill[ffqqqq] (-4,-2) circle (5pt) node[below right] {$A$};
+\fill[ffqqqq] (4,4) circle (5pt) node[right] {$B$};
+\end{tikzpicture}
+\end{minipage}
+\end{naloga}
+\newpage
+
+
+%%%%%%%%%%%%%%%%%%%% NALOGA 2
+\begin{naloga}[\hfill $\tockeB$] \addtocounter{tocke}{\numexpr\tockeB\relax}
+\begin{minipage}[t]{11cm}
+Premica $p$ seka os $y$ v to\v{c}ki z ordinato $-4$, ni\v{c}lo ima v $x_0=2$.
+\begin{enumerate}[a)]
+\item Zapi\v{s}i ena\v{c}bo premice $p$ v eksplicitni, implicitni in segmentni obliki.
+\item Izra\v{c}unaj plo\v{s}\v{c}ino trikotnika, ki ga premica $p$ oklepa s koordinatnima osema.
+\item Izra\v{c}unaj prese\v{c}i\v{s}\v{c}e premice $p$ s premico $q:\ \displaystyle \frac{x}{6}+\frac{y}{4}=1$.
+\item Obe premici nari\v{s}i v koordinatni sistem.
+\end{enumerate}
+\end{minipage}
+\begin{minipage}[t]{6.5cm}
+\vspace{0pt}
+\begin{tikzpicture}[scale=0.7,>=stealth]
+\ks{-3}{7}{-6}{6}
+\end{tikzpicture}
+\end{minipage}
+\end{naloga}
+\newpage
+
+%%%%%%%%%%%%%%%%%%%% NALOGA 3
+\begin{naloga}[\hfill $\tockeC$] \addtocounter{tocke}{\numexpr\tockeC\relax}
+Zapi\v{s}i ena\v{c}bo vzporednice premici $p:\ 2x-5y+10=0$, ki poteka skozi to\v{c}ko $T(5,-2)$. Obema premicama izra\v{c}unaj ni\v{c}li.
+\end{naloga}
+
+\vspace{10cm}
+%%%%%%%%%%%%%%%%%%%% NALOGA 4
+\begin{naloga}[\hfill $\tockeE$] \addtocounter{tocke}{\numexpr\tockeE\relax}
+Iz bazena \v{c}rpamo vodo. Koli\v{c}ina vode v bazenu (v hektolitrih) se spreminja po predpisu $f(x)=-45x+1080$, kjer je $x$ \v{c}as v urah od za\v{c}etka \v{c}rpanja.
+\begin{enumerate}[a)]
+\item Koliko vode je v bazenu po $8$ urah?
+\item Kdaj bo v bazenu ostala \v{c}etrtina vode?
+\item Kdaj bo bazen prazen?
+\end{enumerate}
+\end{naloga}
+
+\newpage
+
+%%%%%%%%%%%%%%%%%%%% NALOGA 5
+\begin{naloga}[\hfill $\tockeD$] \addtocounter{tocke}{\numexpr\tockeD\relax}
+Dana je linearna funkcija $f(x)=ax+b$. Dolo\v{c}i $a$ in za\v{c}etno vrednost $b$ tako, da bo graf funkcije vzporeden premici $4x+2y-7=0$ in bo potekal skozi to\v{c}ko $A(3,-1)$.
+\end{naloga}
+
+\vfill
+\begin{kriterij*} \begin{center} \renewcommand{\arraystretch}{2.5}
+\begin{tabular}{|>{\columncolor{gray!20}}c||c|c|c|c|c||c|c|c|} \hline Odstotki &$[0,45)$ & $[45,60)$ & $[60,75)$ & $[75,90)$ & $[90,100]$& \v{S}t. mo\v{z}nih to\v{c}k& Dose\v{z}ene to\v{c}ke & OCENA \\ \hline Ocena & 1 & 2 & 3 & 4 & 5 &\cellcolor{gray!20} $\thetocke$&\cellcolor{gray!20} \phantom{ocena} & \cellcolor{gray!20} \phantom{a} \\ \hline \end{tabular} \end{center} \vspace{0.3cm}  \end{kriterij*}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newpage
+\textsc{\Large Re\v{s}itve s postopki -- skupina B}
+\vspace{0.5cm}
+
+\begin{resitev}[-- Razdalja, razpolovi\v{s}\v{c}e, premica skozi dve to\v{c}ki]
+\begin{minipage}{12cm}
+\begin{enumerate}[a)]
+\item $A(-4,-2)$, \ $B(4,4)$
+\item $\displaystyle d(A,B)=\sqrt{(x_2-x_1)^2+(y_2-y_1)^2}=\sqrt{8^2+6^2}=\sqrt{100}=10$
+\item $\displaystyle M\left(\frac{x_1+x_2}{2},\frac{y_1+y_2}{2}\right)=\left(\frac{-4+4}{2},\frac{-2+4}{2}\right)=(0,1)$
+\item $\displaystyle k=\frac{y_2-y_1}{x_2-x_1}=\frac{4-(-2)}{4-(-4)}=\frac{6}{8}=\frac34$;\quad $4=\tfrac34\cdot4+n\Rightarrow n=1$\\[1mm]
+$\displaystyle p:\ y=\tfrac34x+1\qquad(3x-4y+4=0)$
+\end{enumerate}
+\end{minipage}
+\hfill
+\begin{minipage}{5.5cm}
+\begin{tikzpicture}[scale=0.38,>=stealth]
+\ks{-6}{6}{-6}{6}
+\begin{scope}\clip (-6,-6) rectangle (6,6);
+\draw[very thick,qqqqff,domain=-6:6,samples=2] plot (\x,{3/4*\x+1});
+\end{scope}
+\fill[ffqqqq] (-4,-2) circle (5pt) node[below right] {$A$};
+\fill[ffqqqq] (4,4) circle (5pt) node[right] {$B$};
+\fill[zelena] (0,1) circle (5pt) node[right] {$M$};
+\end{tikzpicture}
+\end{minipage}
+\end{resitev}
+
+\begin{resitev}[-- Oblike ena\v{c}be, plo\v{s}\v{c}ina, prese\v{c}i\v{s}\v{c}e]
+\begin{minipage}{12cm}
+\begin{enumerate}[a)]
+\item $\displaystyle k=-\frac{n}{x_0}=-\frac{-4}{2}=2$:\quad $y=2x-4$;\quad $2x-y-4=0$;\\ $\dfrac{x}{2}+\dfrac{y}{-4}=1$
+\item $\displaystyle S=\frac{2\cdot4}{2}=4$
+\item $q:\ 2x+3y=12$; vstavimo $y=2x-4$: \ $2x+6x-12=12\Rightarrow x=3$, \ $y=2\cdot3-4=2$, \quad $P(3,2)$
+\item Glej sliko: \textcolor{qqqqff}{premica $p$}, \textcolor{ffqqqq}{premica $q$}.
+\end{enumerate}
+\end{minipage}
+\hfill
+\begin{minipage}{5.5cm}
+\begin{tikzpicture}[scale=0.38,>=stealth]
+\ks{-3}{7}{-6}{6}
+\begin{scope}\clip (-3,-6) rectangle (7,6);
+\draw[very thick,qqqqff,domain=-3:7,samples=2] plot (\x,{2*\x-4});
+\draw[very thick,ffqqqq,domain=-3:7,samples=2] plot (\x,{-2/3*\x+4});
+\end{scope}
+\fill (3,2) circle (5pt) node[right] {$P$};
+\end{tikzpicture}
+\end{minipage}
+\end{resitev}
+
+\begin{resitev}[-- Vzporednica in ni\v{c}li]
+Vzporednica ima enak normalni vektor: $2x-5y+c=0$. \ $T(5,-2)$: \ $10+10+c=0\Rightarrow c=-20$, \quad $p':\ 2x-5y-20=0$ \ $\big(y=\tfrac25x-4\big)$.\\
+Ni\v{c}li ($y=0$): \quad $p:\ 2x+10=0\Rightarrow x_0=-5$; \qquad $p':\ 2x-20=0\Rightarrow x_0=10$.
+\end{resitev}
+\begin{resitev}[-- \v{C}rpanje vode iz bazena]
+\begin{enumerate}[a)]
+\item $f(8)=-45\cdot8+1080=-360+1080=720$ \quad Po 8 urah je v bazenu $720\,\mathrm{hl}$ vode.
+\item Na za\v{c}etku je $f(0)=1080\,\mathrm{hl}$, \v{c}etrtina je $270\,\mathrm{hl}$: \ $-45x+1080=270\Rightarrow -45x=-810\Rightarrow x=18$ \quad Po $18$ urah.
+\item $-45x+1080=0\Rightarrow 45x=1080\Rightarrow x=24$ \quad Bazen bo prazen po $24$ urah.
+\end{enumerate}
+\end{resitev}
+\begin{resitev}[-- Vzporedni graf skozi dano to\v{c}ko]
+$2y=-4x+7\Rightarrow y=-2x+\tfrac72$, \ zato $a=-2$.\quad $A(3,-1)$: \ $-1=-2\cdot3+b=-6+b\Rightarrow b=5$.\\
+$f(x)=-2x+5$, \ za\v{c}etna vrednost $b=5$.
+\end{resitev}
+
+
+
+\end{document}

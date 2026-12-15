@@ -1,0 +1,339 @@
+\PassOptionsToPackage{usenames,dvipsnames}{xcolor}
+\documentclass[a4paper,12pt]{letter}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[english,slovene]{babel}
+\usepackage[tikz]{bclogo}
+\usepackage{qrcode,marvosym}
+\usepackage{pgf,tikz,pgfplots}
+\pgfplotsset{compat=1.14}
+\usepackage{mathrsfs}
+\usetikzlibrary{arrows,angles,quotes,calc}
+\usetikzlibrary{babel}
+\usepackage{graphicx}
+\newcommand{\ds}{\displaystyle}
+\usepackage{fancybox}
+\usepackage{amsfonts}
+\usepackage{amsmath}
+\usepackage{wallpaper}
+\usepackage{hyperref}
+\usepackage{array}
+\newcolumntype{M}[1]{>{\centering\arraybackslash}m{#1}}
+\newcolumntype{N}{@{}m{0pt}@{}}
+\usepackage{fancyhdr,enumerate}
+\newcommand{\ora}{\overrightarrow}
+\renewcommand{\headrulewidth}{3pt}
+\renewcommand{\headrule}{\hbox to\headwidth{%
+  \color{gray}\leaders\hrule height \headrulewidth\hfill}}
+\renewcommand{\footrulewidth}{2pt}
+\renewcommand{\footrule}{\hbox to\headwidth{%
+  \color{brown}\leaders\hrule height \footrulewidth\hfill}}
+\usepackage{gensymb}
+\usepackage{amssymb}
+  \textwidth 20 true cm
+  \oddsidemargin -2 true cm
+  \evensidemargin -2 true cm
+  \topmargin -3.5 true cm
+  \textheight 27.5 true cm
+  \linespread{1.2}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\footrulewidth}{1.9pt}
+\definecolor{qqwuqq}{rgb}{1,0,0}
+\definecolor{qqqqff}{rgb}{0,0,1}
+\definecolor{qqffqq}{rgb}{0,1,0}
+\definecolor{ffqqqq}{rgb}{1,0,0}
+\definecolor{zzuxux}{rgb}{0,0,0}
+\definecolor{zelena}{rgb}{0,0.55,0}
+\usepackage{mdframed}
+\usepackage{multicol}
+\definecolor{bgblue}{RGB}{0,0,253}
+\usepackage{eurosym}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newcounter{tocke}
+\setcounter{tocke}{0}
+\usepackage{tikz-3dplot}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% koordinatni sistem: \ks{xmin}{xmax}{ymin}{ymax}
+\newcommand{\ks}[4]{%
+\draw[very thin,gray!35] (#1,#3) grid (#2,#4);
+\draw[->,thick] (#1-0.4,0) -- (#2+0.7,0) node[below left] {$x$};
+\draw[->,thick] (0,#3-0.4) -- (0,#4+0.7) node[below left] {$y$};
+\foreach \i in {#1,...,#2} {\ifnum\i=0\else
+  \draw (\i,0.12) -- (\i,-0.12) node[below] {\tiny $\i$};\fi}
+\foreach \i in {#3,...,#4} {\ifnum\i=0\else
+  \draw (0.12,\i) -- (-0.12,\i) node[left] {\tiny $\i$};\fi}
+}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\mdfdefinestyle{theoremstyle}{%
+linecolor=brown!40,linewidth=1pt,%
+frametitlerule=true,%
+frametitlebackgroundcolor=brown!50,
+innertopmargin=\topskip,
+}
+\mdfdefinestyle{theoremstyle1}{%
+linecolor=brown,middlelinewidth=1pt,%
+frametitlerule=true,%
+apptotikzsetting={\tikzset{mdfframetitlebackground/.append style={%
+shade,left color=black!40, right color=gray!10},
+mdfbackground/.append style={
+top color=white!100!white,
+bottom color=black!5
+},
+}},
+frametitlerulecolor=gray,
+frametitlerulewidth=2pt,
+innertopmargin=\topskip,
+innerbottommargin=\topskip,
+}
+\mdtheorem[style=theoremstyle1]{naloga}{Naloga}
+\mdtheorem[style=theoremstyle]{resitev}{Analiza Naloge}
+\mdtheorem[style=theoremstyle]{kriterij}{\v{S}tevilo dose\v{z}enih to\v{c}k na testu}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\usepackage[table]{xcolor}
+\usepackage[printwatermark]{xwatermark}
+\newwatermark[allpages,color=brown!2,angle=45,scale=5,
+xpos=-5,ypos=0]{matej.info}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{document}
+\pagestyle{fancy}
+\renewcommand\headrulewidth{0pt}
+\lhead{}\chead{}\rhead{}
+\rfoot{\vspace*{-2\baselineskip}}
+\renewcommand{\vec}{\overrightarrow}
+%%%%%%%%%%%%%%%%%%%% podatki testa -- tu spreminjaj
+\def\programletnik{\text{2. letnik}}
+\def\naslov{Preverjanje 2.2 - }
+\def\sklop{Geometrija v ravnini.}
+%%%%%%%%%%%%%%%%%%%% tocke po nalogah
+\def\tockeA{1+2}
+\def\tockeB{4+4}
+\def\tockeC{3+2}
+\def\tockeD{3+3}
+\def\tockeE{3+3}
+\def\tockeF{2+2+2}
+\def\tockeG{3+3+3}
+%%%%%%%%%%%%%%%%%%%%
+\begin{minipage}{20cm}
+\begin{bclogo}[couleur=brown!30,
+  arrondi=0,ombre=true, couleurOmbre=gray!50,
+logo =\bcplume,
+  noborder=true]
+{\textrm{{\Large{\naslov \sklop} \Huge{}
+\large{} \hfill $\programletnik$}}}
+\end{bclogo}
+\end{minipage}
+\begin{minipage}{20cm}
+\begin{bclogo}[couleur=brown!30,
+  arrondi=0,ombre=true, couleurOmbre=gray!50,
+logo =\bcplume,
+  noborder=true]
+{\textrm{{\raisebox{-0.3cm}{\large{Ime in Priimek: \rule{10cm}{0.1mm}} \Huge{}
+\large{} \hfill $ $}}}}
+\end{bclogo}
+\end{minipage}
+
+%%%%%%%%%%%%%%%%%%%% NALOGA 1
+\begin{naloga}[\hfill $\tockeA$] \addtocounter{tocke}{\numexpr\tockeA\relax}
+\begin{minipage}[t]{8.8cm}
+Na sliki je krožnica s središčem $O$. Središčni kot nad tetivo $AB$ meri $\omega=110^\circ$. Točka $C$ leži na večjem, točka $D$ pa na manjšem loku nad tetivo $AB$.\\[2mm]
+Izračunaj obodna kota $\alpha=\angle ACB$ in $\beta=\angle ADB$. Odgovor utemelji.
+\end{minipage}\hfill
+\begin{minipage}[t]{6.5cm}
+\vspace{0pt}
+\begin{tikzpicture}[scale=1]
+\coordinate (O) at (0,0);
+\coordinate (A) at (215:2.3);
+\coordinate (B) at (325:2.3);
+\coordinate (C) at (100:2.3);
+\coordinate (D) at (270:2.3);
+\draw[thick] (O) circle (2.3);
+\draw[thin,gray] (A)--(B);
+\draw[thick,brown] (A)--(C)--(B);
+\draw[thick,qqqqff] (A)--(D)--(B);
+\draw[thick,zelena] (A)--(O)--(B);
+\pic[draw,brown,thick,angle radius=0.6cm,"$\alpha$",angle eccentricity=1.45] {angle=A--C--B};
+\pic[draw,qqqqff,thick,angle radius=0.35cm] {angle=B--D--A};
+\pic[draw,zelena,thick,angle radius=0.45cm,"$110^\circ$",angle eccentricity=1.9] {angle=A--O--B};
+\node[qqqqff] at (0,-1.75) {\small $\beta$};
+\fill (O) circle (1.5pt) node[above] {$O$};
+\fill (A) circle (1.5pt) node[below left] {$A$};
+\fill (B) circle (1.5pt) node[below right] {$B$};
+\fill (C) circle (1.5pt) node[above] {$C$};
+\fill (D) circle (1.5pt) node[below] {$D$};
+\end{tikzpicture}
+\end{minipage}
+\end{naloga}
+\vfill
+\newpage
+
+%%%%%%%%%%%%%%%%%%%% NALOGA 2
+\begin{naloga}[\hfill $\tockeB$] \addtocounter{tocke}{\numexpr\tockeB\relax}
+\begin{enumerate}[a)]
+\item Načrtaj trikotnik $ABC$ s podatki: $c=6\,\mathrm{cm}$, $\alpha=60^\circ$, $t_c=4\,\mathrm{cm}$ in mu včrtaj krožnico. Koliko rešitev ima naloga?
+\vspace{10cm}
+\item Načrtaj trapez $ABCD$ s podatki: $a=7\,\mathrm{cm}$, $b=4\,\mathrm{cm}$, $\beta=60^\circ$, $c=3\,\mathrm{cm}$. Izmeri diagonalo $e$. Kakšen trapez dobiš?
+\vspace{9cm}
+\end{enumerate}
+\end{naloga}
+\newpage
+
+%%%%%%%%%%%%%%%%%%%% NALOGA 3
+\begin{naloga}[\hfill $\tockeC$] \addtocounter{tocke}{\numexpr\tockeC\relax}
+Notranji kot pravilnega večkotnika meri $156^\circ$. Koliko stranic ima ta večkotnik? Izračunaj še vsoto njegovih notranjih kotov in število diagonal.
+\end{naloga}
+\vspace{5cm}
+
+%%%%%%%%%%%%%%%%%%%% NALOGA 4
+\begin{naloga}[\hfill $\tockeD$] \addtocounter{tocke}{\numexpr\tockeD\relax}
+V trikotniku $ABC$ meri stranica $c=7\,\mathrm{cm}$, notranja kota ob njej pa merita $\alpha=48^\circ$ in $\beta=76^\circ$.
+\begin{enumerate}[a)]
+\item Izračunaj kot $\gamma$, vse zunanje kote in kot med simetralama kotov $\alpha$ in $\beta$.
+\item Katera stranica trikotnika je najdaljša? Kakšen kot oklepata višini, ki izhajata iz krajišč najdaljše stranice?
+\end{enumerate}
+\end{naloga}
+\vspace{5.5cm}
+
+%%%%%%%%%%%%%%%%%%%% NALOGA 5
+\begin{naloga}[\hfill $\tockeE$] \addtocounter{tocke}{\numexpr\tockeE\relax}
+\begin{minipage}[t]{10cm}
+Trapez $ABCD$ ima osnovnici $|AB|=15\,\mathrm{cm}$ in $|CD|=6\,\mathrm{cm}$, krak $|AD|=6\,\mathrm{cm}$ in diagonalo $|AC|=14\,\mathrm{cm}$. Kraka podaljšamo, da se sekata v točki $E$. Diagonali se sekata v točki $S$.
+\begin{enumerate}[a)]
+\item Utemelji, da sta trikotnika $DCE$ in $ABE$ podobna, in izračunaj $|DE|$.
+\item Utemelji, da sta trikotnika $ABS$ in $CDS$ podobna, in izračunaj $|AS|$ in $|SC|$.
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}[t]{5.5cm}\vspace{0pt}\centering
+\begin{tikzpicture}[scale=0.33]
+\coordinate (A) at (0,0); \coordinate (B) at (15,0); \coordinate (C) at (8,5.657); \coordinate (D) at (2,5.657);
+\coordinate (E) at (3.333,9.428); \coordinate (S) at (5.714,4.041);
+\fill[brown!15] (A)--(B)--(C)--(D)--cycle;
+\draw[thick] (A)--(B)--(C)--(D)--cycle;
+\draw[thick,dashed,ffqqqq] (D)--(E)--(C);
+\draw[thick,qqqqff] (A)--(C); \draw[thick,qqqqff] (B)--(D);
+\fill (E) circle (4pt); \fill (S) circle (4pt);
+\node[below left] at (A) {$A$}; \node[below right] at (B) {$B$}; \node[right] at (C) {$C$}; \node[left] at (D) {$D$}; \node[above] at (E) {$E$};
+\node[below=2pt] at (S) {\small $S$};
+\node[below] at (7.5,0) {\small $15$}; \node[above] at (5,5.657) {\small $6$}; \node[left] at (1,2.83) {\small $6$};
+\end{tikzpicture}
+\end{minipage}
+\end{naloga}
+\vfill
+\newpage
+
+%%%%%%%%%%%%%%%%%%%% NALOGA 6
+\begin{naloga}[\hfill $\tockeF$] \addtocounter{tocke}{\numexpr\tockeF\relax}
+Enakokraki trapez ima osnovnici $a=10\,\mathrm{cm}$ in $c=4\,\mathrm{cm}$ ter krak $b=5\,\mathrm{cm}$.
+\begin{enumerate}[a)]
+\item Izračunaj višino trapeza.
+\item Izračunaj notranje kote trapeza (na stotinko stopinje natančno).
+\item Izračunaj dolžino diagonale.
+\end{enumerate}
+\end{naloga}
+\vspace{6cm}
+
+%%%%%%%%%%%%%%%%%%%% NALOGA 7
+\begin{naloga}[\hfill $\tockeG$] \addtocounter{tocke}{\numexpr\tockeG\relax}
+Točka $T$ je od središča $S$ krožnice s polmerom $r=6\,\mathrm{cm}$ oddaljena $10\,\mathrm{cm}$.
+\begin{enumerate}[a)]
+\item Iz točke $T$ načrtaj obe tangenti na krožnico (v merilu $1:2$).
+\item Izračunaj dolžino tangentne daljice in kot med tangentama.
+\item Izračunaj razdaljo med dotikališčema.
+\end{enumerate}
+\end{naloga}
+\vspace{8cm}
+
+\vfill
+\begin{kriterij*} \begin{center} \renewcommand{\arraystretch}{2.5}
+\begin{tabular}{|>{\columncolor{gray!20}}c||c|c|c|c|c||c|c|c|} \hline Odstotki &$[0,45)$ & $[45,60)$ & $[60,75)$ & $[75,90)$ & $[90,100]$& \v{S}t. mo\v{z}nih to\v{c}k& Dose\v{z}ene to\v{c}ke & OCENA \\ \hline Ocena & 1 & 2 & 3 & 4 & 5 &\cellcolor{gray!20} $\thetocke$&\cellcolor{gray!20} \phantom{ocena} & \cellcolor{gray!20} \phantom{a} \\ \hline \end{tabular} \end{center} \vspace{0.3cm}  \end{kriterij*}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newpage
+\textsc{\Large Rešitve s postopki}
+\vspace{0.5cm}
+
+\begin{resitev}[-- Obodni in središčni kot]
+Obodni kot je pol manjši od središčnega kota nad isto tetivo: \quad $\alpha=\frac{\omega}{2}=\frac{110^\circ}{2}=55^\circ$.\\
+Točki $C$ in $D$ ležita na različnih lokih, zato je $ACBD$ tetivni štirikotnik in sta kota suplementarna: \quad $\beta=180^\circ-55^\circ=125^\circ$.
+\end{resitev}
+
+\begin{resitev}[-- Konstrukcija trikotnika in trapeza]
+\begin{minipage}[t]{8.6cm}
+\textbf{a)} Postopek:
+\begin{enumerate}[1.]
+\item Nariši $\overline{AB}=c=6$ cm in razpolovišče $M$.
+\item V $A$ načrtaj kot $\alpha=60^\circ$.
+\item Lok $k(M,\ t_c=4\text{ cm})$ seka krak kota v oglišču $C$.
+\item Simetrali dveh notranjih kotov se sekata v središču $S$ včrtane krožnice; polmer je razdalja od $S$ do stranice.
+\end{enumerate}
+Lok seka krak kota le v eni točki, naloga ima eno rešitev. ($b\doteq4{,}54$ cm, $a\doteq5{,}42$ cm, $r\doteq1{,}48$ cm.)
+\end{minipage}\hfill
+\begin{minipage}[t]{7cm}\vspace{0pt}
+\begin{tikzpicture}[scale=0.7]
+\coordinate (A) at (0,0); \coordinate (B) at (6,0); \coordinate (M) at (3,0); \coordinate (C) at (2.271,3.933);
+\draw[thick] (A)--(B)--(C)--cycle;
+\draw[dashed] (A)--(2.9,5.02);
+\draw[gray] ($(M)+(125:4)$) arc (125:85:4);
+\draw[qqqqff] (M)--(C);
+\coordinate (I) at (2.561,1.478);
+\draw[zelena,thick] (I) circle (1.478);
+\fill (I) circle (1.5pt);
+\pic[draw,angle radius=0.5cm,"$60^\circ$",angle eccentricity=1.7] {angle=B--A--C};
+\fill (M) circle (1.5pt) node[below] {$M$};
+\node[below left] at (A) {$A$}; \node[below right] at (B) {$B$}; \node[above] at (C) {$C$};
+\node[qqqqff,right] at ($(M)!0.55!(C)$) {\small $t_c$};
+\end{tikzpicture}
+\end{minipage}
+
+\smallskip
+\textbf{b)} Postopek: 1.~Nariši $\overline{AB}=a=7$ cm. 2.~V $B$ načrtaj kot $\beta=60^\circ$ in na kraku odmeri $\overline{BC}=b=4$ cm. 3.~Skozi $C$ nariši vzporednico z $AB$ in na njej odmeri $\overline{CD}=c=3$ cm (proti $A$). 4.~Poveži $A$ in $D$.\\
+Dobimo $d=\overline{AD}=4$ cm, zato je trapez \textbf{enakokrak}; $e=\sqrt{5^2+(2\sqrt3)^2}=\sqrt{37}\doteq6{,}08$ cm. Naloga ima eno rešitev.
+\end{resitev}
+
+\begin{resitev}[-- Pravilni večkotnik]
+Zunanji kot: $180^\circ-156^\circ=24^\circ$, \quad $n=\frac{360^\circ}{24^\circ}=15$.\\
+$\Sigma=(15-2)\cdot180^\circ=2340^\circ$, \quad $d=\frac{15\cdot12}{2}=90$.
+\end{resitev}
+
+\begin{resitev}[-- Koti, simetrali in višini v trikotniku]
+\textbf{a)} $\gamma=180^\circ-48^\circ-76^\circ=56^\circ$; \ $\alpha'=132^\circ$, $\beta'=104^\circ$, $\gamma'=124^\circ$.\\
+Kot med simetralama: $\angle ASB=180^\circ-\frac{\alpha}{2}-\frac{\beta}{2}=180^\circ-24^\circ-38^\circ=118^\circ$.\\
+\textbf{b)} Najdaljša stranica leži nasproti največjega kota $\beta$, to je $b=\overline{AC}$. Višini iz $A$ in $C$ se sekata v višinski točki $V$; v štirikotniku z oglišči $V$, nožiščema in $B$ sta dva prava kota, zato $\angle AVC=180^\circ-\beta=104^\circ$ (oziroma ostri kot $76^\circ$).
+\end{resitev}
+
+\begin{resitev}[-- Podobnost v trapezu]
+\textbf{a)} $DC\parallel AB$ $\Rightarrow$ kota ob vzporednicah sta enaka, kot pri $E$ je skupen $\Rightarrow\triangle DCE\sim\triangle ABE$, $k=\frac{6}{15}=\frac25$.\\
+$\frac{x}{x+6}=\frac25\Rightarrow5x=2x+12\Rightarrow x=|DE|=4\,\mathrm{cm}$.\\
+\textbf{b)} Izmenična kota ob vzporednicah in sovršna kota pri $S$ $\Rightarrow\triangle ABS\sim\triangle CDS$, $|AS|:|SC|=15:6=5:2$.\\
+$|AS|=\frac57\cdot14=10\,\mathrm{cm}$, \quad $|SC|=4\,\mathrm{cm}$.
+\end{resitev}
+
+\begin{resitev}[-- Enakokraki trapez]
+\textbf{a)} Odsek na osnovnici: $\frac{a-c}{2}=3\,\mathrm{cm}$; \quad $v=\sqrt{5^2-3^2}=4\,\mathrm{cm}$.\\
+\textbf{b)} $\tan\alpha=\frac43\Rightarrow\alpha=\beta\doteq53{,}13^\circ$, \quad $\gamma=\delta=180^\circ-\alpha\doteq126{,}87^\circ$.\\
+\textbf{c)} $e=\sqrt{(a-3)^2+v^2}=\sqrt{7^2+4^2}=\sqrt{65}\doteq8{,}06\,\mathrm{cm}$.
+\end{resitev}
+
+\begin{resitev}[-- Tangenti iz točke na krožnico]
+\begin{minipage}[t]{9.5cm}
+\textbf{a)} Nad daljico $ST$ kot premerom (Talesova krožnica s središčem v razpolovišču $ST$) nariši krožnico; ta seka dano krožnico v dotikališčih $D_1$ in $D_2$. Tangenti sta $TD_1$ in $TD_2$.\\
+\textbf{b)} $\triangle SD_1T$ je pravokoten: $t=\sqrt{10^2-6^2}=8\,\mathrm{cm}$.\\
+$\sin\frac{\varphi}{2}=\frac{6}{10}\Rightarrow\frac{\varphi}{2}\doteq36{,}87^\circ\Rightarrow\varphi\doteq73{,}74^\circ$.\\
+\textbf{c)} Polovica razdalje je višina v $\triangle SD_1T$ na hipotenuzo: $\frac{|D_1D_2|}{2}=\frac{r\cdot t}{d}=\frac{6\cdot8}{10}=4{,}8$ \ $\Rightarrow$ \ $|D_1D_2|=9{,}6\,\mathrm{cm}$.
+\end{minipage}\hfill
+\begin{minipage}[t]{6cm}\vspace{0pt}\centering
+\begin{tikzpicture}[scale=0.28]
+\coordinate (S) at (0,0); \coordinate (T) at (10,0);
+\coordinate (D1) at (3.6,4.8); \coordinate (D2) at (3.6,-4.8);
+\draw[thick] (S) circle (6);
+\draw[dashed,gray] (5,0) circle (5);
+\draw[thick,qqqqff] (T)--(D1); \draw[thick,qqqqff] (T)--(D2);
+\draw[ffqqqq] (S)--(D1); \draw[ffqqqq] (S)--(D2); \draw (S)--(T);
+\draw[zelena,thick] (D1)--(D2);
+\foreach \P in {S,T,D1,D2} \fill (\P) circle (5pt);
+\node[left] at (S) {$S$}; \node[right] at (T) {$T$}; \node[above] at (D1) {$D_1$}; \node[below] at (D2) {$D_2$};
+\end{tikzpicture}
+\end{minipage}
+\end{resitev}
+
+\end{document}

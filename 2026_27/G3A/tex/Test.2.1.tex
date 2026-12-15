@@ -1,0 +1,416 @@
+\PassOptionsToPackage{usenames,dvipsnames}{xcolor}
+\documentclass[a4paper,12pt]{letter}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[english,slovene]{babel}
+\usepackage[tikz]{bclogo}
+\usepackage{qrcode,marvosym}
+\usepackage{pgf,tikz,pgfplots}
+\pgfplotsset{compat=1.14}
+\usepackage{mathrsfs}
+\usetikzlibrary{arrows,angles,quotes}
+\usepackage{graphicx}
+\newcommand{\ds}{\displaystyle}
+\usepackage{fancybox}
+\usepackage{amsfonts}
+\usepackage{amsmath}
+\usepackage{wallpaper}
+\usepackage{hyperref}
+\usepackage{array}
+\newcolumntype{M}[1]{>{\centering\arraybackslash}m{#1}}
+\newcolumntype{N}{@{}m{0pt}@{}}
+\usepackage{fancyhdr,enumerate}
+\newcommand{\ora}{\overrightarrow}
+\renewcommand{\headrulewidth}{3pt}
+\renewcommand{\headrule}{\hbox to\headwidth{%
+  \color{gray}\leaders\hrule height \headrulewidth\hfill}}
+\renewcommand{\footrulewidth}{2pt}
+\renewcommand{\footrule}{\hbox to\headwidth{%
+  \color{brown}\leaders\hrule height \footrulewidth\hfill}}
+\usepackage{gensymb}
+\usepackage{amssymb}
+  \textwidth 20 true cm
+  \oddsidemargin -2 true cm
+  \evensidemargin -2 true cm
+  \topmargin -3.5 true cm
+  \textheight 27.5 true cm
+  \linespread{1.2}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\footrulewidth}{1.9pt}
+\definecolor{qqwuqq}{rgb}{1,0,0}
+\definecolor{qqqqff}{rgb}{0,0,1}
+\definecolor{qqffqq}{rgb}{0,1,0}
+\definecolor{ffqqqq}{rgb}{1,0,0}
+\definecolor{zzuxux}{rgb}{0,0,0}
+\usepackage{mdframed}
+\usepackage{multicol}
+\definecolor{bgblue}{RGB}{0,0,253}
+\usepackage{eurosym}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newcounter{tocke}
+\setcounter{tocke}{0}
+\usepackage{tikz-3dplot}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\mdfdefinestyle{theoremstyle}{%
+linecolor=brown!40,linewidth=1pt,%
+frametitlerule=true,%
+frametitlebackgroundcolor=brown!50,
+innertopmargin=\topskip,
+}
+\mdfdefinestyle{theoremstyle1}{%
+linecolor=brown,middlelinewidth=1pt,%
+frametitlerule=true,%
+apptotikzsetting={\tikzset{mdfframetitlebackground/.append style={%
+shade,left color=black!40, right color=gray!10},
+mdfbackground/.append style={
+top color=white!100!white,
+bottom color=black!5
+},
+}},
+frametitlerulecolor=gray,
+frametitlerulewidth=2pt,
+innertopmargin=\topskip,
+innerbottommargin=\topskip,
+}
+\mdtheorem[style=theoremstyle1]{naloga}{Naloga}
+\mdtheorem[style=theoremstyle]{resitev}{Analiza Naloge}
+\mdtheorem[style=theoremstyle]{kriterij}{\v{S}tevilo dose\v{z}enih to\v{c}k na testu}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\usepackage[table]{xcolor}
+\usepackage[printwatermark]{xwatermark}
+\newwatermark[allpages,color=brown!2,angle=45,scale=5,
+xpos=-5,ypos=0]{matej.info}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{document}
+\pagestyle{fancy}
+\renewcommand\headrulewidth{0pt}
+\lhead{}\chead{}\rhead{}
+\rfoot{\vspace*{-2\baselineskip}}
+\renewcommand{\vec}{\overrightarrow}
+%%%%%%%%%%%%%%%%%%%% podatki testa -- tu spreminjaj
+\def\programletnik{G-3}
+\def\naslov{Test 2.1 - }
+\def\sklop{Kotne funkcije}
+%%%%%%%%%%%%%%%%%%%% tocke po nalogah
+\def\tockeA{(2)+2+2+2+2}
+\def\tockeB{3+4}
+\def\tockeC{4+5}
+\def\tockeD{3+4}
+\def\tockeE{4+4}
+\def\tockeF{4+2+3}
+%%%%%%%%%%%%%%%%%%%%
+\begin{minipage}{20cm}
+\begin{bclogo}[couleur=brown!30,
+arrondi=0,ombre=true, couleurOmbre=gray!50,
+logo =\bcplume,
+noborder=true]
+{\textrm{{\Large{\naslov \sklop} \Huge{}
+\large{} \hfill $\programletnik$}}}
+\end{bclogo}
+\end{minipage}
+\begin{minipage}{20cm}
+\begin{bclogo}[couleur=brown!30,
+arrondi=0,ombre=true, couleurOmbre=gray!50,
+logo =\bcplume,
+noborder=true]
+{\textrm{{\raisebox{-0.3cm}{\large{Ime in Priimek: \rule{10cm}{0.1mm}} \Huge{}
+\large{} \hfill $ $}}}}
+\end{bclogo}
+\end{minipage}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% naloga 1 -- adicijski izreki
+\begin{naloga}[\hfill $\tockeA$] \addtocounter{tocke}{\numexpr\tockeA\relax}
+Dano je $\sin x=\frac35$, $x\in\left(\frac{\pi}{2},\pi\right)$, in $\tan y=-\frac{8}{15}$, $y\in\left(\frac{3\pi}{2},2\pi\right)$. Brez kalkulatorja izra\v{c}unaj (vrednosti zapi\v{s}i natan\v{c}no):
+
+\vspace{-0.5cm}
+\begin{multicols}{4}
+\begin{enumerate}[a)]
+\item $\ds\sin(x-y)$
+\item $\ds\tan\left(x+\frac{\pi}{4}\right)$
+\item $\ds\cos2x$
+\item $\ds\cos\frac{y}{2}$
+\end{enumerate}
+\end{multicols}
+\end{naloga}
+\vspace{9cm}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% naloga 2 -- poenostavi, dokazi
+\begin{naloga}[\hfill $\tockeB$] \addtocounter{tocke}{\numexpr\tockeB\relax}
+\begin{enumerate}[a)]
+\item Poenostavi: a) $(3\sin x+\cos x)^2+(\sin x-3\cos x)^2$ \qquad
+b)  $\dfrac{\sin(\alpha-\pi)\cdot\tan\left(\frac{\pi}{2}+\alpha\right)}{\cos(2\pi-\alpha)}$
+\end{enumerate}
+\end{naloga}\newpage
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% naloga 3 -- enacbe
+\begin{naloga}[\hfill $\tockeC$] \addtocounter{tocke}{\numexpr\tockeC\relax}
+Re\v{s}i ena\v{c}be.
+\vspace{-0.5cm}
+
+\begin{multicols}{2}
+\begin{enumerate}[a)]
+\item $\ds2\cos\Big(x+\frac{\pi}{6}\Big)=\sqrt3$
+\item $\ds\cos2x+3\sin x=2$
+\end{enumerate}
+\end{multicols}
+\end{naloga}
+\vspace{10cm}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% naloga 4 -- periodicnost, prehod na ostri kot
+\begin{naloga}[\hfill $\tockeD$] \addtocounter{tocke}{\numexpr\tockeD\relax}
+Z upo\v{s}tevanjem formul in s prehodom na ostri kot izra\v{c}unaj natan\v{c}ne vrednosti (brez kalkulatorja).
+\begin{multicols}{2}
+\begin{enumerate}[a)]
+\item $\sin 142.5^{\circ}\cdot\cos7.5^\circ$ 
+\item $\ds\frac{\tan\Big(-\dfrac{9\pi}{4}\Big)\cdot\sin\dfrac{5\pi}{6}}{\cos\dfrac{10\pi}{3}}$
+\end{enumerate}
+\end{multicols}
+\end{naloga}\newpage
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% naloga 5 -- risanje grafa
+\begin{naloga}[\hfill $\tockeE$] \addtocounter{tocke}{\numexpr\tockeE\relax}
+Nari\v{s}i graf funkcije $\ds f(x)=2\cos\Big(\frac{x}{2}+\dfrac{\pi}{4}\Big)$ s pomo\v{c}jo transformacij osnovnega grafa $y=\cos x$ (premiki, raztegi). Vsak vmesni korak nari\v{s}i v isti koordinatni sistem. Na intervalu $[-\pi,2\pi]$ dolo\v{c}i zalogo vrednosti, ni\v{c}le in ekstreme ter izra\v{c}unaj za\v{c}etno vrednost $f(0)$. 
+\begin{center}
+\begin{tikzpicture}[xscale=2,yscale=0.9,>=stealth]
+\draw[very thin,gray!30,xstep=0.785398,ystep=0.5] (-3.1416,-3.5) grid (6.2832,2.5);
+\draw[->,thick] (-3.4416,0) -- (6.7832,0) node[below left] {$x$};
+\draw[->,thick] (0,-3.8) -- (0,3) node[below left] {$y$};
+\draw (-3.1416,0.1143) -- (-3.1416,-0.1143);
+\node[below,inner sep=2pt,fill=white] at (-3.1416,-0.1429) {\scriptsize $-\pi$};
+\draw (-1.5708,0.1143) -- (-1.5708,-0.1143);
+\node[below,inner sep=2pt,fill=white] at (-1.5708,-0.1429) {\scriptsize $-\tfrac{\pi}{2}$};
+\draw (1.5708,0.1143) -- (1.5708,-0.1143);
+\node[below,inner sep=2pt,fill=white] at (1.5708,-0.1429) {\scriptsize $\tfrac{\pi}{2}$};
+\draw (3.1416,0.1143) -- (3.1416,-0.1143);
+\node[below,inner sep=2pt,fill=white] at (3.1416,-0.1429) {\scriptsize $\pi$};
+\draw (4.7124,0.1143) -- (4.7124,-0.1143);
+\node[below,inner sep=2pt,fill=white] at (4.7124,-0.1429) {\scriptsize $\tfrac{3\pi}{2}$};
+\draw (6.2832,0.1143) -- (6.2832,-0.1143);
+\node[below,inner sep=2pt,fill=white] at (6.2832,-0.1429) {\scriptsize $2\pi$};
+\draw (0.0800,-3) -- (-0.0800,-3) node[left,inner sep=2pt] {\scriptsize $-3$};
+\draw (0.0800,-2) -- (-0.0800,-2) node[left,inner sep=2pt] {\scriptsize $-2$};
+\draw (0.0800,-1) -- (-0.0800,-1) node[left,inner sep=2pt] {\scriptsize $-1$};
+\draw (0.0800,1) -- (-0.0800,1) node[left,inner sep=2pt] {\scriptsize $1$};
+\draw (0.0800,2) -- (-0.0800,2) node[left,inner sep=2pt] {\scriptsize $2$};
+\node[below left,inner sep=2pt] at (0,0) {\scriptsize $0$};
+\end{tikzpicture}
+\end{center}
+\begin{center}$Z_f=$\,\rule{2cm}{0.1mm}\qquad $f(0)=$\,\rule{2cm}{0.1mm}\qquad  Ni\v{c}le: \rule{3cm}{0.1mm}\quad
+Ekstremi: \rule{3cm}{0.1mm}\end{center}
+
+\end{naloga}\newpage
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% naloga 6 -- graf in parametri
+\begin{naloga}[\hfill $\tockeF$] \addtocounter{tocke}{\numexpr\tockeF\relax}
+Na sliki je graf funkcije $f(x)=A\sin(bx+c)+d$, kjer je $A>0$, $b>0$ in $c\in(-\pi,\pi]$,\,$f(\dfrac{\pi}{6})=0$.
+\begin{center}
+\begin{tikzpicture}[xscale=1.4,yscale=0.8,>=stealth]
+\draw[very thin,gray!30,xstep=0.523599,ystep=0.5] (-3.1416,-1.5) grid (6.2832,3.5);
+\draw[->,thick] (-3.4416,0) -- (6.7832,0) node[below left] {$x$};
+\draw[->,thick] (0,-1.8) -- (0,4) node[below left] {$y$};
+\draw (-3.1416,0.1143) -- (-3.1416,-0.1143);
+\node[below,inner sep=2pt,fill=white] at (-3.1416,-0.1429) {\scriptsize $-\pi$};
+\draw (-1.5708,0.1143) -- (-1.5708,-0.1143);
+\node[below,inner sep=2pt,fill=white] at (-1.5708,-0.1429) {\scriptsize $-\tfrac{\pi}{2}$};
+\draw (1.5708,0.1143) -- (1.5708,-0.1143);
+\node[below,inner sep=2pt,fill=white] at (1.5708,-0.1429) {\scriptsize $\tfrac{\pi}{2}$};
+\draw (3.1416,0.1143) -- (3.1416,-0.1143);
+\node[below,inner sep=2pt,fill=white] at (3.1416,-0.1429) {\scriptsize $\pi$};
+\draw (4.7124,0.1143) -- (4.7124,-0.1143);
+\node[below,inner sep=2pt,fill=white] at (4.7124,-0.1429) {\scriptsize $\tfrac{3\pi}{2}$};
+\draw (6.2832,0.1143) -- (6.2832,-0.1143);
+\node[below,inner sep=2pt,fill=white] at (6.2832,-0.1429) {\scriptsize $2\pi$};
+\draw (0.0800,-1) -- (-0.0800,-1) node[left,inner sep=2pt] {\scriptsize $-1$};
+\draw (0.0800,1) -- (-0.0800,1) node[left,inner sep=2pt] {\scriptsize $1$};
+\draw (0.0800,2) -- (-0.0800,2) node[left,inner sep=2pt] {\scriptsize $2$};
+\draw (0.0800,3) -- (-0.0800,3) node[left,inner sep=2pt] {\scriptsize $3$};
+\node[below left,inner sep=2pt] at (0,0) {\scriptsize $0$};
+\begin{scope}
+\clip (-3.1416,-1.5) rectangle (6.2832,3.5);
+\draw[red,line width=1.6pt,domain=-3.1416:6.2832,samples=150,smooth] plot (\x,{2*sin(deg(2*\x-pi/3))+1});
+\end{scope}
+\end{tikzpicture}
+\end{center}
+\begin{enumerate}[a)]
+\item Iz grafa dolo\v{c}i parametre $A$, $b$, $c$ in $d$ ter zapi\v{s}i funkcijski predpis \hfill $f(x)=$\rule{5cm}{0.1mm}
+\item Izra\v{c}unaj ordinato to\v{c}ke na grafu z absciso $\ds x=\frac{11\pi}{4}$.
+\item Izra\v{c}unaj 
+presečišča s premico $y=2.$ 
+\end{enumerate}
+\end{naloga}
+
+\vfill
+\begin{kriterij*} \begin{center} \renewcommand{\arraystretch}{2.5}
+\begin{tabular}{|>{\columncolor{gray!20}}c||c|c|c|c|c||c|c|c|} \hline Odstotki &$[0,45)$ & $[45,60)$ & $[60,75)$ & $[75,90)$ & $[90,100]$& \v{S}t. mo\v{z}nih to\v{c}k& Dose\v{z}ene to\v{c}ke & OCENA \\ \hline Ocena & 1 & 2 & 3 & 4 & 5 &\cellcolor{gray!20} $\thetocke$&\cellcolor{gray!20} \phantom{ocena} & \cellcolor{gray!20} \phantom{a} \\ \hline \end{tabular} \end{center} \vspace{0.3cm} \end{kriterij*}
+
+\newpage
+\textsc{\Large Re\v{s}itve s postopki}
+\vspace{0.4cm}
+
+%%%%%%%%%%%%%%%%%%%% pregled rezultatov
+\begin{center}
+\small
+\renewcommand{\arraystretch}{2.1}
+\begin{tabular}{|>{\columncolor{gray!20}}c|c|c|c|c|}
+\hline
+\textbf{Naloga} & \textbf{a)} & \textbf{b)} & \textbf{c)} & \textbf{d)} \\ \hline
+\textbf{1} & $\frac{13}{85}$ & $\frac17$ & $\frac{7}{25}$ & $-\frac{4\sqrt{17}}{17}$ \\ \hline
+\textbf{2} & $10$ & $1$ & -- & -- \\ \hline
+\textbf{3} & $x=2k\pi$, $x=-\frac{\pi}{3}+2k\pi$ & \multicolumn{3}{c|}{$x=\frac{\pi}{2}+2k\pi$, $x=\frac{\pi}{6}+2k\pi$, $x=\frac{5\pi}{6}+2k\pi$} \\ \hline
+\textbf{4} & $\frac{1+\sqrt2}{4}$ & $1$ & -- & -- \\ \hline
+\textbf{5} & \multicolumn{4}{c|}{$Z_f=[-2,2]$, $f(0)=\sqrt2$, ni\v{c}la $x=\frac{\pi}{2}$, $\max\big(-\frac{\pi}{2},2\big)$, $\min\big(\frac{3\pi}{2},-2\big)$} \\ \hline
+\textbf{6} & $f(x)=2\sin\big(2x-\frac{\pi}{3}\big)+1$ & $f\big(\frac{11\pi}{4}\big)=0$ & \multicolumn{2}{c|}{$\big(\frac{\pi}{4}+k\pi,2\big)$, $\big(\frac{7\pi}{12}+k\pi,2\big)$} \\ \hline
+\end{tabular}
+\end{center}
+\vspace{0.2cm}
+
+%%%%%%%%%%%%%%%%%%%% naloga 1
+\begin{resitev}[-- adicijski izreki in posledice]
+\textbf{Izra\v{c}un ostalih vrednosti.} Ker je $x$ v 2.\ kvadrantu, je $\cos x<0$:
+\[
+\cos x=-\sqrt{1-\tfrac{9}{25}}=-\frac45,\qquad \tan x=\frac{\sin x}{\cos x}=-\frac34.
+\]
+Ker je $y$ v 4.\ kvadrantu, je $\cos y>0$ in $\sin y<0$:
+\[
+\cos y=\frac{1}{\sqrt{1+\tan^2y}}=\frac{1}{\sqrt{1+\frac{64}{225}}}=\frac{15}{17},\qquad \sin y=\tan y\cdot\cos y=-\frac{8}{15}\cdot\frac{15}{17}=-\frac{8}{17}.
+\]
+
+\textbf{a)} $\ds\sin(x-y)=\sin x\cos y-\cos x\sin y=\frac35\cdot\frac{15}{17}-\Big(-\frac45\Big)\Big(-\frac{8}{17}\Big)=\frac{45}{85}-\frac{32}{85}=\boxed{\frac{13}{85}}$
+
+\textbf{b)} $\ds\tan\Big(x+\frac{\pi}{4}\Big)=\frac{\tan x+1}{1-\tan x}=\frac{-\frac34+1}{1+\frac34}=\frac{\frac14}{\frac74}=\boxed{\frac17}$
+
+\textbf{c)} $\ds\cos2x=1-2\sin^2x=1-2\cdot\frac{9}{25}=\boxed{\frac{7}{25}}$
+
+\textbf{d)} Ker je $\frac{y}{2}\in\left(\frac{3\pi}{4},\pi\right)$, je $\cos\frac y2<0$:
+\[
+\cos\frac{y}{2}=-\sqrt{\frac{1+\cos y}{2}}=-\sqrt{\frac{1+\frac{15}{17}}{2}}=-\sqrt{\frac{16}{17}}=-\frac{4}{\sqrt{17}}=\boxed{-\frac{4\sqrt{17}}{17}}
+\]
+\end{resitev}
+
+%%%%%%%%%%%%%%%%%%%% naloga 2
+\begin{resitev}[-- poenostavljanje izrazov]
+\textbf{a)} Kvadriramo in upo\v{s}tevamo $\sin^2x+\cos^2x=1$:
+\[
+(3\sin x+\cos x)^2+(\sin x-3\cos x)^2=9\sin^2x+6\sin x\cos x+\cos^2x+\sin^2x-6\sin x\cos x+9\cos^2x=
+
+\\=10(\sin^2x+\cos^2x)=\boxed{10}
+\]
+
+\textbf{b)} $\sin(\alpha-\pi)=-\sin\alpha$, \ $\tan\big(\frac{\pi}{2}+\alpha\big)=-\cot\alpha$, \ $\cos(2\pi-\alpha)=\cos\alpha$:
+\[
+\frac{\sin(\alpha-\pi)\cdot\tan\left(\frac{\pi}{2}+\alpha\right)}{\cos(2\pi-\alpha)}=\frac{(-\sin\alpha)\cdot(-\cot\alpha)}{\cos\alpha}=\frac{\sin\alpha\cdot\frac{\cos\alpha}{\sin\alpha}}{\cos\alpha}=\boxed{1}
+\]
+\end{resitev}
+
+%%%%%%%%%%%%%%%%%%%% naloga 3
+\begin{resitev}[-- trigonometri\v{c}ne ena\v{c}be]
+\textbf{a)} $\cos\big(x+\frac{\pi}{6}\big)=\frac{\sqrt3}{2}$:
+\[
+x+\frac{\pi}{6}=\pm\frac{\pi}{6}+2k\pi\ \Rightarrow\ \boxed{x=2k\pi\ \ \text{ali}\ \ x=-\frac{\pi}{3}+2k\pi,\ k\in\mathbb Z}
+\]
+
+\textbf{b)} $\cos2x=1-2\sin^2x$:
+\[
+1-2\sin^2x+3\sin x-2=0\ \Rightarrow\ 2\sin^2x-3\sin x+1=0\ \Rightarrow\ (2\sin x-1)(\sin x-1)=0.
+\]
+\[
+\sin x=1\ \Rightarrow\ x=\frac{\pi}{2}+2k\pi;\qquad \sin x=\frac12\ \Rightarrow\ x=\frac{\pi}{6}+2k\pi\ \ \text{ali}\ \ x=\frac{5\pi}{6}+2k\pi.
+\]
+\[
+\boxed{x=\frac{\pi}{2}+2k\pi,\ \ x=\frac{\pi}{6}+2k\pi,\ \ x=\frac{5\pi}{6}+2k\pi,\ k\in\mathbb Z}
+\]
+\end{resitev}
+
+%%%%%%%%%%%%%%%%%%%% naloga 4
+\begin{resitev}[-- formule in prehod na ostri kot]
+\textbf{a)} Produkt pretvorimo v vsoto: $\sin\alpha\cos\beta=\frac12\big[\sin(\alpha+\beta)+\sin(\alpha-\beta)\big]$:
+\[
+\sin142{,}5\degree\cdot\cos7{,}5\degree=\frac12\big(\sin150\degree+\sin135\degree\big)=\frac12\Big(\frac12+\frac{\sqrt2}{2}\Big)=\boxed{\frac{1+\sqrt2}{4}}
+\]
+
+\textbf{b)} Tangens je lih in ima periodo $\pi$: $\tan\big(-\frac{9\pi}{4}\big)=-\tan\big(2\pi+\frac{\pi}{4}\big)=-\tan\frac{\pi}{4}=-1$.\\
+$\sin\frac{5\pi}{6}=\sin\big(\pi-\frac{\pi}{6}\big)=\frac12$, \ $\cos\frac{10\pi}{3}=\cos\frac{4\pi}{3}=-\cos\frac{\pi}{3}=-\frac12$:
+\[
+\frac{(-1)\cdot\frac12}{-\frac12}=\boxed{1}
+\]
+\end{resitev}
+
+%%%%%%%%%%%%%%%%%%%% naloga 5
+\begin{resitev}[-- graf funkcije $f(x)=2\cos\big(\frac{x}{2}+\frac{\pi}{4}\big)$]
+Zapi\v{s}emo $f(x)=2\cos\Big(\frac12\big(x+\frac{\pi}{2}\big)\Big)$. Koraki: \textcolor{gray}{$y=\cos x$} $\ \to\ $ razteg v smeri osi $x$ s faktorjem $2$: \textcolor{blue}{$y=\cos\frac{x}{2}$} (perioda $4\pi$) $\ \to\ $ premik za $\frac{\pi}{2}$ v levo: \textcolor{green!50!black}{$y=\cos\big(\frac{x}{2}+\frac{\pi}{4}\big)$} $\ \to\ $ razteg v smeri osi $y$ s faktorjem $2$: \textcolor{red}{$f(x)=2\cos\big(\frac{x}{2}+\frac{\pi}{4}\big)$}.
+\begin{center}
+\begin{tikzpicture}[xscale=1.5,yscale=0.9,>=stealth]
+\draw[very thin,gray!30,xstep=0.785398,ystep=0.5] (-3.1416,-2.5) grid (6.2832,2.5);
+\draw[->,thick] (-3.4416,0) -- (6.7832,0) node[below left] {$x$};
+\draw[->,thick] (0,-2.8) -- (0,3) node[below left] {$y$};
+\draw (-3.1416,0.1143) -- (-3.1416,-0.1143);
+\node[below,inner sep=2pt,fill=white] at (-3.1416,-0.1429) {\scriptsize $-\pi$};
+\draw (-1.5708,0.1143) -- (-1.5708,-0.1143);
+\node[below,inner sep=2pt,fill=white] at (-1.5708,-0.1429) {\scriptsize $-\tfrac{\pi}{2}$};
+\draw (1.5708,0.1143) -- (1.5708,-0.1143);
+\node[below,inner sep=2pt,fill=white] at (1.5708,-0.1429) {\scriptsize $\tfrac{\pi}{2}$};
+\draw (3.1416,0.1143) -- (3.1416,-0.1143);
+\node[below,inner sep=2pt,fill=white] at (3.1416,-0.1429) {\scriptsize $\pi$};
+\draw (4.7124,0.1143) -- (4.7124,-0.1143);
+\node[below,inner sep=2pt,fill=white] at (4.7124,-0.1429) {\scriptsize $\tfrac{3\pi}{2}$};
+\draw (6.2832,0.1143) -- (6.2832,-0.1143);
+\node[below,inner sep=2pt,fill=white] at (6.2832,-0.1429) {\scriptsize $2\pi$};
+\draw (0.0800,-2) -- (-0.0800,-2) node[left,inner sep=2pt] {\scriptsize $-2$};
+\draw (0.0800,-1) -- (-0.0800,-1) node[left,inner sep=2pt] {\scriptsize $-1$};
+\draw (0.0800,1) -- (-0.0800,1) node[left,inner sep=2pt] {\scriptsize $1$};
+\draw (0.0800,2) -- (-0.0800,2) node[left,inner sep=2pt] {\scriptsize $2$};
+\node[below left,inner sep=2pt] at (0,0) {\scriptsize $0$};
+\begin{scope}
+\clip (-3.1416,-2.5) rectangle (6.2832,2.5);
+\draw[gray,dashed,thick,domain=-3.1416:6.2832,samples=150,smooth] plot (\x,{cos(deg(\x))});
+\draw[blue,dashed,thick,domain=-3.1416:6.2832,samples=150,smooth] plot (\x,{cos(deg(\x/2))});
+\draw[green!50!black,dashed,thick,domain=-3.1416:6.2832,samples=150,smooth] plot (\x,{cos(deg(\x/2+pi/4))});
+\draw[red,line width=1.6pt,domain=-3.1416:6.2832,samples=150,smooth] plot (\x,{2*cos(deg(\x/2+pi/4))});
+\end{scope}
+\end{tikzpicture}
+\end{center}
+\textbf{Zaloga vrednosti:} $\boxed{Z_f=[-2,2]}$. \qquad \textbf{Za\v{c}etna vrednost:} $f(0)=2\cos\frac{\pi}{4}=2\cdot\frac{\sqrt2}{2}=\boxed{\sqrt2}$.
+
+\textbf{Ni\v{c}le:} $\frac{x}{2}+\frac{\pi}{4}=\frac{\pi}{2}+k\pi\Rightarrow x=\frac{\pi}{2}+2k\pi$. Na $[-\pi,2\pi]$ je le ena ni\v{c}la:
+\[
+\boxed{x=\frac{\pi}{2}}
+\]
+\textbf{Ekstremi:} maksimum ($f=2$), ko je $\frac{x}{2}+\frac{\pi}{4}=2k\pi$, tj.\ $x=-\frac{\pi}{2}+4k\pi$; minimum ($f=-2$), ko je $\frac{x}{2}+\frac{\pi}{4}=\pi+2k\pi$, tj.\ $x=\frac{3\pi}{2}+4k\pi$. Na $[-\pi,2\pi]$:
+\[
+\boxed{\text{max: } T_1\Big(-\frac{\pi}{2},2\Big);\qquad \text{min: } T_2\Big(\frac{3\pi}{2},-2\Big)}
+\]
+\end{resitev}
+
+%%%%%%%%%%%%%%%%%%%% naloga 6
+\begin{resitev}[-- dolo\v{c}anje parametrov iz grafa]
+\textbf{a)} Iz grafa preberemo najve\v{c}jo vrednost $3$ in najmanj\v{s}o $-1$:
+\[
+A=\frac{3-(-1)}{2}=2,\qquad d=\frac{3+(-1)}{2}=1.
+\]
+Razdalja med zaporednima maksimumoma (perioda) je $\omega=\pi$, zato $b=\frac{2\pi}{\omega}=2$. Graf seka ravnovesno premico $y=1$ nara\v{s}\v{c}ajo\v{c}e pri $x=\frac{\pi}{6}$ (tam se za\v{c}ne osnovni val sinusa), zato
+\[
+2\cdot\frac{\pi}{6}+c=0\ \Rightarrow\ c=-\frac{\pi}{3}\in(-\pi,\pi].
+\]
+\[
+\boxed{f(x)=2\sin\Big(2x-\frac{\pi}{3}\Big)+1}
+\]
+(Preverba: maksimum pri $2x-\frac{\pi}{3}=\frac{\pi}{2}$, tj.\ $x=\frac{5\pi}{12}$, $f=3$; $f(0)=2\sin\big(-\frac{\pi}{3}\big)+1=1-\sqrt3\approx-0{,}73$.)
+
+\textbf{b)} $2\cdot\frac{11\pi}{4}-\frac{\pi}{3}=\frac{11\pi}{2}-\frac{\pi}{3}=\frac{31\pi}{6}=4\pi+\frac{7\pi}{6}$:
+\[
+f\Big(\frac{11\pi}{4}\Big)=2\sin\frac{7\pi}{6}+1=2\cdot\Big(-\frac12\Big)+1=\boxed{0}
+\]
+
+\textbf{c)} $f(x)=2\Rightarrow2\sin\big(2x-\frac{\pi}{3}\big)+1=2\Rightarrow\sin\big(2x-\frac{\pi}{3}\big)=\frac12$:
+\[
+2x-\frac{\pi}{3}=\frac{\pi}{6}+2k\pi\ \Rightarrow\ x=\frac{\pi}{4}+k\pi,\qquad 2x-\frac{\pi}{3}=\frac{5\pi}{6}+2k\pi\ \Rightarrow\ x=\frac{7\pi}{12}+k\pi.
+\]
+\[
+\boxed{P_1\Big(\frac{\pi}{4}+k\pi,\ 2\Big),\quad P_2\Big(\frac{7\pi}{12}+k\pi,\ 2\Big),\quad k\in\mathbb Z}
+\]
+Na prikazanem intervalu $[-\pi,2\pi]$ so to abscise $-\frac{3\pi}{4},\ -\frac{5\pi}{12},\ \frac{\pi}{4},\ \frac{7\pi}{12},\ \frac{5\pi}{4},\ \frac{19\pi}{12}$.
+\end{resitev}
+
+\end{document}

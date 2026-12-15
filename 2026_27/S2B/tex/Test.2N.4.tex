@@ -1,0 +1,335 @@
+\PassOptionsToPackage{usenames,dvipsnames}{xcolor}
+\documentclass[a4paper,12pt]{letter}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[english,slovene]{babel}
+\usepackage[tikz]{bclogo}
+\usepackage{qrcode,marvosym}
+\usepackage{pgf,tikz,pgfplots}
+\pgfplotsset{compat=1.14}
+\usepackage{mathrsfs}
+\usetikzlibrary{arrows,angles,quotes,calc}
+\usetikzlibrary{babel}
+\usepackage{graphicx}
+\newcommand{\ds}{\displaystyle}
+\usepackage{fancybox}
+\usepackage{amsfonts}
+\usepackage{amsmath}
+\usepackage{wallpaper}
+\usepackage{hyperref}
+\usepackage{array}
+\newcolumntype{M}[1]{>{\centering\arraybackslash}m{#1}}
+\newcolumntype{N}{@{}m{0pt}@{}}
+\usepackage{fancyhdr,enumerate}
+\renewcommand{\headrulewidth}{3pt}
+\renewcommand{\headrule}{\hbox to\headwidth{%
+  \color{gray}\leaders\hrule height \headrulewidth\hfill}}
+\renewcommand{\footrulewidth}{2pt}
+\renewcommand{\footrule}{\hbox to\headwidth{%
+  \color{brown}\leaders\hrule height \footrulewidth\hfill}}
+\usepackage{gensymb}
+\usepackage{amssymb}
+  \textwidth 20 true cm
+  \oddsidemargin -2 true cm
+  \evensidemargin -2 true cm
+  \topmargin -3.5 true cm
+  \textheight 27.5 true cm
+  \linespread{1.2}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\footrulewidth}{1.9pt}
+\definecolor{qqwuqq}{rgb}{1,0,0}
+\definecolor{qqqqff}{rgb}{0,0,1}
+\definecolor{ffqqqq}{rgb}{1,0,0}
+\definecolor{zelena}{rgb}{0,0.55,0}
+\usepackage{needspace}
+\usepackage{mdframed}
+\usepackage{multicol}
+\usepackage{eurosym}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\mdfdefinestyle{theoremstyle}{%
+linecolor=brown!40,linewidth=1pt,%
+frametitlerule=true,%
+frametitlebackgroundcolor=brown!50,
+innertopmargin=\topskip,
+}
+\mdfdefinestyle{theoremstyle1}{%
+linecolor=brown,middlelinewidth=1pt,%
+frametitlerule=true,%
+apptotikzsetting={\tikzset{mdfframetitlebackground/.append style={%
+shade,left color=black!40, right color=gray!10},
+mdfbackground/.append style={
+top color=white!100!white,
+bottom color=black!5
+},
+}},
+frametitlerulecolor=gray,
+frametitlerulewidth=2pt,
+innertopmargin=\topskip,
+innerbottommargin=\topskip,
+}
+\mdtheorem[style=theoremstyle1]{naloga}{Naloga}
+\mdtheorem[style=theoremstyle]{resitev}{Rešitev naloge}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\usepackage[table]{xcolor}
+\usepackage[printwatermark]{xwatermark}
+\newwatermark[allpages,color=brown!2,angle=45,scale=5,
+xpos=-5,ypos=0]{matej.info}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newcommand{\podnaslov}[1]{\par\smallskip\textbf{\textcolor{brown!80!black}{#1}}\par}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{document}
+\pagestyle{fancy}
+\renewcommand\headrulewidth{0pt}
+\lhead{}\chead{}\rhead{}
+\rfoot{\vspace*{-2\baselineskip}}
+%%%%%%%%%%%%%%%%%%%% podatki -- tu spreminjaj
+\def\programletnik{2. letnik}
+\def\naslov{Test - }
+\def\sklop{Geometrija v ravnini}
+%%%%%%%%%%%%%%%%%%%%
+\begin{minipage}{20cm}
+\begin{bclogo}[couleur=brown!30,
+  arrondi=0,ombre=true, couleurOmbre=gray!50,
+logo =\bcplume,
+  noborder=true]
+{\textrm{{\Large{\naslov \sklop} \Huge{}
+\large{} \hfill $\programletnik$}}}
+\end{bclogo}
+\end{minipage}
+\begin{minipage}{20cm}
+\begin{bclogo}[couleur=brown!30,
+  arrondi=0,ombre=true, couleurOmbre=gray!50,
+logo =\bcplume,
+  noborder=true]
+{\textrm{{\raisebox{-0.3cm}{\large{Ime in Priimek: \rule{10cm}{0.1mm}} \Huge{}
+\large{} \hfill $ $}}}}
+\end{bclogo}
+\end{minipage}
+
+%%%%%%%%%%%%%%%%%%%% NALOGA 1
+\needspace{12\baselineskip}
+\begin{naloga}[-- Krožnici v ravnini, trikotniška neenakost]
+\begin{minipage}[t]{0.62\textwidth}\vspace{0pt}
+\podnaslov{A) Medsebojna lega dveh krožnic}
+Določi medsebojno lego krožnic $\mathcal{K}_1(S_1,r_1)$ in $\mathcal{K}_2(S_2,r_2)$ in število skupnih točk ($d=|S_1S_2|$).
+\begin{enumerate}[a)]
+\item $r_1=4\,\mathrm{cm},\ r_2=2\,\mathrm{cm},\ d=7\,\mathrm{cm}$
+\item $r_1=5\,\mathrm{cm},\ r_2=3\,\mathrm{cm},\ d=2\,\mathrm{cm}$
+\item $r_1=6\,\mathrm{cm},\ r_2=4\,\mathrm{cm},\ d=5\,\mathrm{cm}$
+\end{enumerate}
+\podnaslov{B) Trikotniška neenakost}
+\begin{enumerate}[a)]\setcounter{enumi}{3}
+\item Ali obstaja trikotnik s stranicami $4\,\mathrm{cm}$, $7\,\mathrm{cm}$ in $12\,\mathrm{cm}$? Utemelji.
+\item Dve stranici trikotnika merita $6\,\mathrm{cm}$ in $10\,\mathrm{cm}$. V katerih mejah je tretja stranica? Koliko je možnih celoštevilskih dolžin (v cm)?
+\end{enumerate}
+\podnaslov{C) Krožnica in premica}
+\begin{enumerate}[a)]\setcounter{enumi}{5}
+\item Krožnica s polmerom $13\,\mathrm{cm}$ seka premico v točkah $A$ in $B$. Premica je od središča oddaljena $5\,\mathrm{cm}$. Izračunaj $|AB|$.
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.33\textwidth}\vspace{2cm}\centering
+\begin{tikzpicture}[scale=0.85]
+\draw[thick] (0,0) circle (2);
+\coordinate (S) at (0,0); \coordinate (M) at (0,-0.77); \coordinate (A) at (-1.846,-0.77); \coordinate (B) at (1.846,-0.77);
+\draw[thick,qqqqff] (-2.6,-0.77)--(2.6,-0.77);
+\draw[ffqqqq,thick] (S)--(M); \draw[dashed] (S)--(B);
+\draw (M) rectangle +(0.18,0.18);
+\fill (S) circle (1.5pt) node[above] {$S$};
+\fill (A) circle (1.5pt); \fill (B) circle (1.5pt);
+\node[below left] at (A) {$A$}; \node[below right] at (B) {$B$};
+\node[left,ffqqqq] at (0,-0.38) {\small $5$}; \node[above right] at (0.92,-0.38) {\small $13$};
+\node at (0,-2.5) {f)};
+\end{tikzpicture}
+\end{minipage}
+\end{naloga}
+
+%%%%%%%%%%%%%%%%%%%% NALOGA 2
+\needspace{12\baselineskip}
+\begin{naloga}[-- Notranji in zunanji koti trikotnika]
+\begin{minipage}[t]{0.62\textwidth}\vspace{0pt}
+\begin{enumerate}[a)]
+\item V trikotniku je $\alpha=47^\circ$ in $\beta=68^\circ$. Izračunaj kot $\gamma$ in vse zunanje kote $\alpha',\beta',\gamma'$.
+\item Notranji koti trikotnika so v razmerju $\alpha:\beta:\gamma=3:4:5$. Izračunaj notranje in zunanje kote.
+\item V trikotniku je $\alpha=70^\circ$ in $\beta=50^\circ$. Simetrali kotov $\alpha$ in $\beta$ se sekata v točki $S$. Izračunaj kot $\angle ASB$.
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.33\textwidth}\vspace{0pt}\centering
+\begin{tikzpicture}[scale=0.7]
+\coordinate (A) at (0,0); \coordinate (B) at (5,0); \coordinate (C) at (1.4,3.2);
+\draw[thick] (A)--(B)--(C)--cycle;
+\coordinate (X) at (6.4,0); \draw[dashed] (B)--(X);
+\pic[draw,angle radius=0.5cm,"$\alpha$",angle eccentricity=1.5] {angle=B--A--C};
+\pic[draw,angle radius=0.5cm,"$\beta$",angle eccentricity=1.5] {angle=C--B--A};
+\pic[draw,ffqqqq,angle radius=0.45cm,"$\beta'$",angle eccentricity=1.8] {angle=X--B--C};
+\node[below left] at (A) {$A$}; \node[below] at (B) {$B$}; \node[above] at (C) {$C$};
+\end{tikzpicture}
+\end{minipage}
+\end{naloga}
+
+%%%%%%%%%%%%%%%%%%%% NALOGA 3
+\needspace{12\baselineskip}
+\begin{naloga}[-- Konstrukcije trikotnikov in štirikotnikov]
+Načrtaj lik z danimi podatki in zapiši postopek konstrukcije.
+\begin{enumerate}[a)]
+\item Trikotnik $ABC$: $c=7\,\mathrm{cm},\ \alpha=45^\circ,\ b=5\,\mathrm{cm}$; trikotniku očrtaj krožnico.
+\item Paralelogram $ABCD$: $a=5\,\mathrm{cm},\ b=3{,}5\,\mathrm{cm},\ \alpha=60^\circ$. Izmeri dolžini diagonal.
+\end{enumerate}
+\end{naloga}
+
+%%%%%%%%%%%%%%%%%%%% NALOGA 4
+\needspace{12\baselineskip}
+\begin{naloga}[-- Središčni in obodni kot]
+\begin{minipage}[t]{0.58\textwidth}\vspace{0pt}
+\begin{enumerate}[a)]
+\item Obodni kot $\angle ACB$ nad tetivo $AB$ meri $42^\circ$. Koliko meri pripadajoči središčni kot $\angle ASB$?
+\item Daljica $AB$ je premer krožnice, točka $C$ leži na krožnici in $\angle CAB=34^\circ$. Izračunaj $\angle ACB$ in $\angle ABC$.
+\item Štirikotnik $ABCD$ je tetiven, $\alpha=82^\circ$ in $\beta=105^\circ$. Izračunaj $\gamma$ in $\delta$ ter utemelji.
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.38\textwidth}\vspace{0pt}\centering
+\begin{tikzpicture}[scale=0.85]
+\draw[thick] (0,0) circle (1.5);
+\coordinate (S) at (0,0); \coordinate (A) at (210:1.5); \coordinate (B) at (330:1.5); \coordinate (C) at (110:1.5);
+\draw[qqqqff,thick] (A)--(S)--(B); \draw[ffqqqq,thick] (A)--(C)--(B); \draw (A)--(B);
+\fill (S) circle (1.5pt) node[above right] {$S$};
+\node[below left] at (A) {$A$}; \node[below right] at (B) {$B$}; \node[above] at (C) {$C$};
+\node at (0,-2) {a)};
+\end{tikzpicture}
+\hspace{0.3cm}
+\begin{tikzpicture}[scale=0.85]
+\draw[thick] (0,0) circle (1.5);
+\coordinate (A) at (180:1.5); \coordinate (B) at (0:1.5); \coordinate (C) at (68:1.5);
+\draw[thick] (A)--(B)--(C)--cycle;
+\fill (0,0) circle (1.5pt) node[below] {$S$};
+\node[left] at (A) {$A$}; \node[right] at (B) {$B$}; \node[above right] at (C) {$C$};
+\node at (0,-2) {b)};
+\end{tikzpicture}
+\end{minipage}
+\end{naloga}
+
+%%%%%%%%%%%%%%%%%%%% NALOGA 5
+\needspace{12\baselineskip}
+\begin{naloga}[-- Diagonale in notranji koti $n$-kotnika]
+Uporabi: število diagonal $\ds d=\frac{n(n-3)}{2}$, vsota notranjih kotov $\ds \Sigma=(n-2)\cdot180^\circ$.
+\begin{enumerate}[a)]
+\item Za desetkotnik izračunaj število diagonal iz enega oglišča, število vseh diagonal, vsoto notranjih kotov in notranji kot pravilnega desetkotnika.
+\item Koliko stranic ima mnogokotnik, ki ima $20$ diagonal?
+\item Notranji kot pravilnega mnogokotnika meri $150^\circ$. Koliko stranic in koliko diagonal ima?
+\end{enumerate}
+\end{naloga}
+
+%%%%%%%%%%%%%%%%%%%% NALOGA 6
+\needspace{12\baselineskip}
+\begin{naloga}[-- Podobnost trikotnikov]
+\begin{minipage}[t]{0.58\textwidth}\vspace{0pt}
+\begin{enumerate}[a)]
+\item V trikotniku $ABC$ je $DE\parallel AB$, $D\in AC$, $E\in BC$. Velja $|CD|=4\,\mathrm{cm}$, $|DA|=2\,\mathrm{cm}$, $|CE|=5\,\mathrm{cm}$ in $|DE|=6\,\mathrm{cm}$. Izračunaj $|AB|$ in $|EB|$.
+\item Stranice trikotnika merijo $5$, $6$ in $8\,\mathrm{cm}$. Podoben trikotnik ima najdaljšo stranico $12\,\mathrm{cm}$. Izračunaj ostali stranici in razmerje obsegov.
+\item Palica, visoka $1{,}2\,\mathrm{m}$, meče $0{,}9\,\mathrm{m}$ dolgo senco. Stolp ob istem času meče $21\,\mathrm{m}$ dolgo senco. Kako visok je stolp?
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.38\textwidth}\vspace{0pt}\centering
+\begin{tikzpicture}[scale=0.75]
+\coordinate (A) at (0,0); \coordinate (B) at (6,0); \coordinate (C) at (2,3.6);
+\coordinate (D) at ($(C)!0.6667!(A)$); \coordinate (E) at ($(C)!0.6667!(B)$);
+\draw[thick] (A)--(B)--(C)--cycle; \draw[thick,qqqqff] (D)--(E);
+\fill (D) circle (1.5pt); \fill (E) circle (1.5pt);
+\node[below left] at (A) {$A$}; \node[below right] at (B) {$B$}; \node[above] at (C) {$C$};
+\node[left] at (D) {$D$}; \node[right] at (E) {$E$};
+\node[left] at ($(C)!0.5!(D)$) {\small $4$}; \node[left] at ($(D)!0.5!(A)$) {\small $2$};
+\node[right] at ($(C)!0.5!(E)$) {\small $5$};
+\node[above,qqqqff] at ($(D)!0.5!(E)$) {\small $6$};
+\node at (3,-0.7) {a)};
+\end{tikzpicture}
+\end{minipage}
+\end{naloga}
+
+%%%%%%%%%%%%%%%%%%%% NALOGA 7
+\needspace{12\baselineskip}
+\begin{naloga}[-- Kotne funkcije v pravokotnem trikotniku]
+\begin{minipage}[t]{0.58\textwidth}\vspace{0pt}
+Pravokotni trikotnik $ABC$ ima pravi kot pri $C$. Kote izračunaj na stotinko stopinje natančno, dolžine na dve decimalki.
+\begin{enumerate}[a)]
+\item $a=8\,\mathrm{cm},\ b=15\,\mathrm{cm}$: izračunaj $c$, vse štiri kotne funkcije kota $\alpha$ ter kota $\alpha$ in $\beta$.
+\item $c=12\,\mathrm{cm},\ \beta=40^\circ$: izračunaj $a$, $b$ in $\alpha$.
+\item Lestev, dolga $5\,\mathrm{m}$, je naslonjena na steno in s tlemi oklepa kot $65^\circ$. Kako visoko seže lestev in kako daleč od stene je njen spodnji konec?
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.38\textwidth}\vspace{0pt}\centering
+\begin{tikzpicture}[scale=0.8]
+\coordinate (A) at (0,0); \coordinate (B) at (5,3); \coordinate (C) at (5,0);
+\draw[thick] (A)--(C)--(B)--cycle;
+\draw (4.7,0)--(4.7,0.3)--(5,0.3);
+\pic[draw,angle radius=0.8cm,"$\alpha$",angle eccentricity=1.4] {angle=C--A--B};
+\pic[draw,angle radius=0.6cm,"$\beta$",angle eccentricity=1.5] {angle=A--B--C};
+\node[below left] at (A) {$A$}; \node[below right] at (C) {$C$}; \node[above] at (B) {$B$};
+\node[below] at (2.5,0) {$b$}; \node[right] at (5,1.5) {$a$}; \node[above left] at (2.5,1.5) {$c$};
+\end{tikzpicture}
+\end{minipage}
+\end{naloga}
+\end{document}
+
+
+
+\newpage
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% REŠITVE
+\begin{resitev}[-- Krožnici v ravnini, trikotniška neenakost]
+\begin{enumerate}[a)]
+\item $d>r_1+r_2$ ($7>6$): krožnici ležita druga zunaj druge, ni skupnih točk.
+\item $d=r_1-r_2$ ($2=2$): notranji dotik, ena skupna točka.
+\item $r_1-r_2<d<r_1+r_2$ ($2<5<10$): krožnici se sekata, dve skupni točki.
+\item Ne, ker $4+7=11<12$.
+\item $10-6<x<10+6\Rightarrow4<x<16$; možne dolžine $5,6,\dots,15$, torej $11$ možnosti.
+\item $\left(\frac{|AB|}{2}\right)^2=13^2-5^2=144\Rightarrow\frac{|AB|}{2}=12\Rightarrow|AB|=24\,\mathrm{cm}$
+\end{enumerate}
+\end{resitev}
+
+\begin{resitev}[-- Notranji in zunanji koti trikotnika]
+\begin{enumerate}[a)]
+\item $\gamma=65^\circ$; \ $\alpha'=133^\circ$, $\beta'=112^\circ$, $\gamma'=115^\circ$
+\item $12x=180^\circ\Rightarrow x=15^\circ$: $\alpha=45^\circ$, $\beta=60^\circ$, $\gamma=75^\circ$; \ $\alpha'=135^\circ$, $\beta'=120^\circ$, $\gamma'=105^\circ$
+\item $\angle ASB=180^\circ-\frac{\alpha}{2}-\frac{\beta}{2}=180^\circ-35^\circ-25^\circ=120^\circ$
+\end{enumerate}
+\end{resitev}
+
+\begin{resitev}[-- Konstrukcije trikotnikov in štirikotnikov]
+\begin{enumerate}[a)]
+\item 1.~Nariši $AB=c=7\,\mathrm{cm}$. 2.~V $A$ načrtaj kot $45^\circ$. 3.~Na kraku odmeri $AC=b=5\,\mathrm{cm}$. 4.~Poveži $B$ in $C$. 5.~Simetrali dveh stranic se sekata v središču $O$; nariši očrtano krožnico. Ena rešitev.
+\item 1.~Nariši $AB=a=5\,\mathrm{cm}$. 2.~V $A$ načrtaj kot $60^\circ$ in odmeri $AD=b=3{,}5\,\mathrm{cm}$. 3.~Skozi $D$ vzporednica z $AB$, skozi $B$ vzporednica z $AD$; presečišče je $C$. \ $e\approx7{,}40\,\mathrm{cm}$, $f\approx4{,}44\,\mathrm{cm}$.
+\end{enumerate}
+\end{resitev}
+
+\begin{resitev}[-- Središčni in obodni kot]
+\begin{enumerate}[a)]
+\item $\angle ASB=2\cdot42^\circ=84^\circ$
+\item $\angle ACB=90^\circ$ (Talesov izrek), \ $\angle ABC=90^\circ-34^\circ=56^\circ$
+\item Nasprotna kota tetivnega štirikotnika sta suplementarna: $\gamma=180^\circ-82^\circ=98^\circ$, $\delta=180^\circ-105^\circ=75^\circ$
+\end{enumerate}
+\end{resitev}
+
+\begin{resitev}[-- Diagonale in notranji koti $n$-kotnika]
+\begin{enumerate}[a)]
+\item Iz enega oglišča $n-3=7$; vseh $\frac{10\cdot7}{2}=35$; $\Sigma=8\cdot180^\circ=1440^\circ$; notranji kot $144^\circ$.
+\item $\frac{n(n-3)}{2}=20\Rightarrow n^2-3n-40=0\Rightarrow(n-8)(n+5)=0\Rightarrow n=8$
+\item Zunanji kot $30^\circ$, \ $n=\frac{360^\circ}{30^\circ}=12$; \ $d=\frac{12\cdot9}{2}=54$
+\end{enumerate}
+\end{resitev}
+
+\begin{resitev}[-- Podobnost trikotnikov]
+\begin{enumerate}[a)]
+\item $k=\frac{|CA|}{|CD|}=\frac64=1{,}5$: \ $|AB|=1{,}5\cdot6=9\,\mathrm{cm}$; \ $|CB|=1{,}5\cdot5=7{,}5\,\mathrm{cm}\Rightarrow|EB|=2{,}5\,\mathrm{cm}$
+\item $k=\frac{12}{8}=1{,}5$: stranici $7{,}5\,\mathrm{cm}$ in $9\,\mathrm{cm}$; \ razmerje obsegov $28{,}5:19=3:2$
+\item $\frac{h}{21}=\frac{1{,}2}{0{,}9}\Rightarrow h=28\,\mathrm{m}$
+\end{enumerate}
+\end{resitev}
+
+\begin{resitev}[-- Kotne funkcije v pravokotnem trikotniku]
+\begin{enumerate}[a)]
+\item $c=\sqrt{64+225}=17\,\mathrm{cm}$; \ $\sin\alpha=\frac{8}{17}$, $\cos\alpha=\frac{15}{17}$, $\tan\alpha=\frac{8}{15}$, $\cot\alpha=\frac{15}{8}$; \ $\alpha\approx28{,}07^\circ$, $\beta\approx61{,}93^\circ$
+\item $\alpha=50^\circ$; \ $a=c\cos\beta\approx9{,}19\,\mathrm{cm}$, \ $b=c\sin\beta\approx7{,}71\,\mathrm{cm}$
+\item $h=5\sin65^\circ\approx4{,}53\,\mathrm{m}$, \ $x=5\cos65^\circ\approx2{,}11\,\mathrm{m}$
+\end{enumerate}
+\end{resitev}
+
+\end{document}

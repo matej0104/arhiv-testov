@@ -1,0 +1,458 @@
+\PassOptionsToPackage{usenames,dvipsnames}{xcolor}
+\documentclass[a4paper,12pt]{letter}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[english,slovene]{babel}
+\usepackage[tikz]{bclogo}
+\usepackage{qrcode,marvosym}
+\usepackage{pgf,tikz,pgfplots}
+\pgfplotsset{compat=1.14}
+\usepackage{mathrsfs}
+\usetikzlibrary{arrows}
+\usepackage{graphicx}
+\newcommand{\ds}{\displaystyle}
+\usepackage{fancybox}
+\usepackage{amsfonts}
+\usepackage{amsmath}
+\usepackage{wallpaper}
+\usepackage{hyperref}
+\usepackage{array}
+\newcolumntype{M}[1]{>{\centering\arraybackslash}m{#1}}
+\newcolumntype{N}{@{}m{0pt}@{}}
+\usepackage{fancyhdr,enumerate}
+\newcommand{\ora}{\overrightarrow}
+\renewcommand{\headrulewidth}{3pt}
+\renewcommand{\headrule}{\hbox to\headwidth{%
+  \color{gray}\leaders\hrule height \headrulewidth\hfill}}
+\renewcommand{\footrulewidth}{2pt}
+\renewcommand{\footrule}{\hbox to\headwidth{%
+  \color{brown}\leaders\hrule height \footrulewidth\hfill}}
+\usepackage{gensymb}
+\usepackage{amssymb}
+  \textwidth 20 true cm
+  \oddsidemargin -2 true cm
+  \evensidemargin -2 true cm
+  \topmargin -3.5 true cm
+  \textheight 27.5 true cm
+  \linespread{1.2}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\footrulewidth}{1.9pt}
+\definecolor{qqwuqq}{rgb}{1,0,0}
+\definecolor{qqqqff}{rgb}{0,0,1}
+\definecolor{qqffqq}{rgb}{0,1,0}
+\definecolor{ffqqqq}{rgb}{1,0,0}
+\definecolor{zzuxux}{rgb}{0,0,0}
+\usepackage{mdframed}
+\usepackage{multicol}
+\definecolor{bgblue}{RGB}{0,0,253}
+\usepackage{eurosym}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newcounter{tocke}
+\setcounter{tocke}{0}
+\usepackage{tikz-3dplot}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\mdfdefinestyle{theoremstyle}{%
+linecolor=brown!40,linewidth=1pt,%
+frametitlerule=true,%
+frametitlebackgroundcolor=brown!50,
+innertopmargin=\topskip,
+}
+\mdfdefinestyle{theoremstyle1}{%
+nobreak=true,
+linecolor=brown,middlelinewidth=1pt,%
+frametitlerule=true,%
+apptotikzsetting={\tikzset{mdfframetitlebackground/.append style={%
+shade,left color=black!40, right color=gray!10},
+mdfbackground/.append style={
+top color=white!100!white,
+bottom color=black!5
+},
+}},
+frametitlerulecolor=gray,
+frametitlerulewidth=2pt,
+innertopmargin=\topskip,
+innerbottommargin=\topskip,
+}
+\mdtheorem[style=theoremstyle1]{naloga}{Naloga}
+\mdtheorem[style=theoremstyle]{resitev}{Analiza Naloge}
+\mdtheorem[style=theoremstyle]{kriterij}{\v{S}tevilo dose\v{z}enih to\v{c}k na testu}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\usepackage[table]{xcolor}
+\usepackage[printwatermark]{xwatermark}
+\newwatermark[allpages,color=brown!2,angle=45,scale=5,
+xpos=-5,ypos=0]{matej.info}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{document}
+\pagestyle{fancy}
+\renewcommand\headrulewidth{0pt}
+\lhead{}\chead{}\rhead{}
+\rfoot{\vspace*{-2\baselineskip}}
+\renewcommand{\vec}{\overrightarrow}
+%%%%%%%%%%%%%%%%%%%% podatki zbirke -- tu spreminjaj
+\def\programletnik{\text{NPI 1}}
+\def\naslov{Zbirka nalog - }
+\def\sklop{Plo\v{s}\v{c}ine in obsegi likov}
+%%%%%%%%%%%%%%%%%%%% pomozni ukazi
+\newcommand{\cm}{\,\mathrm{cm}}
+\newcommand{\cmk}{\,\mathrm{cm}^2}
+\tikzset{lik/.style={thick,draw=brown!70!black,fill=brown!10},
+vis/.style={dashed,thick,blue},
+diag/.style={dashed,thin}}
+% \primer{oznaka}{skica}{kaj izracunamo}
+\newcommand{\primer}[3]{\begin{minipage}[t]{0.32\linewidth}\centering
+\textbf{#1)}\\[1mm]
+#2\\[1mm]
+Izra\v{c}unaj: #3
+\end{minipage}}
+%%%%%%%%%%%%%%%%%%%%
+\begin{minipage}{20cm}
+\begin{bclogo}[couleur=brown!30,
+  arrondi=0,ombre=true, couleurOmbre=gray!50,
+logo =\bcplume,
+  noborder=true]
+{\textrm{{\Large{\naslov \sklop} \Huge{}
+\large{} \hfill $\programletnik$}}}
+\end{bclogo}
+\end{minipage}
+\begin{minipage}{20cm}
+\begin{bclogo}[couleur=brown!30,
+  arrondi=0,ombre=true, couleurOmbre=gray!50,
+logo =\bcplume,
+  noborder=true]
+{\textrm{{\raisebox{-0.3cm}{\large{Ime in Priimek: \rule{10cm}{0.1mm}} \Huge{}
+\large{} \hfill $ $}}}}
+\end{bclogo}
+\end{minipage}
+
+Skice niso v merilu. V vsakem primeru iz podatkov na skici izra\v{c}unaj neznane koli\v{c}ine.
+
+%%%%%%%%%%%%%%%%%%%% NALOGA 1 -- kvadrat
+\begin{naloga}[-- Kvadrat]
+\primer{a}{\begin{tikzpicture}[font=\small]
+\draw[lik] (0,0) rectangle (2.2,2.2);
+\node at (1.1,1.1) {$p=49\cmk$};
+\node[below] at (1.1,0) {$a$};
+\end{tikzpicture}}{$a$, $o$}\hfill
+\primer{b}{\begin{tikzpicture}[font=\small]
+\draw[lik] (0,0) rectangle (2.2,2.2);
+\node[below] at (1.1,0) {$a=6\cm$};
+\end{tikzpicture}}{$p$, $o$}\hfill
+\primer{c}{\begin{tikzpicture}[font=\small]
+\draw[lik] (0,0) rectangle (2.2,2.2);
+\node at (1.1,1.1) {$o=36\cm$};
+\node[below] at (1.1,0) {$a$};
+\end{tikzpicture}}{$a$, $p$}
+\end{naloga}
+
+%%%%%%%%%%%%%%%%%%%% NALOGA 2 -- pravokotnik
+\begin{naloga}[-- Pravokotnik]
+\primer{a}{\begin{tikzpicture}[font=\small]
+\draw[lik] (0,0) rectangle (3.2,2);
+\node at (1.6,1) {$p=48\cmk$};
+\node[below] at (1.6,0) {$a=8\cm$};
+\node[right] at (3.2,1) {$b$};
+\end{tikzpicture}}{$b$, $o$}\hfill
+\primer{b}{\begin{tikzpicture}[font=\small]
+\draw[lik] (0,0) rectangle (3.2,2);
+\node[below] at (1.6,0) {$a=12\cm$};
+\node[right] at (3.2,1) {$b=5\cm$};
+\end{tikzpicture}}{$p$, $o$}\hfill
+\primer{c}{\begin{tikzpicture}[font=\small]
+\draw[lik] (0,0) rectangle (3.2,2);
+\node at (1.6,1) {$o=30\cm$};
+\node[below] at (1.6,0) {$a=9\cm$};
+\node[right] at (3.2,1) {$b$};
+\end{tikzpicture}}{$b$, $p$}
+\end{naloga}
+
+%%%%%%%%%%%%%%%%%%%% NALOGA 3 -- trikotnik
+\begin{naloga}[-- Trikotnik]
+\primer{a}{\begin{tikzpicture}[font=\small]
+\draw[lik] (0,0)--(3.5,0)--(1.25,3)--cycle;
+\draw[vis] (1.25,3)--(1.25,0);
+\draw (1.45,0)--(1.45,0.2)--(1.25,0.2);
+\node[below] at (1.75,0) {$c=14\cm$};
+\node[left] at (0.62,1.5) {$b=13\cm$};
+\node[right] at (2.4,1.5) {$a=15\cm$};
+\node[anchor=west,font=\footnotesize] at (1.25,0.75) {$v_c=12\cm$};
+\end{tikzpicture}}{$p$, $o$}\hfill
+\primer{b}{\begin{tikzpicture}[font=\small]
+\draw[lik] (0,0)--(4.2,0)--(3,1.6)--cycle;
+\draw[vis] (3,1.6)--(3,0);
+\draw (3.2,0)--(3.2,0.2)--(3,0.2);
+\node[below] at (2.1,0) {$c=21\cm$};
+\node[above left] at (1.5,0.8) {$b=17\cm$};
+\node[right] at (3.6,0.8) {$a=10\cm$};
+\node[left] at (3,0.6) {$v_c$};
+\node at (2.1,-0.8) {$p=84\cmk$};
+\end{tikzpicture}}{$v_c$, $o$}\hfill
+\primer{c}{\begin{tikzpicture}[font=\small]
+\draw[lik] (0,0)--(3.6,0)--(1.8,2.4)--cycle;
+\draw[vis] (1.8,2.4)--(1.8,0);
+\draw (2,0)--(2,0.2)--(1.8,0.2);
+\node[below] at (1.8,0) {$c=12\cm$};
+\node[left] at (0.9,1.2) {$b$};
+\node[right] at (2.7,1.2) {$a=10\cm$};
+\node[anchor=west,font=\footnotesize] at (1.8,0.75) {$v_c=8\cm$};
+\node at (1.8,-0.8) {$o=32\cm$};
+\end{tikzpicture}}{$b$, $p$}
+\end{naloga}
+
+%%%%%%%%%%%%%%%%%%%% NALOGA 4 -- pravokotni trikotnik
+\begin{naloga}[-- Pravokotni trikotnik]
+\primer{a}{\begin{tikzpicture}[font=\small]
+\draw[lik] (0,0)--(2.8,0)--(0,2.1)--cycle;
+\draw (0.25,0)--(0.25,0.25)--(0,0.25);
+\node[left] at (0,1.05) {$a=6\cm$};
+\node[below] at (1.4,0) {$b=8\cm$};
+\node[above right] at (1.4,1.05) {$c$};
+\end{tikzpicture}}{$c$, $p$, $o$}\hfill
+\primer{b}{\begin{tikzpicture}[font=\small]
+\draw[lik] (0,0)--(3.2,0)--(0,1.5)--cycle;
+\draw (0.25,0)--(0.25,0.25)--(0,0.25);
+\node[left] at (0,0.75) {$a=5\cm$};
+\node[below] at (1.6,0) {$b$};
+\node[above right] at (1.6,0.75) {$c=13\cm$};
+\end{tikzpicture}}{$b$, $p$, $o$}\hfill
+\primer{c}{\begin{tikzpicture}[font=\small]
+\draw[lik] (0,0)--(2.8,0)--(0,2.1)--cycle;
+\draw (0.25,0)--(0.25,0.25)--(0,0.25);
+\draw[vis] (0,0)--(1.008,1.344);
+\node[left] at (0,1.05) {$a=15\cm$};
+\node[below] at (1.4,0) {$b$};
+\node[above right] at (1.9,0.68) {$c$};
+\node[font=\footnotesize] at (0.75,0.5) {$v_c$};
+\node at (1.4,-0.8) {$p=150\cmk$};
+\end{tikzpicture}}{$b$, $c$, $o$, $v_c$}
+\end{naloga}
+
+%%%%%%%%%%%%%%%%%%%% NALOGA 5 -- paralelogram
+\begin{naloga}[-- Paralelogram]
+\primer{a}{\begin{tikzpicture}[font=\small]
+\draw[lik] (0,0)--(3,0)--(4.2,1.6)--(1.2,1.6)--cycle;
+\draw[vis] (1.2,1.6)--(1.2,0);
+\draw (1.4,0)--(1.4,0.2)--(1.2,0.2);
+\node[below] at (1.5,0) {$a=15\cm$};
+\node[left] at (0.6,0.8) {$b=10\cm$};
+\node[anchor=west,font=\footnotesize] at (1.2,0.8) {$v_a=8\cm$};
+\end{tikzpicture}}{$p$, $o$, $v_b$}\hfill
+\primer{b}{\begin{tikzpicture}[font=\small]
+\draw[lik] (0,0)--(2.4,0)--(3.4,2.4)--(1,2.4)--cycle;
+\draw[vis] (1,2.4)--(1,0);
+\draw (1.2,0)--(1.2,0.2)--(1,0.2);
+\node[below] at (0.5,0) {$5\cm$};
+\node[above] at (2.2,2.4) {$a=12\cm$};
+\node[left] at (0.5,1.2) {$b=13\cm$};
+\node[right] at (1,1.2) {$v_a$};
+\end{tikzpicture}}{$v_a$, $p$, $o$}\hfill
+\primer{c}{\begin{tikzpicture}[font=\small]
+\draw[lik] (0,0)--(3,0)--(4.5,2)--(1.5,2)--cycle;
+\draw[vis] (1.5,2)--(1.5,0);
+\draw (1.7,0)--(1.7,0.2)--(1.5,0.2);
+\node[below] at (0.75,0) {$6\cm$};
+\node[above] at (3,2) {$a=12\cm$};
+\node[left] at (0.75,1) {$b$};
+\node[right] at (1.5,1.4) {$v_a$};
+\node at (2.8,0.8) {$p=96\cmk$};
+\end{tikzpicture}}{$v_a$, $b$, $o$}
+\end{naloga}
+
+%%%%%%%%%%%%%%%%%%%% NALOGA 6 -- romb
+\begin{naloga}[-- Romb]
+\primer{a}{\begin{tikzpicture}[font=\small]
+\draw[lik] (-1.8,0)--(0,-1.3)--(1.8,0)--(0,1.3)--cycle;
+\draw[diag] (-1.8,0)--(1.8,0) (0,-1.3)--(0,1.3);
+\node[below,font=\footnotesize,fill=brown!10,inner sep=1pt] at (0.9,-0.05) {$e=30\cm$};
+\node[left,font=\footnotesize] at (0,0.65) {$f=16\cm$};
+\node[above right] at (0.9,0.65) {$a$};
+\end{tikzpicture}}{$a$, $p$, $o$}\hfill
+\primer{b}{\begin{tikzpicture}[font=\small]
+\draw[lik] (-1.7,0)--(0,-1.2)--(1.7,0)--(0,1.2)--cycle;
+\draw[diag] (-1.7,0)--(1.7,0) (0,-1.2)--(0,1.2);
+\node[below,font=\footnotesize,fill=brown!10,inner sep=1pt] at (0.85,-0.05) {$e=24\cm$};
+\node[left] at (0,0.6) {$f$};
+\node[above right] at (0.85,0.6) {$a=13\cm$};
+\end{tikzpicture}}{$f$, $p$, $o$}\hfill
+\primer{c}{\begin{tikzpicture}[font=\small]
+\draw[lik] (-0.9,0)--(0,-1.2)--(0.9,0)--(0,1.2)--cycle;
+\draw[diag] (-0.9,0)--(0.9,0) (0,-1.2)--(0,1.2);
+\node[below right,font=\footnotesize,fill=brown!10,inner sep=1pt] at (0.05,-0.05) {$e=12\cm$};
+\node[left] at (0,0.6) {$f$};
+\node[above right] at (0.45,0.6) {$a$};
+\node at (0,-1.6) {$o=40\cm$};
+\end{tikzpicture}}{$a$, $f$, $p$}
+\end{naloga}
+
+%%%%%%%%%%%%%%%%%%%% NALOGA 7 -- deltoid
+\begin{naloga}[-- Deltoid]
+\primer{a}{\begin{tikzpicture}[font=\small]
+\draw[lik] (0,0.84)--(1.12,0)--(0,-2.1)--(-1.12,0)--cycle;
+\draw[diag] (0,0.84)--(0,-2.1) (-1.12,0)--(1.12,0);
+\node[above] at (0,0.84) {$A$};
+\node[right] at (1.12,0) {$B$};
+\node[below] at (0,-2.1) {$C$};
+\node[left] at (-1.12,0) {$D$};
+\node[below left,font=\footnotesize] at (0,0) {$S$};
+\node[above right] at (0.56,0.42) {$a$};
+\node[right] at (0.56,-1.05) {$b$};
+\node[below,align=center,font=\footnotesize] at (0,-2.5) {$e=21\cm$, $f=16\cm$\\$\overline{AS}=6\cm$};
+\end{tikzpicture}}{$a$, $b$, $p$, $o$}\hfill
+\primer{b}{\begin{tikzpicture}[font=\small]
+\draw[lik] (0,0.6)--(1.44,0)--(0,-1.92)--(-1.44,0)--cycle;
+\draw[diag] (0,0.6)--(0,-1.92) (-1.44,0)--(1.44,0);
+\node[above] at (0,0.6) {$A$};
+\node[right] at (1.44,0) {$B$};
+\node[below] at (0,-1.92) {$C$};
+\node[left] at (-1.44,0) {$D$};
+\node[below left,font=\footnotesize] at (0,0) {$S$};
+\node[above right] at (0.72,0.3) {$a=13\cm$};
+\node[right] at (0.72,-0.96) {$b=20\cm$};
+\node[below,font=\footnotesize] at (0,-2.35) {$f=24\cm$};
+\end{tikzpicture}}{$e$, $p$, $o$}\hfill
+\primer{c}{\begin{tikzpicture}[font=\small]
+\draw[lik] (0,0.72)--(1.35,0)--(0,-1.8)--(-1.35,0)--cycle;
+\draw[diag] (0,0.72)--(0,-1.8) (-1.35,0)--(1.35,0);
+\node[above] at (0,0.72) {$A$};
+\node[right] at (1.35,0) {$B$};
+\node[below] at (0,-1.8) {$C$};
+\node[left] at (-1.35,0) {$D$};
+\node[below left,font=\footnotesize] at (0,0) {$S$};
+\node[above right] at (0.68,0.36) {$a$};
+\node[right] at (0.68,-0.9) {$b$};
+\node[below,align=center,font=\footnotesize] at (0,-2.2) {$p=420\cmk$, $e=28\cm$\\$\overline{AS}=8\cm$};
+\end{tikzpicture}}{$f$, $a$, $b$, $o$}
+\end{naloga}
+
+%%%%%%%%%%%%%%%%%%%% NALOGA 8 -- trapez
+\begin{naloga}[-- Trapez]
+\primer{a}{\begin{tikzpicture}[font=\small]
+\draw[lik] (0,0)--(3.5,0)--(2.5,1.2)--(1,1.2)--cycle;
+\draw[vis] (1,1.2)--(1,0);
+\draw (1.2,0)--(1.2,0.2)--(1,0.2);
+\node[below] at (1.75,0) {$a=14\cm$};
+\node[above] at (1.75,1.2) {$c=6\cm$};
+\node[anchor=west,font=\footnotesize] at (1,0.55) {$v=3\cm$};
+\node[right] at (3,0.6) {$b$};
+\node[below,font=\footnotesize] at (1.75,-0.45) {enakokraki trapez};
+\end{tikzpicture}}{$p$, $b$, $o$}\hfill
+\primer{b}{\begin{tikzpicture}[font=\small]
+\draw[lik] (0,0)--(3.4,0)--(2.38,1.36)--(1.02,1.36)--cycle;
+\draw[vis] (1.02,1.36)--(1.02,0);
+\draw (1.22,0)--(1.22,0.2)--(1.02,0.2);
+\node[below] at (1.7,0) {$a=20\cm$};
+\node[above] at (1.7,1.36) {$c=8\cm$};
+\node[right] at (1.02,0.68) {$v$};
+\node[right] at (2.89,0.68) {$b=10\cm$};
+\node[below,font=\footnotesize] at (1.7,-0.45) {enakokraki trapez};
+\end{tikzpicture}}{$v$, $p$, $o$}\hfill
+\primer{c}{\begin{tikzpicture}[font=\small]
+\draw[lik] (0,0)--(3.3,0)--(1.98,1.76)--(0,1.76)--cycle;
+\draw (0.2,0)--(0.2,0.2)--(0,0.2);
+\draw (0.2,1.76)--(0.2,1.56)--(0,1.56);
+\node[below] at (1.65,0) {$a=15\cm$};
+\node[above] at (0.99,1.76) {$c=9\cm$};
+\node[left] at (0,0.88) {$v$};
+\node[right] at (2.64,0.88) {$b$};
+\node at (1.1,0.8) {$p=96\cmk$};
+\node[below,font=\footnotesize] at (1.65,-0.45) {pravokotni trapez};
+\end{tikzpicture}}{$v$, $b$, $o$}
+\end{naloga}
+
+
+%%%%%%%%%%%%%%%%%%%% TABELA KONCNIH REZULTATOV
+\vspace{5mm}
+{\Large\textbf{Kon\v{c}ni rezultati}}\\[1mm]
+{\small Dol\v{z}ine so v $\cm$, plo\v{s}\v{c}ine v $\cmk$.}
+\begin{center}
+{\small\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{|M{3.2cm}|M{3.9cm}|M{3.9cm}|M{3.9cm}|}
+\hline
+\rowcolor{brown!25}\textbf{Naloga} & \textbf{a)} & \textbf{b)} & \textbf{c)} \\ \hline
+1 -- Kvadrat & $a=7$, $o=28$ & $p=36$, $o=24$ & $a=9$, $p=81$ \\ \hline
+2 -- Pravokotnik & $b=6$, $o=28$ & $p=60$, $o=34$ & $b=6$, $p=54$ \\ \hline
+3 -- Trikotnik & $p=84$, $o=42$ & $v_c=8$, $o=48$ & $b=10$, $p=48$ \\ \hline
+4 -- Pravokotni trikotnik & $c=10$, $p=24$, $o=24$ & $b=12$, $p=30$, $o=30$ & $b=20$, $c=25$, $o=60$, $v_c=12$ \\ \hline
+5 -- Paralelogram & $p=120$, $o=50$, $v_b=12$ & $v_a=12$, $p=144$, $o=50$ & $v_a=8$, $b=10$, $o=44$ \\ \hline
+6 -- Romb & $a=17$, $p=240$, $o=68$ & $f=10$, $p=120$, $o=52$ & $a=10$, $f=16$, $p=96$ \\ \hline
+7 -- Deltoid & $a=10$, $b=17$, $p=168$, $o=54$ & $e=21$, $p=252$, $o=66$ & $f=30$, $a=17$, $b=25$, $o=84$ \\ \hline
+8 -- Trapez & $p=30$, $b=5$, $o=30$ & $v=8$, $p=112$, $o=48$ & $v=8$, $b=10$, $o=42$ \\ \hline
+\end{tabular}}
+\end{center}
+
+\newpage
+{\Large\textbf{Re\v{s}itve s postopki}}
+
+\begin{resitev}[-- Kvadrat]
+\begin{enumerate}[a)]
+\item $a=\sqrt{p}=\sqrt{49}=7\cm$, \quad $o=4a=4\cdot 7=28\cm$
+\item $p=a^2=6^2=36\cmk$, \quad $o=4a=4\cdot 6=24\cm$
+\item $a=o:4=36:4=9\cm$, \quad $p=a^2=9^2=81\cmk$
+\end{enumerate}
+\end{resitev}
+
+\begin{resitev}[-- Pravokotnik]
+\begin{enumerate}[a)]
+\item $p=a\cdot b \Rightarrow b=p:a=48:8=6\cm$, \quad $o=2(a+b)=2(8+6)=28\cm$
+\item $p=a\cdot b=12\cdot 5=60\cmk$, \quad $o=2(a+b)=2(12+5)=34\cm$
+\item $o=2(a+b) \Rightarrow b=o:2-a=15-9=6\cm$, \quad $p=a\cdot b=9\cdot 6=54\cmk$
+\end{enumerate}
+\end{resitev}
+
+\begin{resitev}[-- Trikotnik]
+\begin{enumerate}[a)]
+\item $p=\dfrac{c\cdot v_c}{2}=\dfrac{14\cdot 12}{2}=84\cmk$, \quad $o=a+b+c=15+13+14=42\cm$
+\item $p=\dfrac{c\cdot v_c}{2} \Rightarrow v_c=\dfrac{2p}{c}=\dfrac{2\cdot 84}{21}=8\cm$, \quad $o=a+b+c=10+17+21=48\cm$
+\item $b=o-a-c=32-10-12=10\cm$, \quad $p=\dfrac{c\cdot v_c}{2}=\dfrac{12\cdot 8}{2}=48\cmk$
+\end{enumerate}
+\end{resitev}
+
+\begin{resitev}[-- Pravokotni trikotnik]
+\begin{enumerate}[a)]
+\item $c=\sqrt{a^2+b^2}=\sqrt{36+64}=\sqrt{100}=10\cm$, \quad $p=\dfrac{a\cdot b}{2}=\dfrac{6\cdot 8}{2}=24\cmk$, \quad $o=6+8+10=24\cm$
+\item $b=\sqrt{c^2-a^2}=\sqrt{169-25}=\sqrt{144}=12\cm$, \quad $p=\dfrac{5\cdot 12}{2}=30\cmk$, \quad $o=5+12+13=30\cm$
+\item $b=\dfrac{2p}{a}=\dfrac{300}{15}=20\cm$, \quad $c=\sqrt{15^2+20^2}=\sqrt{625}=25\cm$, \quad $o=15+20+25=60\cm$,\\
+$p=\dfrac{c\cdot v_c}{2} \Rightarrow v_c=\dfrac{2p}{c}=\dfrac{300}{25}=12\cm$
+\end{enumerate}
+\end{resitev}
+
+\begin{resitev}[-- Paralelogram]
+\begin{enumerate}[a)]
+\item $p=a\cdot v_a=15\cdot 8=120\cmk$, \quad $o=2(a+b)=2(15+10)=50\cm$, \quad $v_b=p:b=120:10=12\cm$
+\item Pitagorov izrek v pravokotnem trikotniku s hipotenuzo $b$: $v_a=\sqrt{13^2-5^2}=\sqrt{144}=12\cm$,\\
+$p=a\cdot v_a=12\cdot 12=144\cmk$, \quad $o=2(12+13)=50\cm$
+\item $v_a=p:a=96:12=8\cm$, \quad $b=\sqrt{6^2+8^2}=\sqrt{100}=10\cm$, \quad $o=2(12+10)=44\cm$
+\end{enumerate}
+\end{resitev}
+
+\begin{resitev}[-- Romb]
+Diagonali se razpolavljata in sta pravokotni, zato velja $a^2=\left(\tfrac{e}{2}\right)^2+\left(\tfrac{f}{2}\right)^2$.
+\begin{enumerate}[a)]
+\item $a=\sqrt{15^2+8^2}=\sqrt{289}=17\cm$, \quad $p=\dfrac{e\cdot f}{2}=\dfrac{30\cdot 16}{2}=240\cmk$, \quad $o=4a=68\cm$
+\item $\tfrac{f}{2}=\sqrt{13^2-12^2}=\sqrt{25}=5\cm \Rightarrow f=10\cm$, \quad $p=\dfrac{24\cdot 10}{2}=120\cmk$, \quad $o=4\cdot 13=52\cm$
+\item $a=o:4=10\cm$, \quad $\tfrac{f}{2}=\sqrt{10^2-6^2}=\sqrt{64}=8\cm \Rightarrow f=16\cm$, \quad $p=\dfrac{12\cdot 16}{2}=96\cmk$
+\end{enumerate}
+\end{resitev}
+
+\begin{resitev}[-- Deltoid]
+Diagonala $f$ je pravokotna na $e$ in jo $e$ razpolovi.
+\begin{enumerate}[a)]
+\item $\overline{SC}=e-\overline{AS}=21-6=15\cm$, \ $\tfrac{f}{2}=8\cm$: \quad $a=\sqrt{6^2+8^2}=10\cm$, \quad $b=\sqrt{15^2+8^2}=\sqrt{289}=17\cm$,\\
+$p=\dfrac{e\cdot f}{2}=\dfrac{21\cdot 16}{2}=168\cmk$, \quad $o=2(a+b)=2(10+17)=54\cm$
+\item $\tfrac{f}{2}=12\cm$: \quad $\overline{AS}=\sqrt{13^2-12^2}=5\cm$, \quad $\overline{SC}=\sqrt{20^2-12^2}=\sqrt{256}=16\cm$, \quad $e=5+16=21\cm$,\\
+$p=\dfrac{21\cdot 24}{2}=252\cmk$, \quad $o=2(13+20)=66\cm$
+\item $f=\dfrac{2p}{e}=\dfrac{840}{28}=30\cm$, \ $\tfrac{f}{2}=15\cm$, \ $\overline{SC}=28-8=20\cm$: \quad $a=\sqrt{8^2+15^2}=\sqrt{289}=17\cm$,\\
+$b=\sqrt{20^2+15^2}=\sqrt{625}=25\cm$, \quad $o=2(17+25)=84\cm$
+\end{enumerate}
+\end{resitev}
+
+\begin{resitev}[-- Trapez]
+\begin{enumerate}[a)]
+\item $p=\dfrac{a+c}{2}\cdot v=\dfrac{14+6}{2}\cdot 3=30\cmk$, \quad $x=\dfrac{a-c}{2}=4\cm$, \quad $b=\sqrt{4^2+3^2}=5\cm$, \quad $o=14+6+2\cdot 5=30\cm$
+\item $x=\dfrac{a-c}{2}=\dfrac{20-8}{2}=6\cm$, \quad $v=\sqrt{10^2-6^2}=\sqrt{64}=8\cm$, \quad $p=\dfrac{20+8}{2}\cdot 8=112\cmk$,\\
+$o=20+8+2\cdot 10=48\cm$
+\item $v=\dfrac{2p}{a+c}=\dfrac{192}{24}=8\cm$, \quad $x=a-c=6\cm$, \quad $b=\sqrt{6^2+8^2}=10\cm$, \quad $o=15+9+8+10=42\cm$
+\end{enumerate}
+\end{resitev}
+
+\end{document}

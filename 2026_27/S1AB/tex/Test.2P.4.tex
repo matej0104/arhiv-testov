@@ -1,0 +1,260 @@
+\PassOptionsToPackage{usenames,dvipsnames}{xcolor}
+\documentclass[a4paper,11pt]{letter}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[english,slovene]{babel}
+\usepackage[tikz]{bclogo}
+\usepackage{qrcode,marvosym}
+\usepackage{pgf,tikz,pgfplots}
+\pgfplotsset{compat=1.14}
+\usepackage{mathrsfs}
+\usetikzlibrary{arrows}
+\usepackage{graphicx}
+\newcommand{\ds}{\displaystyle}
+\usepackage{fancybox}
+\usepackage{amsfonts}
+\usepackage{amsmath}
+\usepackage{wallpaper}
+\usepackage{hyperref}
+\usepackage{array}
+\newcolumntype{M}[1]{>{\centering\arraybackslash}m{#1}}
+\newcolumntype{N}{@{}m{0pt}@{}}
+\usepackage{fancyhdr,enumerate}
+\newcommand{\ora}{\overrightarrow}
+\renewcommand{\headrulewidth}{3pt}
+\renewcommand{\headrule}{\hbox to\headwidth{%
+  \color{gray}\leaders\hrule height \headrulewidth\hfill}}
+\renewcommand{\footrulewidth}{2pt}
+\renewcommand{\footrule}{\hbox to\headwidth{%
+  \color{brown}\leaders\hrule height \footrulewidth\hfill}}
+\usepackage{gensymb}
+\usepackage{amssymb}
+  \textwidth 20 true cm
+  \oddsidemargin -2 true cm
+  \evensidemargin -2 true cm
+  \topmargin -3.5 true cm
+  \textheight 27.5 true cm
+  \linespread{1.2}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\footrulewidth}{1.9pt}
+\definecolor{qqwuqq}{rgb}{1,0,0}
+\definecolor{qqqqff}{rgb}{0,0,1}
+\definecolor{qqffqq}{rgb}{0,1,0}
+\definecolor{ffqqqq}{rgb}{1,0,0}
+\definecolor{zzuxux}{rgb}{0,0,0}
+\usepackage{mdframed}
+\usepackage{multicol}
+\definecolor{bgblue}{RGB}{0,0,253}
+\usepackage{eurosym}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newcounter{tocke}
+\setcounter{tocke}{0}
+\usepackage{tikz-3dplot}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\mdfdefinestyle{theoremstyle}{%
+linecolor=brown!40,linewidth=1pt,%
+frametitlerule=true,%
+frametitlebackgroundcolor=brown!50,
+innertopmargin=\topskip,
+}
+\mdfdefinestyle{theoremstyle1}{%
+linecolor=brown,middlelinewidth=1pt,%
+frametitlerule=true,%
+apptotikzsetting={\tikzset{mdfframetitlebackground/.append style={%
+shade,left color=black!40, right color=gray!10},
+mdfbackground/.append style={
+top color=white!100!white,
+bottom color=black!5
+},
+}},
+frametitlerulecolor=gray,
+frametitlerulewidth=2pt,
+innertopmargin=\topskip,
+innerbottommargin=\topskip,
+}
+\mdtheorem[style=theoremstyle1]{naloga}{Naloga}
+\mdtheorem[style=theoremstyle]{resitev}{Analiza Naloge}
+\mdtheorem[style=theoremstyle]{kriterij}{\v{S}tevilo dose\v{z}enih to\v{c}k na testu}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\usepackage[table]{xcolor}
+\usepackage[printwatermark]{xwatermark}
+\newwatermark[allpages,color=brown!2,angle=45,scale=5,
+xpos=-5,ypos=0]{matej.info}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{document}
+\pagestyle{fancy}
+\renewcommand\headrulewidth{0pt}
+\lhead{}\chead{}\rhead{}
+\rfoot{\vspace*{-2\baselineskip}}
+\renewcommand{\vec}{\overrightarrow}
+%%%%%%%%%%%%%%%%%%%% podatki testa -- tu spreminjaj
+\def\programletnik{1. letnik}
+\def\naslov{Test preverjanja - }
+\def\sklop{Deljivost števil in množice}
+%%%%%%%%%%%%%%%%%%%% tocke po nalogah
+\def\tockeA{7}
+\def\tockeB{6}
+\def\tockeC{4}
+\def\tockeD{4}
+\def\tockeE{6}
+\def\tockeF{9}
+\def\tockeG{0}
+\def\tockeH{0}
+\def\tockeI{0}
+\def\tockeJ{0}
+\def\tockeK{0}
+\def\tockeL{0}
+%%%%%%%%%%%%%%%%%%%%
+\begin{minipage}{20cm}
+\begin{bclogo}[couleur=brown!30,
+  arrondi=0,ombre=true, couleurOmbre=gray!50,
+logo =\bcplume,
+  noborder=true]
+{\textrm{{\Large{\naslov \sklop} \Huge{}
+\large{} \hfill $\programletnik$}}}
+\end{bclogo}
+\end{minipage}
+\begin{minipage}{20cm}
+\begin{bclogo}[couleur=brown!30,
+  arrondi=0,ombre=true, couleurOmbre=gray!50,
+logo =\bcplume,
+  noborder=true]
+{\textrm{{\raisebox{-0.3cm}{\large{Ime in Priimek: \rule{10cm}{0.1mm}} \Huge{}
+\large{} \hfill $ $}}}}
+\end{bclogo}
+\end{minipage}
+
+%%%%%%%%%%%%%%%%%%%% NALOGA 1
+\begin{naloga}[\hfill \tockeA]
+Določi števko $a$ (oziroma števki $a$ in $b$) tako, da bo število deljivo z danim številom. Zapiši vse možnosti.
+\begin{multicols}{3}
+\begin{enumerate}[a)]
+\item $\overline{2a28}$ \ deljivo s $4$, s $3$ in s $6$
+\item $\overline{5a40}$ \ deljivo s $45$
+\item $\overline{a52b}$ \ deljivo s $36$
+\end{enumerate}
+\end{multicols}
+\end{naloga}
+
+%%%%%%%%%%%%%%%%%%%% NALOGA 2
+\begin{naloga}[\hfill \tockeB]
+\begin{enumerate}[a)]
+\item Poišči vsa naravna števila $b$, pri katerih da deljenje števila $150$ z $b$ ostanek $6$.
+\item Poišči najmanjše naravno število, ki da pri deljenju s $7$ ostanek $2$, pri deljenju z $8$ pa ostanek $3$.
+\end{enumerate}
+\end{naloga}
+
+%%%%%%%%%%%%%%%%%%%% NALOGA 3
+\begin{naloga}[\hfill \tockeC]
+Določi največji skupni delitelj $D$ in najmanjši skupni večkratnik $v$ števil \ $195,\ 273,\ 455$.
+\end{naloga}
+
+%%%%%%%%%%%%%%%%%%%% NALOGA 4
+\begin{naloga}[\hfill \tockeD]
+Z Evklidovim algoritmom poišči največji skupni delitelj $D$ števil $2652$ in $1092$, nato brez razcepa na prafaktorje izračunaj še najmanjši skupni večkratnik $v$.
+\end{naloga}
+
+%%%%%%%%%%%%%%%%%%%% NALOGA 5
+\begin{naloga}[\hfill \tockeE]
+Določi največji skupni delitelj $D$ in najmanjši skupni večkratnik $v$ izrazov
+\begin{multicols}{2}
+\begin{enumerate}[a)]
+\item $5x-10,\ \ x^2-4x+4,\ \ x^2-2x$,
+\item $3a^2-27,\ \ a^2-6a+9$.
+\end{enumerate}
+\end{multicols}
+\end{naloga}
+
+%%%%%%%%%%%%%%%%%%%% NALOGA 6
+\begin{naloga}[\hfill \tockeF]
+Dana je univerzalna množica $\mathcal{U}=\{x\in\mathbb{N};\ x\le 15\}$ in njene podmnožice
+\[
+A=\{x\in\mathcal{U};\ x \mid 18\},\qquad
+B=\{x\in\mathcal{U};\ 3 \mid x\},\qquad
+C=\{x\in\mathcal{U};\ x\text{ je praštevilo}\}.
+\]
+\begin{enumerate}[a)]
+\item Zapiši elemente množic $A$, $B$ in $C$ ter jih predstavi diagramom.
+\item Izračunaj: \ $m(B)$, \quad $A\cup C$, \quad $(B\cup C)\cap A^{\mathsf{c}}$, \quad $(A - C)\cup (B - A)^{\mathsf{c}}$.
+\end{enumerate}
+\end{naloga}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%% REŠITVE
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newpage
+\begin{center}
+{\Large \textbf{Rešitve s postopki}}
+\end{center}
+
+\begin{resitev}[-- Deljivost z danim številom]
+\begin{enumerate}[a)]
+\item Deljivost s $4$: zadnji dve števki $\overline{28}$ sta deljivi s $4$ \ $\Rightarrow$ \ ustreza vsak $a$; s $3$: $2+a+2+8=12+a$ $\Rightarrow$ $a\in\{0,3,6,9\}$; s $6$ ($2$ in $3$): sodo \checkmark{} in deljivo s $3$ -- že zajeto.\\
+Skupaj: $a\in\{0,3,6,9\}$ \quad ($2028,\ 2328,\ 2628,\ 2928$).
+\item Deljivost s $45$ ($5$ in $9$): konča se z $0$ \checkmark; $5+a+4+0=9+a$ deljivo z $9$ $\Rightarrow$ $a\in\{0,9\}$ \quad ($5040,\ 5940$).
+\item Deljivost s $36$ ($4$ in $9$): $\overline{2b}$ deljivo s $4$ $\Rightarrow$ $b\in\{0,4,8\}$; vsota števk $a+5+2+b=7+a+b$ deljiva z $9$, $a\neq 0$:\\
+$b=0$: $7+a$ $\Rightarrow$ $a=2$ \ ($2520$); \quad $b=4$: $11+a$ $\Rightarrow$ $a=7$ \ ($7524$); \quad $b=8$: $15+a$ $\Rightarrow$ $a=3$ \ ($3528$).
+\end{enumerate}
+\end{resitev}
+
+\begin{resitev}[-- Osnovni izrek o deljenju]
+\begin{enumerate}[a)]
+\item $150=k\cdot b+6 \Rightarrow k\cdot b=144$, torej $b\mid 144$ in $b>6$ (ostanek je manjši od delitelja).\\
+Delitelji števila $144$: $1,2,3,4,6,8,9,12,16,18,24,36,48,72,144$ \ $\Rightarrow$ \ $b\in\{8,9,12,16,18,24,36,48,72,144\}$.
+\item $n=7k+2$ in $n=8m+3$ $\Rightarrow$ $n+5=7(k+1)=8(m+1)$, torej je $n+5$ deljivo s $7$ in $8$, tj. s $56$.\\
+Najmanjše: $n+5=56 \Rightarrow n=51$ \quad (preverimo: $51=7\cdot 7+2=8\cdot 6+3$ \checkmark).
+\end{enumerate}
+\end{resitev}
+
+\begin{resitev}[-- Največji skupni delitelj in najmanjši skupni večkratnik]
+$195=3\cdot 5\cdot 13$, \ $273=3\cdot 7\cdot 13$, \ $455=5\cdot 7\cdot 13$ \ $\Rightarrow$ \ $D=13$, \ $v=3\cdot 5\cdot 7\cdot 13=1365$
+\end{resitev}
+
+\begin{resitev}[-- Evklidov algoritem]
+$\begin{aligned}[t]
+2652&=2\cdot 1092+468\\
+1092&=2\cdot 468+156\\
+468&=3\cdot 156+0
+\end{aligned}$
+\quad $\Rightarrow$ \ $D=156$, \quad $v=\dfrac{2652\cdot 1092}{156}=2652\cdot 7=18564$
+\end{resitev}
+
+\begin{resitev}[-- $D$ in $v$ izrazov]
+\begin{enumerate}[a)]
+\item $5x-10=5(x-2)$, \ $x^2-4x+4=(x-2)^2$, \ $x^2-2x=x(x-2)$ \ $\Rightarrow$ \ $D=x-2$, \ $v=5x(x-2)^2$
+\item $3a^2-27=3(a-3)(a+3)$, \ $a^2-6a+9=(a-3)^2$ \ $\Rightarrow$ \ $D=a-3$, \ $v=3(a+3)(a-3)^2$
+\end{enumerate}
+\end{resitev}
+
+\begin{resitev}[-- Množice]
+\begin{enumerate}[a)]
+\item $A=\{1,2,3,6,9\}$, \ $B=\{3,6,9,12,15\}$, \ $C=\{2,3,5,7,11,13\}$
+\begin{center}
+\begin{tikzpicture}[scale=1]
+\draw (-3.5,-3.3) rectangle (4.5,3.3);
+\node at (-3.1,2.9) {$\mathcal{U}$};
+\draw[thick,blue] (-0.8,0.6) circle (1.9);
+\draw[thick,red] (1.4,0.6) circle (1.9);
+\draw[thick,ForestGreen] (0.3,-1.2) circle (1.9);
+\node[blue] at (-2.4,2.3) {$A$};
+\node[red] at (3.0,2.3) {$B$};
+\node[ForestGreen] at (2.3,-2.6) {$C$};
+\node at (-1.6,1.2) {$1$};
+\node at (0.3,1.2) {$6,\ 9$};
+\node at (2.3,1.2) {$12,\ 15$};
+\node at (-1.0,-0.6) {$2$};
+\node at (0.3,0.0) {$3$};
+\node[font=\small] at (0.3,-2.0) {$5,\ 7,\ 11,\ 13$};
+\node[font=\small] at (-2.3,-2.8) {$4,\ 8,\ 10,\ 14$};
+\end{tikzpicture}
+\end{center}
+\item $m(B)=5$\\
+$A\cup C=\{1,2,3,5,6,7,9,11,13\}$\\
+$B\cup C=\{2,3,5,6,7,9,11,12,13,15\}$, \ $A^{\mathsf{c}}=\{4,5,7,8,10,11,12,13,14,15\}$ \ $\Rightarrow$ \ $(B\cup C)\cap A^{\mathsf{c}}=\{5,7,11,12,13,15\}$\\
+$A - C=\{1,6,9\}$, \ $B - A=\{12,15\}$, \ $(B - A)^{\mathsf{c}}=\{1,2,3,4,5,6,7,8,9,10,11,13,14\}$\\
+$\Rightarrow$ \ $(A - C)\cup(B - A)^{\mathsf{c}}=\{1,2,3,4,5,6,7,8,9,10,11,13,14\}$
+\end{enumerate}
+\end{resitev}
+
+\end{document}

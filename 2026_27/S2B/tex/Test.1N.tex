@@ -1,0 +1,445 @@
+\PassOptionsToPackage{usenames,dvipsnames}{xcolor}
+\documentclass[a4paper,12pt]{letter}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[english,slovene]{babel}
+\usepackage[tikz]{bclogo}
+\usepackage{qrcode,marvosym}
+\usepackage{pgf,tikz,pgfplots}
+\pgfplotsset{compat=1.14}
+\usepackage{mathrsfs}
+\usetikzlibrary{arrows}
+\usepackage{graphicx}
+\newcommand{\ds}{\displaystyle}
+\usepackage{fancybox}
+\usepackage{amsfonts}
+\usepackage{amsmath}
+\usepackage{wallpaper}
+\usepackage{hyperref}
+\usepackage{array}
+\newcolumntype{M}[1]{>{\centering\arraybackslash}m{#1}}
+\newcolumntype{N}{@{}m{0pt}@{}}
+\usepackage{fancyhdr,enumerate}
+\newcommand{\ora}{\overrightarrow}
+\renewcommand{\headrulewidth}{3pt}
+\renewcommand{\headrule}{\hbox to\headwidth{%
+  \color{gray}\leaders\hrule height \headrulewidth\hfill}}
+\renewcommand{\footrulewidth}{2pt}
+\renewcommand{\footrule}{\hbox to\headwidth{%
+  \color{brown}\leaders\hrule height \footrulewidth\hfill}}
+\usepackage{gensymb}
+\usepackage{amssymb}
+  \textwidth 20 true cm
+  \oddsidemargin -2 true cm
+  \evensidemargin -2 true cm
+  \topmargin -3.5 true cm
+  \textheight 27.5 true cm
+  \linespread{1.2}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\footrulewidth}{1.9pt}
+\definecolor{qqwuqq}{rgb}{1,0,0}
+\definecolor{qqqqff}{rgb}{0,0,1}
+\definecolor{qqffqq}{rgb}{0,1,0}
+\definecolor{ffqqqq}{rgb}{1,0,0}
+\definecolor{zzuxux}{rgb}{0,0,0}
+\definecolor{zelena}{rgb}{0,0.55,0}
+\usepackage{mdframed}
+\usepackage{multicol}
+\definecolor{bgblue}{RGB}{0,0,253}
+\usepackage{eurosym}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newcounter{tocke}
+\setcounter{tocke}{0}
+\usepackage{tikz-3dplot}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% koordinatni sistem z mrezo [-6,6]x[-6,6]
+\newcommand{\osi}{%
+\draw[very thin,gray!35] (-6,-6) grid (6,6);
+\draw[->,thick] (-6.4,0) -- (6.7,0) node[below left] {$x$};
+\draw[->,thick] (0,-6.4) -- (0,6.7) node[below left] {$y$};
+\foreach \i in {-5,-4,-3,-2,-1,1,2,3,4,5} {
+  \draw (\i,0.12) -- (\i,-0.12) node[below] {\tiny $\i$};
+  \draw (0.12,\i) -- (-0.12,\i) node[left] {\tiny $\i$};
+}}
+% prazna mreza za ucence
+\newcommand{\mreza}[1][0.42]{\begin{tikzpicture}[scale=#1,>=stealth]\osi\end{tikzpicture}}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\mdfdefinestyle{theoremstyle}{%
+linecolor=brown!40,linewidth=1pt,%
+frametitlerule=true,%
+frametitlebackgroundcolor=brown!50,
+innertopmargin=\topskip,
+}
+\mdfdefinestyle{theoremstyle1}{%
+linecolor=brown,middlelinewidth=1pt,%
+frametitlerule=true,%
+apptotikzsetting={\tikzset{mdfframetitlebackground/.append style={%
+shade,left color=black!40, right color=gray!10},
+mdfbackground/.append style={
+top color=white!100!white,
+bottom color=black!5
+},
+}},
+frametitlerulecolor=gray,
+frametitlerulewidth=2pt,
+innertopmargin=\topskip,
+innerbottommargin=\topskip,
+}
+\mdtheorem[style=theoremstyle1]{naloga}{Naloga}
+\mdtheorem[style=theoremstyle]{resitev}{Analiza Naloge}
+\mdtheorem[style=theoremstyle]{kriterij}{\v{S}tevilo dose\v{z}enih to\v{c}k na testu}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\usepackage[table]{xcolor}
+\usepackage[printwatermark]{xwatermark}
+\newwatermark[allpages,color=brown!2,angle=45,scale=5,
+xpos=-5,ypos=0]{matej.info}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{document}
+\pagestyle{fancy}
+\renewcommand\headrulewidth{0pt}
+\lhead{}\chead{}\rhead{}
+\rfoot{\vspace*{-2\baselineskip}}
+\renewcommand{\vec}{\overrightarrow}
+%%%%%%%%%%%%%%%%%%%% podatki testa -- tu spreminjaj
+\def\programletnik{1. letnik}
+\def\naslov{Naloge - }
+\def\sklop{Linearna funkcija in ena\v{c}ba premice}
+%%%%%%%%%%%%%%%%%%%% tocke po nalogah
+\def\tockeA{9}
+\def\tockeB{10}
+\def\tockeC{9}
+\def\tockeD{10}
+\def\tockeE{9}
+\def\tockeF{6}
+%%%%%%%%%%%%%%%%%%%%
+\begin{minipage}{20cm}
+\begin{bclogo}[couleur=brown!30,
+  arrondi=0,ombre=true, couleurOmbre=gray!50,
+logo =\bcplume,
+  noborder=true]
+{\textrm{{\Large{\naslov \sklop} \Huge{}
+\large{} \hfill $\programletnik$}}}
+\end{bclogo}
+\end{minipage}
+\begin{minipage}{20cm}
+\begin{bclogo}[couleur=brown!30,
+  arrondi=0,ombre=true, couleurOmbre=gray!50,
+logo =\bcplume,
+  noborder=true]
+{\textrm{{\raisebox{-0.3cm}{\large{Ime in Priimek: \rule{10cm}{0.1mm}} \Huge{}
+\large{} \hfill $ $}}}}
+\end{bclogo}
+\end{minipage}
+
+%%%%%%%%%%%%%%%%%%%% NALOGA 1
+\begin{naloga}[\hfill $\tockeA$] \addtocounter{tocke}{\numexpr\tockeA\relax}
+Zapi\v{s}i predpis linearne funkcije $f(x)=kx+n$, \v{c}e poznamo:
+\begin{multicols}{3}
+\textbf{znan $k$ in ena vrednost}
+\begin{enumerate}[a)]
+\item $\displaystyle k=2,\quad f(3)=1$
+\item $\displaystyle k=-3,\quad f(-2)=4$
+\item $\displaystyle k=\tfrac12,\quad f(4)=5$
+\end{enumerate}
+\columnbreak
+\textbf{znan $n$ in ena vrednost}
+\begin{enumerate}[a)]\setcounter{enumi}{3}
+\item $\displaystyle n=3,\quad f(2)=11$
+\item $\displaystyle n=-1,\quad f(-3)=5$
+\item $\displaystyle n=4,\quad f(6)=0$
+\end{enumerate}
+\columnbreak
+\textbf{znani dve vrednosti}
+\begin{enumerate}[a)]\setcounter{enumi}{6}
+\item $\displaystyle f(1)=3,\quad f(4)=9$
+\item $\displaystyle f(-2)=7,\quad f(3)=-3$
+\item $\displaystyle f(-4)=-1,\quad f(2)=2$
+\end{enumerate}
+\end{multicols}
+\end{naloga}
+
+%%%%%%%%%%%%%%%%%%%% NALOGA 2
+\begin{naloga}[\hfill $\tockeB$] \addtocounter{tocke}{\numexpr\tockeB\relax}
+V isti koordinatni sistem nari\v{s}i grafe linearnih funkcij. Za vsako funkcijo zapi\v{s}i tudi ni\v{c}lo in za\v{c}etno vrednost.
+\begin{multicols}{2}
+\begin{enumerate}[a)]
+\item $\displaystyle f(x)=2x-3$
+\item $\displaystyle g(x)=-x+4$
+\item $\displaystyle h(x)=\tfrac12x+1$
+\item $\displaystyle i(x)=-\tfrac32x+2$
+\item $\displaystyle j(x)=-2x$
+\end{enumerate}
+\columnbreak
+\begin{center}
+\mreza[0.62]
+\end{center}
+\end{multicols}
+\end{naloga}
+\newpage
+
+%%%%%%%%%%%%%%%%%%%% NALOGA 3
+\begin{naloga}[\hfill $\tockeC$] \addtocounter{tocke}{\numexpr\tockeC\relax}
+Ena\v{c}bo premice zapi\v{s}i \v{s}e v ostalih dveh oblikah (eksplicitna $y=kx+n$, implicitna $ax+by+c=0$, segmentna $\frac{x}{m}+\frac{y}{n}=1$). Premico nari\v{s}i in zapi\v{s}i ena\v{c}bo vzporednice, ki poteka skozi to\v{c}ko $T$.
+\begin{multicols}{3}
+\begin{enumerate}[a)]
+\item $\displaystyle 2x-y-4=0,\quad T(1,5)$
+\end{enumerate}
+\columnbreak
+\begin{enumerate}[a)]\setcounter{enumi}{1}
+\item $\displaystyle y=-\tfrac34x+3,\quad T(-4,1)$
+\end{enumerate}
+\columnbreak
+\begin{enumerate}[a)]\setcounter{enumi}{2}
+\item $\displaystyle \frac{x}{3}+\frac{y}{-2}=1,\quad T(3,4)$
+\end{enumerate}
+\end{multicols}
+\vspace{4cm}
+\begin{center}
+\mreza \hfill \mreza \hfill \mreza
+\end{center}
+\end{naloga}
+
+%%%%%%%%%%%%%%%%%%%% NALOGA 4
+\begin{naloga}[\hfill $\tockeD$] \addtocounter{tocke}{\numexpr\tockeD\relax}
+Izra\v{c}unaj presek premic $p$ in $q$.
+\begin{enumerate}[a)]
+\item $\displaystyle p:\ y=2x-1,\qquad q:\ y=-x+5$
+\item $\displaystyle p:\ y=3x+4,\qquad q:\ y=x-2$
+\item $\displaystyle p:\ x+y=7,\qquad q:\ 2x-y=2$
+\item $\displaystyle p:\ 2x+3y-12=0,\qquad q:\ x-y+4=0$
+\item $\displaystyle p:\ y=\tfrac12x+3,\qquad q:\ 3x+2y-14=0$
+\end{enumerate}
+\vspace{5cm}
+\end{naloga}
+\newpage
+
+%%%%%%%%%%%%%%%%%%%% NALOGA 5
+\begin{naloga}[\hfill $\tockeE$] \addtocounter{tocke}{\numexpr\tockeE\relax}
+Premico nari\v{s}i, izra\v{c}unaj koordinati prese\v{c}i\v{s}\v{c} s koordinatnima osema in plo\v{s}\v{c}ino trikotnika, ki ga premica oklepa s koordinatnima osema.
+\begin{multicols}{3}
+\begin{enumerate}[a)]
+\item $\displaystyle y=-2x+6$
+\end{enumerate}
+\columnbreak
+\begin{enumerate}[a)]\setcounter{enumi}{1}
+\item $\displaystyle 3x-4y+12=0$
+\end{enumerate}
+\columnbreak
+\begin{enumerate}[a)]\setcounter{enumi}{2}
+\item $\displaystyle \frac{x}{5}+\frac{y}{-2}=1$
+\end{enumerate}
+\end{multicols}
+\vspace{3cm}
+\begin{center}
+\mreza \hfill \mreza \hfill \mreza
+\end{center}
+\end{naloga}
+
+%%%%%%%%%%%%%%%%%%%% NALOGA 6
+\begin{naloga}[\hfill $\tockeF$] \addtocounter{tocke}{\numexpr\tockeF\relax}
+Izra\v{c}unaj, za katere $x$ le\v{z}i premica $p$ nad oz. pod premico $q$. Re\v{s}itev zapi\v{s}i z intervalom.
+\begin{enumerate}[a)]
+\item Kdaj le\v{z}i premica $p:\ y=2x-1$ \textbf{nad} premico $q:\ y=-x+5$?
+\item Kdaj le\v{z}i premica $p:\ y=-\tfrac12x+4$ \textbf{pod} premico $q:\ y=x-2$?
+\item Kdaj le\v{z}i premica $p:\ 2x+y-3=0$ \textbf{nad} premico $q:\ x-y+6=0$?
+\end{enumerate}
+\vspace{3cm}
+\end{naloga}
+
+%\end{document}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newpage
+\textsc{\Large Re\v{s}itve s postopki}
+\vspace{0.5cm}
+
+\begin{resitev}[-- Predpis linearne funkcije]
+\begin{enumerate}[a)]
+\item $\displaystyle 2\cdot3+n=1\ \Rightarrow\ n=-5,\qquad f(x)=2x-5$
+\item $\displaystyle -3\cdot(-2)+n=4\ \Rightarrow\ 6+n=4\ \Rightarrow\ n=-2,\qquad f(x)=-3x-2$
+\item $\displaystyle \tfrac12\cdot4+n=5\ \Rightarrow\ 2+n=5\ \Rightarrow\ n=3,\qquad f(x)=\tfrac12x+3$
+\item $\displaystyle 2k+3=11\ \Rightarrow\ 2k=8\ \Rightarrow\ k=4,\qquad f(x)=4x+3$
+\item $\displaystyle -3k-1=5\ \Rightarrow\ -3k=6\ \Rightarrow\ k=-2,\qquad f(x)=-2x-1$
+\item $\displaystyle 6k+4=0\ \Rightarrow\ 6k=-4\ \Rightarrow\ k=-\tfrac23,\qquad f(x)=-\tfrac23x+4$
+\item $\displaystyle k=\frac{f(4)-f(1)}{4-1}=\frac{9-3}{3}=2;\quad 2\cdot1+n=3\Rightarrow n=1,\qquad f(x)=2x+1$
+\item $\displaystyle k=\frac{-3-7}{3-(-2)}=\frac{-10}{5}=-2;\quad -2\cdot(-2)+n=7\Rightarrow n=3,\qquad f(x)=-2x+3$
+\item $\displaystyle k=\frac{2-(-1)}{2-(-4)}=\frac{3}{6}=\frac12;\quad \tfrac12\cdot2+n=2\Rightarrow n=1,\qquad f(x)=\tfrac12x+1$
+\end{enumerate}
+\end{resitev}
+
+\begin{resitev}[-- Grafi linearnih funkcij]
+\begin{minipage}{9.5cm}
+\begin{enumerate}[a)]
+\item \textcolor{qqqqff}{$f(x)=2x-3$}: $n=-3$, ni\v{c}la $x_0=\tfrac32$; to\v{c}ki $(0,-3)$, $(2,1)$
+\item \textcolor{ffqqqq}{$g(x)=-x+4$}: $n=4$, ni\v{c}la $x_0=4$; to\v{c}ki $(0,4)$, $(4,0)$
+\item \textcolor{zelena}{$h(x)=\tfrac12x+1$}: $n=1$, ni\v{c}la $x_0=-2$; to\v{c}ki $(0,1)$, $(2,2)$
+\item \textcolor{Orange}{$i(x)=-\tfrac32x+2$}: $n=2$, ni\v{c}la $x_0=\tfrac43$; to\v{c}ki $(0,2)$, $(2,-1)$
+\item \textcolor{Purple}{$j(x)=-2x$}: $n=0$, ni\v{c}la $x_0=0$; to\v{c}ki $(0,0)$, $(1,-2)$
+\end{enumerate}
+\end{minipage}
+\hfill
+\begin{minipage}{7.5cm}
+\begin{tikzpicture}[scale=0.55,>=stealth]
+\osi
+\begin{scope}
+\clip (-6,-6) rectangle (6,6);
+\draw[very thick,qqqqff,domain=-6:6,samples=2] plot (\x,{2*\x-3});
+\draw[very thick,ffqqqq,domain=-6:6,samples=2] plot (\x,{-\x+4});
+\draw[very thick,zelena,domain=-6:6,samples=2] plot (\x,{0.5*\x+1});
+\draw[very thick,Orange,domain=-6:6,samples=2] plot (\x,{-1.5*\x+2});
+\draw[very thick,Purple,domain=-6:6,samples=2] plot (\x,{-2*\x});
+\end{scope}
+\end{tikzpicture}
+\end{minipage}
+\end{resitev}
+
+\begin{resitev}[-- Oblike ena\v{c}be premice in vzporednica]
+\begin{enumerate}[a)]
+\item Eksplicitna: $y=2x-4$ \ ($k=2,\ n=-4$);\quad implicitna: $2x-y-4=0$;\quad segmentna: $2x-y=4\ /:4\ \Rightarrow\ \dfrac{x}{2}+\dfrac{y}{-4}=1$.\\
+Vzporednica skozi $T(1,5)$: $k=2$, $5=2\cdot1+n\Rightarrow n=3$,\quad $y=2x+3$ \ ($2x-y+3=0$).
+\item Implicitna: $y=-\tfrac34x+3\ /\cdot4\Rightarrow 4y=-3x+12\Rightarrow 3x+4y-12=0$;\quad segmentna: $3x+4y=12\ /:12\Rightarrow \dfrac{x}{4}+\dfrac{y}{3}=1$.\\
+Vzporednica skozi $T(-4,1)$: $1=-\tfrac34\cdot(-4)+n=3+n\Rightarrow n=-2$,\quad $y=-\tfrac34x-2$ \ ($3x+4y+8=0$).
+\item Implicitna: $\dfrac{x}{3}+\dfrac{y}{-2}=1\ /\cdot6\Rightarrow 2x-3y=6\Rightarrow 2x-3y-6=0$;\quad eksplicitna: $3y=2x-6\Rightarrow y=\tfrac23x-2$.\\
+Vzporednica skozi $T(3,4)$: $4=\tfrac23\cdot3+n=2+n\Rightarrow n=2$,\quad $y=\tfrac23x+2$ \ ($2x-3y+6=0$).
+\end{enumerate}
+\begin{center}
+\begin{tikzpicture}[scale=0.42,>=stealth]
+\osi
+\node at (0,7.6) {a)};
+\begin{scope}
+\clip (-6,-6) rectangle (6,6);
+\draw[very thick,qqqqff,domain=-6:6,samples=2] plot (\x,{2*\x-4});
+\draw[very thick,ffqqqq,dashed,domain=-6:6,samples=2] plot (\x,{2*\x+3});
+\end{scope}
+\fill[ffqqqq] (1,5) circle (4pt) node[right] {\small $T$};
+\end{tikzpicture}
+\hfill
+\begin{tikzpicture}[scale=0.42,>=stealth]
+\osi
+\node at (0,7.6) {b)};
+\begin{scope}
+\clip (-6,-6) rectangle (6,6);
+\draw[very thick,qqqqff,domain=-6:6,samples=2] plot (\x,{-0.75*\x+3});
+\draw[very thick,ffqqqq,dashed,domain=-6:6,samples=2] plot (\x,{-0.75*\x-2});
+\end{scope}
+\fill[ffqqqq] (-4,1) circle (4pt) node[below left] {\small $T$};
+\end{tikzpicture}
+\hfill
+\begin{tikzpicture}[scale=0.42,>=stealth]
+\osi
+\node at (0,7.6) {c)};
+\begin{scope}
+\clip (-6,-6) rectangle (6,6);
+\draw[very thick,qqqqff,domain=-6:6,samples=2] plot (\x,{2/3*\x-2});
+\draw[very thick,ffqqqq,dashed,domain=-6:6,samples=2] plot (\x,{2/3*\x+2});
+\end{scope}
+\fill[ffqqqq] (3,4) circle (4pt) node[above left] {\small $T$};
+\end{tikzpicture}
+\end{center}
+\textcolor{qqqqff}{dana premica} \quad \textcolor{ffqqqq}{vzporednica (\v{c}rtkano)}
+\end{resitev}
+
+\begin{resitev}[-- Presek premic]
+\begin{enumerate}[a)]
+\item $\displaystyle 2x-1=-x+5\ \Rightarrow\ 3x=6\ \Rightarrow\ x=2,\ y=2\cdot2-1=3,\qquad P(2,3)$
+\item $\displaystyle 3x+4=x-2\ \Rightarrow\ 2x=-6\ \Rightarrow\ x=-3,\ y=-3-2=-5,\qquad P(-3,-5)$
+\item Se\v{s}tejemo ena\v{c}bi: $\displaystyle 3x=9\ \Rightarrow\ x=3,\ y=7-3=4,\qquad P(3,4)$
+\item Iz $q$: $x=y-4$; vstavimo v $p$: $\displaystyle 2(y-4)+3y-12=0\ \Rightarrow\ 5y=20\ \Rightarrow\ y=4,\ x=0,\qquad P(0,4)$
+\item Vstavimo $y$ iz $p$ v $q$: $\displaystyle 3x+2\big(\tfrac12x+3\big)-14=0\ \Rightarrow\ 4x-8=0\ \Rightarrow\ x=2,\ y=\tfrac12\cdot2+3=4,\qquad P(2,4)$
+\end{enumerate}
+\end{resitev}
+
+\begin{resitev}[-- Prese\v{c}i\v{s}\v{c}a z osema in plo\v{s}\v{c}ina trikotnika]
+Prese\v{c}i\v{s}\v{c}e z osjo $x$ dobimo pri $y=0$, z osjo $y$ pri $x=0$. Trikotnik je pravokoten, zato je $\displaystyle S=\frac{|m|\cdot|n|}{2}$.
+\begin{enumerate}[a)]
+\item $y=0:\ -2x+6=0\Rightarrow x=3$, \ $N(3,0)$;\quad $x=0:\ y=6$, \ $M(0,6)$;\quad $\displaystyle S=\frac{3\cdot6}{2}=9$
+\item $y=0:\ 3x+12=0\Rightarrow x=-4$, \ $N(-4,0)$;\quad $x=0:\ -4y+12=0\Rightarrow y=3$, \ $M(0,3)$;\quad $\displaystyle S=\frac{4\cdot3}{2}=6$
+\item Iz segmentne oblike razberemo: $N(5,0)$, $M(0,-2)$;\quad $\displaystyle S=\frac{5\cdot2}{2}=5$
+\end{enumerate}
+\begin{center}
+\begin{tikzpicture}[scale=0.42,>=stealth]
+\fill[brown!30] (0,0) -- (3,0) -- (0,6) -- cycle;
+\osi
+\node at (0,7.6) {a)};
+\begin{scope}
+\clip (-6,-6) rectangle (6,6);
+\draw[very thick,qqqqff,domain=-6:6,samples=2] plot (\x,{-2*\x+6});
+\end{scope}
+\fill[ffqqqq] (3,0) circle (4pt) (0,6) circle (4pt);
+\end{tikzpicture}
+\hfill
+\begin{tikzpicture}[scale=0.42,>=stealth]
+\fill[brown!30] (0,0) -- (-4,0) -- (0,3) -- cycle;
+\osi
+\node at (0,7.6) {b)};
+\begin{scope}
+\clip (-6,-6) rectangle (6,6);
+\draw[very thick,qqqqff,domain=-6:6,samples=2] plot (\x,{0.75*\x+3});
+\end{scope}
+\fill[ffqqqq] (-4,0) circle (4pt) (0,3) circle (4pt);
+\end{tikzpicture}
+\hfill
+\begin{tikzpicture}[scale=0.42,>=stealth]
+\fill[brown!30] (0,0) -- (5,0) -- (0,-2) -- cycle;
+\osi
+\node at (0,7.6) {c)};
+\begin{scope}
+\clip (-6,-6) rectangle (6,6);
+\draw[very thick,qqqqff,domain=-6:6,samples=2] plot (\x,{0.4*\x-2});
+\end{scope}
+\fill[ffqqqq] (5,0) circle (4pt) (0,-2) circle (4pt);
+\end{tikzpicture}
+\end{center}
+\end{resitev}
+
+\begin{resitev}[-- Lega premice nad oz. pod drugo premico]
+\begin{enumerate}[a)]
+\item $\displaystyle 2x-1>-x+5\ \Rightarrow\ 3x>6\ \Rightarrow\ x>2,\qquad x\in(2,\infty)$
+\item $\displaystyle -\tfrac12x+4<x-2\ \Rightarrow\ -\tfrac32x<-6\ \Rightarrow\ x>4,\qquad x\in(4,\infty)$ \ (deljenje z negativnim \v{s}tevilom obrne znak)
+\item $p:\ y=-2x+3$, \ $q:\ y=x+6$;\quad $\displaystyle -2x+3>x+6\ \Rightarrow\ -3x>3\ \Rightarrow\ x<-1,\qquad x\in(-\infty,-1)$
+\end{enumerate}
+\begin{center}
+\begin{tikzpicture}[scale=0.42,>=stealth]
+\osi
+\node at (0,7.6) {a)};
+\begin{scope}
+\clip (-6,-6) rectangle (6,6);
+\draw[very thick,qqqqff,domain=-6:6,samples=2] plot (\x,{2*\x-1});
+\draw[very thick,ffqqqq,domain=-6:6,samples=2] plot (\x,{-\x+5});
+\end{scope}
+\draw[line width=3pt,zelena] (2,0) -- (6,0);
+\draw[dashed] (2,0) -- (2,3);
+\fill (2,3) circle (4pt);
+\end{tikzpicture}
+\hfill
+\begin{tikzpicture}[scale=0.42,>=stealth]
+\osi
+\node at (0,7.6) {b)};
+\begin{scope}
+\clip (-6,-6) rectangle (6,6);
+\draw[very thick,qqqqff,domain=-6:6,samples=2] plot (\x,{-0.5*\x+4});
+\draw[very thick,ffqqqq,domain=-6:6,samples=2] plot (\x,{\x-2});
+\end{scope}
+\draw[line width=3pt,zelena] (4,0) -- (6,0);
+\draw[dashed] (4,0) -- (4,2);
+\fill (4,2) circle (4pt);
+\end{tikzpicture}
+\hfill
+\begin{tikzpicture}[scale=0.42,>=stealth]
+\osi
+\node at (0,7.6) {c)};
+\begin{scope}
+\clip (-6,-6) rectangle (6,6);
+\draw[very thick,qqqqff,domain=-6:6,samples=2] plot (\x,{-2*\x+3});
+\draw[very thick,ffqqqq,domain=-6:6,samples=2] plot (\x,{\x+6});
+\end{scope}
+\draw[line width=3pt,zelena] (-6,0) -- (-1,0);
+\draw[dashed] (-1,0) -- (-1,5);
+\fill (-1,5) circle (4pt);
+\end{tikzpicture}
+\end{center}
+\textcolor{qqqqff}{premica $p$} \quad \textcolor{ffqqqq}{premica $q$} \quad \textcolor{zelena}{re\v{s}itev na osi $x$}
+\end{resitev}
+
+\end{document}

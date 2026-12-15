@@ -1,0 +1,366 @@
+\PassOptionsToPackage{usenames,dvipsnames}{xcolor}
+\documentclass[a4paper,12pt]{letter}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[english,slovene]{babel}
+\usepackage[tikz]{bclogo}
+\usepackage{qrcode,marvosym}
+\usepackage{pgf,tikz,pgfplots}
+\pgfplotsset{compat=1.14}
+\usepackage{mathrsfs}
+\usetikzlibrary{arrows}
+\usepackage{graphicx}
+\newcommand{\ds}{\displaystyle}
+\usepackage{fancybox}
+\usepackage{amsfonts}
+\usepackage{amsmath}
+\usepackage{wallpaper}
+\usepackage{hyperref}
+\usepackage{array}
+\newcolumntype{M}[1]{>{\centering\arraybackslash}m{#1}}
+\newcolumntype{N}{@{}m{0pt}@{}}
+\usepackage{fancyhdr,enumerate}
+\newcommand{\ora}{\overrightarrow}
+\renewcommand{\headrulewidth}{3pt}
+\renewcommand{\headrule}{\hbox to\headwidth{%
+  \color{gray}\leaders\hrule height \headrulewidth\hfill}}
+\renewcommand{\footrulewidth}{2pt}
+\renewcommand{\footrule}{\hbox to\headwidth{%
+  \color{brown}\leaders\hrule height \footrulewidth\hfill}}
+\usepackage{gensymb}
+\usepackage{amssymb}
+  \textwidth 20 true cm
+  \oddsidemargin -2 true cm
+  \evensidemargin -2 true cm
+  \topmargin -3.5 true cm
+  \textheight 27.5 true cm
+  \linespread{1.2}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\footrulewidth}{1.9pt}
+\definecolor{qqwuqq}{rgb}{1,0,0}
+\definecolor{qqqqff}{rgb}{0,0,1}
+\definecolor{qqffqq}{rgb}{0,1,0}
+\definecolor{ffqqqq}{rgb}{1,0,0}
+\definecolor{zzuxux}{rgb}{0,0,0}
+\usepackage{mdframed}
+\usepackage{multicol}
+\definecolor{bgblue}{RGB}{0,0,253}
+\usepackage{eurosym}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newcounter{tocke}
+\setcounter{tocke}{0}
+\usepackage{tikz-3dplot}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\mdfdefinestyle{theoremstyle}{%
+linecolor=brown!40,linewidth=1pt,%
+frametitlerule=true,%
+frametitlebackgroundcolor=brown!50,
+innertopmargin=\topskip,
+}
+\mdfdefinestyle{theoremstyle1}{%
+linecolor=brown,middlelinewidth=1pt,%
+frametitlerule=true,%
+apptotikzsetting={\tikzset{mdfframetitlebackground/.append style={%
+shade,left color=black!40, right color=gray!10},
+mdfbackground/.append style={
+top color=white!100!white,
+bottom color=black!5
+},
+}},
+frametitlerulecolor=gray,
+frametitlerulewidth=2pt,
+innertopmargin=\topskip,
+innerbottommargin=\topskip,
+}
+\mdtheorem[style=theoremstyle1]{naloga}{Naloga}
+\mdtheorem[style=theoremstyle]{resitev}{Analiza Naloge}
+\mdtheorem[style=theoremstyle]{kriterij}{\v{S}tevilo dose\v{z}enih to\v{c}k na testu}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\usepackage[table]{xcolor}
+\usepackage[printwatermark]{xwatermark}
+\newwatermark[allpages,color=brown!2,angle=45,scale=5,
+xpos=-5,ypos=0]{matej.info}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{document}
+\pagestyle{fancy}
+\renewcommand\headrulewidth{0pt}
+\lhead{}\chead{}\rhead{}
+\rfoot{\vspace*{-2\baselineskip}}
+\renewcommand{\vec}{\overrightarrow}
+%%%%%%%%%%%%%%%%%%%% podatki testa -- tu spreminjaj
+\def\programletnik{1. letnik}
+\def\naslov{Vaje - }
+\def\sklop{Deljivost števil}
+%%%%%%%%%%%%%%%%%%%% tocke po nalogah
+\def\tockeA{0}
+\def\tockeB{0}
+\def\tockeC{0}
+\def\tockeD{0}
+\def\tockeE{0}
+\def\tockeF{0}
+\def\tockeG{0}
+\def\tockeH{0}
+\def\tockeI{0}
+\def\tockeJ{0}
+\def\tockeK{0}
+\def\tockeL{0}
+%%%%%%%%%%%%%%%%%%%%
+\begin{minipage}{20cm}
+\begin{bclogo}[couleur=brown!30,
+  arrondi=0,ombre=true, couleurOmbre=gray!50,
+logo =\bcplume,
+  noborder=true]
+{\textrm{{\Large{\naslov \sklop} \Huge{}
+\large{} \hfill $\programletnik$}}}
+\end{bclogo}
+\end{minipage}
+\begin{minipage}{20cm}
+\begin{bclogo}[couleur=brown!30,
+  arrondi=0,ombre=true, couleurOmbre=gray!50,
+logo =\bcplume,
+  noborder=true]
+{\textrm{{\raisebox{-0.3cm}{\large{Ime in Priimek: \rule{10cm}{0.1mm}} \Huge{}
+\large{} \hfill $ $}}}}
+\end{bclogo}
+\end{minipage}
+
+%%%%%%%%%%%%%%%%%%%% NALOGA 1
+\begin{naloga}[\hfill \tockeA]
+Določi števko $a$ (oziroma števki $a$ in $b$) tako, da bo število deljivo z danim številom. Zapiši vse možnosti.
+\begin{multicols}{2}
+\begin{enumerate}[a)]
+\item $\overline{4a7}$ \ deljivo z $9$
+\item $\overline{52a8}$ \ deljivo s $4$
+\item $\overline{7a14}$ \ deljivo s $6$
+\item $\overline{3a5}$ \ deljivo s $15$
+\item $\overline{2a46}$ \ deljivo z $18$
+\item $\overline{6a75}$ \ deljivo s $45$
+\item $\overline{4a3b}$ \ deljivo s $30$
+\end{enumerate}
+\end{multicols}
+\end{naloga}
+
+%%%%%%%%%%%%%%%%%%%% NALOGA 2
+\begin{naloga}[\hfill \tockeB]
+Razstavi število na prafaktorje.
+\begin{multicols}{3}
+\begin{enumerate}[a)]
+\item $360$
+\item $1176$
+\item $2700$
+\item $5544$
+\item $12^4\cdot 15^5\cdot 10^2$
+\item $18^3\cdot 14^2\cdot 35^4$
+\end{enumerate}
+\end{multicols}
+\end{naloga}
+
+%%%%%%%%%%%%%%%%%%%% NALOGA 3
+\begin{naloga}[\hfill \tockeC]
+Z razstavljanjem preveri, ali prvi izraz deli drugi izraz.
+\begin{multicols}{2}
+\begin{enumerate}[a)]
+\item $x-3 \ \mid \ x^2-9$ \ ?
+\item $x+2 \ \mid \ x^3+8$ \ ?
+\item $a-b \ \mid \ a^3+b^3$ \ ?
+\item $x-2 \ \mid \ x^3-2x^2+3x-6$ \ ?
+\item $2x-1 \ \mid \ 4x^2+4x+1$ \ ?
+\item $x+y \ \mid \ x^4-y^4$ \ ?
+\end{enumerate}
+\end{multicols}
+\end{naloga}
+
+%%%%%%%%%%%%%%%%%%%% NALOGA 4
+\begin{naloga}[\hfill \tockeD]
+Osnovni izrek o deljenju: $a=k\cdot b+o$, \ $0\le o<b$ \ ($a$ deljenec, $b$ delitelj, $k$ količnik, $o$ ostanek).
+\begin{enumerate}[a)]
+\item Določi deljenec $a$, če je delitelj $b=13$, količnik $k=7$ in ostanek $o=9$.
+\item Določi deljenec $a$, če je delitelj $b=24$, količnik $k=15$ in ostanek $o=17$.
+\item Določi delitelj $b$, če je deljenec $a=250$, količnik $k=11$ in ostanek $o=8$.
+\item Določi delitelj $b$, če je deljenec $a=1000$, količnik $k=37$ in ostanek $o=1$.
+\item Pri deljenju števila $a$ s $7$ dobimo ostanek $5$. Kolikšen ostanek dobimo pri deljenju števila $3a$ s $7$?
+\item Poišči vsa naravna števila $b$, pri katerih da deljenje števila $100$ z $b$ ostanek $4$.
+\item Poišči najmanjše naravno število, ki da pri deljenju s $5$ ostanek $3$, pri deljenju s $6$ pa ostanek $4$.
+\item Pri deljenju števila $a$ s številom $b$ je količnik $8$ in ostanek $5$. Če deljenec povečamo za $30$, delitelj pa ostane enak, je količnik $11$ in ostanek $2$. Določi $a$ in $b$.
+\end{enumerate}
+\end{naloga}
+
+%%%%%%%%%%%%%%%%%%%% NALOGA 5
+\begin{naloga}[\hfill \tockeE]
+Določi največji skupni delitelj $D$ in najmanjši skupni večkratnik $v$ danih števil.
+\begin{multicols}{3}
+\begin{enumerate}[a)]
+\item $84,\ 120$
+\item $126,\ 180$
+\item $72,\ 108$
+\item $36,\ 60,\ 90$
+\item $48,\ 72,\ 120$
+\item $210,\ 330,\ 462$
+\end{enumerate}
+\end{multicols}
+\end{naloga}
+
+%%%%%%%%%%%%%%%%%%%% NALOGA 6
+\begin{naloga}[\hfill \tockeF]
+Določi največji skupni delitelj $D$ in najmanjši skupni večkratnik $v$ danih izrazov.
+\begin{multicols}{2}
+\begin{enumerate}[a)]
+\item $12a^3b^2,\ \ 18a^2b^4$
+\item $x^2-4,\ \ x^2+4x+4$
+\item $3x+6,\ \ x^2-4,\ \ x^2+2x$
+\item $a^2-ab,\ \ a^2-b^2,\ \ ab-b^2$
+\item $x^3-1,\ \ x^2-1$
+\item $2x^2-8x+8,\ \ 4x^2-16,\ \ 6x-12$
+\end{enumerate}
+\end{multicols}
+\end{naloga}
+
+%%%%%%%%%%%%%%%%%%%% NALOGA 7
+\begin{naloga}[\hfill \tockeG]
+Pokaži, da sta si števili tuji.
+\begin{multicols}{3}
+\begin{enumerate}[a)]
+\item $35$ in $48$
+\item $221$ in $342$
+\item $n$ in $n+1$, \ $n\in\mathbb{N}$
+\end{enumerate}
+\end{multicols}
+\end{naloga}
+
+%%%%%%%%%%%%%%%%%%%% NALOGA 8
+\begin{naloga}[\hfill \tockeH]
+Z Evklidovim algoritmom poišči največji skupni delitelj $D$ števil, nato brez razcepa na prafaktorje izračunaj še najmanjši skupni večkratnik $v$.
+\begin{multicols}{4}
+\begin{enumerate}[a)]
+\item $1071,\ 462$
+\item $2940,\ 1092$
+\item $3289,\ 2717$
+\item $1825,\ 1095$
+\end{enumerate}
+\end{multicols}
+\end{naloga}
+
+
+%\end{document}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%% REŠITVE
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newpage
+\begin{center}
+{\Large \textbf{Rešitve s postopki}}
+\end{center}
+
+\begin{resitev}[-- Deljivost z danim številom]
+\begin{enumerate}[a)]
+\item Deljivost z $9$: $4+a+7=11+a$ mora biti deljivo z $9$ $\Rightarrow$ $a=7$ \quad ($477$).
+\item Deljivost s $4$: dvomestni konec $\overline{a8}$ mora biti deljiv s $4$: $08, 28, 48, 68, 88$ $\Rightarrow$ $a\in\{0,2,4,6,8\}$.
+\item Deljivost s $6$ ($2$ in $3$): število je sodo (konča se s $4$); $7+a+1+4=12+a$ deljivo s $3$ $\Rightarrow$ $a\in\{0,3,6,9\}$.
+\item Deljivost s $15$ ($3$ in $5$): konča se s $5$ \checkmark; $3+a+5=8+a$ deljivo s $3$ $\Rightarrow$ $a\in\{1,4,7\}$ \quad ($315, 345, 375$).
+\item Deljivost z $18$ ($2$ in $9$): sodo \checkmark; $2+a+4+6=12+a$ deljivo z $9$ $\Rightarrow$ $a=6$ \quad ($2646$).
+\item Deljivost s $45$ ($5$ in $9$): konča se s $5$ \checkmark; $6+a+7+5=18+a$ deljivo z $9$ $\Rightarrow$ $a\in\{0,9\}$ \quad ($6075, 6975$).
+\item Deljivost s $30$ ($2$, $3$ in $5$): deljivo z $2$ in $5$ $\Rightarrow$ $b=0$; $4+a+3+0=7+a$ deljivo s $3$ $\Rightarrow$ $a\in\{2,5,8\}$ \quad ($4230, 4530, 4830$).
+\end{enumerate}
+\end{resitev}
+
+\begin{resitev}[-- Razcep na prafaktorje]
+\begin{enumerate}[a)]
+\item $360=2^3\cdot 3^2\cdot 5$
+\item $1176=2^3\cdot 3\cdot 7^2$
+\item $2700=2^2\cdot 3^3\cdot 5^2$
+\item $5544=2^3\cdot 3^2\cdot 7\cdot 11$
+\item $12^4\cdot 15^5\cdot 10^2=(2^2\cdot 3)^4\cdot(3\cdot 5)^5\cdot(2\cdot 5)^2=2^8\cdot 3^4\cdot 3^5\cdot 5^5\cdot 2^2\cdot 5^2=2^{10}\cdot 3^9\cdot 5^7$
+\item $18^3\cdot 14^2\cdot 35^4=(2\cdot 3^2)^3\cdot(2\cdot 7)^2\cdot(5\cdot 7)^4=2^3\cdot 3^6\cdot 2^2\cdot 7^2\cdot 5^4\cdot 7^4=2^5\cdot 3^6\cdot 5^4\cdot 7^6$
+\end{enumerate}
+\end{resitev}
+
+\begin{resitev}[-- Deljivost izrazov]
+\begin{enumerate}[a)]
+\item $x^2-9=(x-3)(x+3)$ \ $\Rightarrow$ \ \textbf{DA}, $x-3$ deli $x^2-9$.
+\item $x^3+8=(x+2)(x^2-2x+4)$ \ $\Rightarrow$ \ \textbf{DA}.
+\item $a^3+b^3=(a+b)(a^2-ab+b^2)$; faktorja $a-b$ v razcepu ni \ $\Rightarrow$ \ \textbf{NE}.
+\item $x^3-2x^2+3x-6=x^2(x-2)+3(x-2)=(x-2)(x^2+3)$ \ $\Rightarrow$ \ \textbf{DA}.
+\item $4x^2+4x+1=(2x+1)^2$; faktorja $2x-1$ v razcepu ni \ $\Rightarrow$ \ \textbf{NE}.
+\item $x^4-y^4=(x^2-y^2)(x^2+y^2)=(x-y)(x+y)(x^2+y^2)$ \ $\Rightarrow$ \ \textbf{DA}.
+\end{enumerate}
+\end{resitev}
+
+\begin{resitev}[-- Osnovni izrek o deljenju]
+\begin{enumerate}[a)]
+\item $a=7\cdot 13+9=91+9=100$
+\item $a=15\cdot 24+17=360+17=377$
+\item $250=11b+8 \Rightarrow 11b=242 \Rightarrow b=22$ \quad (preverimo: $o=8<22$ \checkmark)
+\item $1000=37b+1 \Rightarrow 37b=999 \Rightarrow b=27$ \quad (preverimo: $o=1<27$ \checkmark)
+\item $a=7k+5 \Rightarrow 3a=21k+15=21k+14+1=7(3k+2)+1$ \ $\Rightarrow$ \ ostanek je $1$.
+\item $100=k\cdot b+4 \Rightarrow k\cdot b=96$, torej $b\mid 96$ in $b>4$ (ostanek je manjši od delitelja).\\
+Delitelji števila $96$: $1,2,3,4,6,8,12,16,24,32,48,96$ \ $\Rightarrow$ \ $b\in\{6,8,12,16,24,32,48,96\}$.
+\item $n=5k+3$ in $n=6m+4$ $\Rightarrow$ $n+2=5(k+1)=6(m+1)$, torej je $n+2$ deljivo s $5$ in $6$, tj. s $30$.\\
+Najmanjše: $n+2=30 \Rightarrow n=28$ \quad (preverimo: $28=5\cdot 5+3=6\cdot 4+4$ \checkmark).
+\item $a=8b+5$ in $a+30=11b+2$ \ $\Rightarrow$ \ $8b+5+30=11b+2 \Rightarrow 3b=33 \Rightarrow b=11$, \ $a=8\cdot 11+5=93$.\\
+(preverimo: $123=11\cdot 11+2$ \checkmark)
+\end{enumerate}
+\end{resitev}
+
+\begin{resitev}[-- Največji skupni delitelj in najmanjši skupni večkratnik]
+\begin{enumerate}[a)]
+\item $84=2^2\cdot 3\cdot 7$, \ $120=2^3\cdot 3\cdot 5$ \ $\Rightarrow$ \ $D=2^2\cdot 3=12$, \ $v=2^3\cdot 3\cdot 5\cdot 7=840$
+\item $126=2\cdot 3^2\cdot 7$, \ $180=2^2\cdot 3^2\cdot 5$ \ $\Rightarrow$ \ $D=2\cdot 3^2=18$, \ $v=2^2\cdot 3^2\cdot 5\cdot 7=1260$
+\item $72=2^3\cdot 3^2$, \ $108=2^2\cdot 3^3$ \ $\Rightarrow$ \ $D=2^2\cdot 3^2=36$, \ $v=2^3\cdot 3^3=216$
+\item $36=2^2\cdot 3^2$, \ $60=2^2\cdot 3\cdot 5$, \ $90=2\cdot 3^2\cdot 5$ \ $\Rightarrow$ \ $D=2\cdot 3=6$, \ $v=2^2\cdot 3^2\cdot 5=180$
+\item $48=2^4\cdot 3$, \ $72=2^3\cdot 3^2$, \ $120=2^3\cdot 3\cdot 5$ \ $\Rightarrow$ \ $D=2^3\cdot 3=24$, \ $v=2^4\cdot 3^2\cdot 5=720$
+\item $210=2\cdot 3\cdot 5\cdot 7$, \ $330=2\cdot 3\cdot 5\cdot 11$, \ $462=2\cdot 3\cdot 7\cdot 11$ \ $\Rightarrow$ \ $D=2\cdot 3=6$, \ $v=2\cdot 3\cdot 5\cdot 7\cdot 11=2310$
+\end{enumerate}
+\end{resitev}
+
+\begin{resitev}[-- $D$ in $v$ izrazov]
+\begin{enumerate}[a)]
+\item $12a^3b^2=2^2\cdot 3\cdot a^3b^2$, \ $18a^2b^4=2\cdot 3^2\cdot a^2b^4$ \ $\Rightarrow$ \ $D=6a^2b^2$, \ $v=36a^3b^4$
+\item $x^2-4=(x-2)(x+2)$, \ $x^2+4x+4=(x+2)^2$ \ $\Rightarrow$ \ $D=x+2$, \ $v=(x-2)(x+2)^2$
+\item $3x+6=3(x+2)$, \ $x^2-4=(x-2)(x+2)$, \ $x^2+2x=x(x+2)$ \ $\Rightarrow$ \ $D=x+2$, \ $v=3x(x-2)(x+2)$
+\item $a^2-ab=a(a-b)$, \ $a^2-b^2=(a-b)(a+b)$, \ $ab-b^2=b(a-b)$ \ $\Rightarrow$ \ $D=a-b$, \ $v=ab(a-b)(a+b)$
+\item $x^3-1=(x-1)(x^2+x+1)$, \ $x^2-1=(x-1)(x+1)$ \ $\Rightarrow$ \ $D=x-1$, \ $v=(x-1)(x+1)(x^2+x+1)$
+\item $2x^2-8x+8=2(x-2)^2$, \ $4x^2-16=4(x-2)(x+2)$, \ $6x-12=6(x-2)$ \ $\Rightarrow$ \ $D=2(x-2)$, \ $v=12(x-2)^2(x+2)$
+\end{enumerate}
+\end{resitev}
+
+\begin{resitev}[-- Tuji števili]
+Števili sta si tuji, če je njun največji skupni delitelj enak $1$.
+\begin{enumerate}[a)]
+\item $35=5\cdot 7$, \ $48=2^4\cdot 3$ \ -- nimata skupnih prafaktorjev \ $\Rightarrow$ \ $D(35,48)=1$.
+\item $221=13\cdot 17$, \ $342=2\cdot 3^2\cdot 19$ \ -- nimata skupnih prafaktorjev \ $\Rightarrow$ \ $D(221,342)=1$.
+\item Naj bo $d$ skupni delitelj števil $n$ in $n+1$. Potem $d$ deli tudi njuno razliko $(n+1)-n=1$, zato je $d=1$ \ $\Rightarrow$ \ $D(n,n+1)=1$.
+\end{enumerate}
+\end{resitev}
+
+\begin{resitev}[-- Evklidov algoritem]
+Velja $D(a,b)\cdot v(a,b)=a\cdot b$, zato je $v=\dfrac{a\cdot b}{D}$.
+\begin{enumerate}[a)]
+\item $\begin{aligned}[t]
+1071&=2\cdot 462+147\\
+462&=3\cdot 147+21\\
+147&=7\cdot 21+0
+\end{aligned}$
+\quad $\Rightarrow$ \ $D=21$, \quad $v=\dfrac{1071\cdot 462}{21}=1071\cdot 22=23562$
+\item $\begin{aligned}[t]
+2940&=2\cdot 1092+756\\
+1092&=1\cdot 756+336\\
+756&=2\cdot 336+84\\
+336&=4\cdot 84+0
+\end{aligned}$
+\quad $\Rightarrow$ \ $D=84$, \quad $v=\dfrac{2940\cdot 1092}{84}=2940\cdot 13=38220$
+\item $\begin{aligned}[t]
+3289&=1\cdot 2717+572\\
+2717&=4\cdot 572+429\\
+572&=1\cdot 429+143\\
+429&=3\cdot 143+0
+\end{aligned}$
+\quad $\Rightarrow$ \ $D=143$, \quad $v=\dfrac{3289\cdot 2717}{143}=3289\cdot 19=62491$
+\item $\begin{aligned}[t]
+1825&=1\cdot 1095+730\\
+1095&=1\cdot 730+365\\
+730&=2\cdot 365+0
+\end{aligned}$
+\quad $\Rightarrow$ \ $D=365$, \quad $v=\dfrac{1825\cdot 1095}{365}=1825\cdot 3=5475$
+\end{enumerate}
+\end{resitev}
+\end{document}

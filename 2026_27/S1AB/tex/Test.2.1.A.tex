@@ -1,0 +1,291 @@
+\PassOptionsToPackage{usenames,dvipsnames}{xcolor}
+\documentclass[a4paper,12pt]{letter}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[english,slovene]{babel}
+\usepackage[tikz]{bclogo}
+\usepackage{qrcode,marvosym}
+\usepackage{pgf,tikz,pgfplots}
+\pgfplotsset{compat=1.14}
+\usepackage{mathrsfs}
+\usetikzlibrary{arrows}
+\usepackage{graphicx}
+\newcommand{\ds}{\displaystyle}
+\usepackage{fancybox}
+\usepackage{amsfonts}
+\usepackage{amsmath}
+\usepackage{wallpaper}
+\usepackage{hyperref}
+\usepackage{array}
+\newcolumntype{M}[1]{>{\centering\arraybackslash}m{#1}}
+\newcolumntype{N}{@{}m{0pt}@{}}
+\usepackage{fancyhdr,enumerate}
+\newcommand{\ora}{\overrightarrow}
+\renewcommand{\headrulewidth}{3pt}
+\renewcommand{\headrule}{\hbox to\headwidth{%
+  \color{gray}\leaders\hrule height \headrulewidth\hfill}}
+\renewcommand{\footrulewidth}{2pt}
+\renewcommand{\footrule}{\hbox to\headwidth{%
+  \color{brown}\leaders\hrule height \footrulewidth\hfill}}
+\usepackage{gensymb}
+\usepackage{amssymb}
+  \textwidth 20 true cm
+  \oddsidemargin -2 true cm
+  \evensidemargin -2 true cm
+  \topmargin -3.5 true cm
+  \textheight 27.5 true cm
+  \linespread{1.2}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\footrulewidth}{1.9pt}
+\definecolor{qqwuqq}{rgb}{1,0,0}
+\definecolor{qqqqff}{rgb}{0,0,1}
+\definecolor{qqffqq}{rgb}{0,1,0}
+\definecolor{ffqqqq}{rgb}{1,0,0}
+\definecolor{zzuxux}{rgb}{0,0,0}
+\usepackage{mdframed}
+\usepackage{multicol}
+\definecolor{bgblue}{RGB}{0,0,253}
+\usepackage{eurosym}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newcounter{tocke}
+\setcounter{tocke}{0}
+\usepackage{tikz-3dplot}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\mdfdefinestyle{theoremstyle}{%
+linecolor=brown!40,linewidth=1pt,%
+frametitlerule=true,%
+frametitlebackgroundcolor=brown!50,
+innertopmargin=\topskip,
+}
+\mdfdefinestyle{theoremstyle1}{%
+linecolor=brown,middlelinewidth=1pt,%
+frametitlerule=true,%
+apptotikzsetting={\tikzset{mdfframetitlebackground/.append style={%
+shade,left color=black!40, right color=gray!10},
+mdfbackground/.append style={
+top color=white!100!white,
+bottom color=black!5
+},
+}},
+frametitlerulecolor=gray,
+frametitlerulewidth=2pt,
+innertopmargin=\topskip,
+innerbottommargin=\topskip,
+}
+\mdtheorem[style=theoremstyle1]{naloga}{Naloga}
+\mdtheorem[style=theoremstyle]{resitev}{Analiza Naloge}
+\mdtheorem[style=theoremstyle]{kriterij}{\v{S}tevilo dose\v{z}enih to\v{c}k na testu}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\usepackage[table]{xcolor}
+\usepackage[printwatermark]{xwatermark}
+\newwatermark[allpages,color=brown!2,angle=45,scale=5,
+xpos=-5,ypos=0]{matej.info}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{document}
+\pagestyle{fancy}
+\renewcommand\headrulewidth{0pt}
+\lhead{}\chead{}\rhead{}
+\rfoot{\vspace*{-2\baselineskip}}
+\renewcommand{\vec}{\overrightarrow}
+%%%%%%%%%%%%%%%%%%%% podatki testa -- tu spreminjaj
+\def\programletnik{SSI 1}
+\def\naslov{Test 2.1.A - }
+\def\sklop{Deljivost \v{s}tevil in mno\v{z}ice}
+%%%%%%%%%%%%%%%%%%%% tocke po nalogah
+\def\tockeA{6+3}
+\def\tockeB{3}
+\def\tockeC{5+3}
+\def\tockeD{5}
+\def\tockeE{3+4+2}
+\def\tockeF{3+3}
+%%%%%%%%%%%%%%%%%%%%
+\begin{minipage}{20cm}
+\begin{bclogo}[couleur=brown!30,
+arrondi=0,ombre=true, couleurOmbre=gray!50,
+logo =\bcplume,
+noborder=true]
+{\textrm{{\Large{\naslov \sklop} \Huge{}
+\large{} \hfill $\programletnik$}}}
+\end{bclogo}
+\end{minipage}
+\begin{minipage}{20cm}
+\begin{bclogo}[couleur=brown!30,
+arrondi=0,ombre=true, couleurOmbre=gray!50,
+logo =\bcplume,
+noborder=true]
+{\textrm{{\raisebox{-0.3cm}{\large{Ime in Priimek: \rule{10cm}{0.1mm}} \Huge{}
+\large{} \hfill $ $}}}}
+\end{bclogo}
+\end{minipage}
+
+%%%%%%%%%%%%%%%%%%%% Vennov diagram (okvir)
+\newcommand{\vennokvir}{%
+\draw (-3.2,-3.4) rectangle (3.8,3.0);
+\node at (-2.8,-3.0) {$\mathcal{U}$};
+\draw[thick] (-0.8,0.6) circle (1.9);
+\draw[thick] (1.4,0.6) circle (1.9);
+\draw[thick] (0.3,-1.2) circle (1.9);
+\node at (-2.4,2.4) {$A$};
+\node at (3.0,2.4) {$B$};
+\node at (2.4,-2.8) {$C$};}
+\newcommand{\vA}{(-0.8,0.6) circle (1.9)}
+\newcommand{\vB}{(1.4,0.6) circle (1.9)}
+\newcommand{\vC}{(0.3,-1.2) circle (1.9)}
+
+%%%%%%%%%%%%%%%%%%%% NALOGA 1 -- deljivost z danim stevilom
+\begin{naloga}[\hfill $\tockeA$] \addtocounter{tocke}{\numexpr\tockeA\relax}
+Dolo\v{c}i \v{s}tevko $a$ (oziroma \v{s}tevki $a$ in $b$) tako, da bo \v{s}tevilo deljivo z danim \v{s}tevilom. Zapi\v{s}i vse mo\v{z}nosti.
+
+\begin{enumerate}[a)]
+\item $\overline{73a4}$ \ deljivo s $4$, deljivo s $3$ ali deljivo s $6$ (zraven zapiši kriterije deljivosti)
+\item $\overline{6a75}$ \ deljivo s $45$
+\end{enumerate}
+\end{naloga}
+\vspace{10cm}
+
+%%%%%%%%%%%%%%%%%%%% NALOGA 2 -- deljivost izrazov
+\begin{naloga}[\hfill $\tockeB$] \addtocounter{tocke}{\numexpr\tockeB\relax}
+Ali je kateri od izrazov  $a+3$ in $a+2$ deljiv z  $a^2-a-6$ \ ? Utemelji.
+\end{naloga}
+\newpage
+
+%%%%%%%%%%%%%%%%%%%% NALOGA 3 -- D in v
+\begin{naloga}[\hfill $\tockeC$] \addtocounter{tocke}{\numexpr\tockeC\relax}
+Dolo\v{c}i najve\v{c}ji skupni delitelj $D$ in najmanj\v{s}i skupni ve\v{c}kratnik $v$.
+\begin{multicols}{3}
+\begin{enumerate}[a)]
+\item $90,\ 150,\ 225$
+\item $8a^3b^2,\ \ 12a^2b^5$
+\end{enumerate}
+\end{multicols}
+\end{naloga}
+\vspace{9cm}
+
+%%%%%%%%%%%%%%%%%%%% NALOGA 4 -- Evklidov algoritem
+\begin{naloga}[\hfill $\tockeD$] \addtocounter{tocke}{\numexpr\tockeD\relax}
+Z Evklidovim algoritmom poi\v{s}\v{c}i najve\v{c}ji skupni delitelj $D$ \v{s}tevil $2431$ in $1001$, nato brez razcepa na prafaktorje izra\v{c}unaj \v{s}e najmanj\v{s}i skupni ve\v{c}kratnik $v$.
+\end{naloga}
+\newpage
+
+%%%%%%%%%%%%%%%%%%%% NALOGA 5 -- mnozice
+\begin{naloga}[\hfill $\tockeE$] \addtocounter{tocke}{\numexpr\tockeE\relax}
+Dana je univerzalna mno\v{z}ica $\mathcal{U}=\{x\in\mathbb{N};\ x\le 14\}$ in njene podmno\v{z}ice
+\[
+A=\{x\in\mathcal{U};\ x \mid 24\},\qquad
+B=\{x\in\mathcal{U};\ 3 \mid x\},\qquad
+C=\{x\in\mathcal{U};\ x\text{ je pra\v{s}tevilo}\}.
+\]
+\begin{enumerate}[a)]
+\item Zapi\v{s}i elemente mno\v{z}ic $A$, $B$ in $C$ ter jih predstavi z  diagramom.
+\begin{center}
+\begin{tikzpicture}[scale=0.8]\vennokvir\end{tikzpicture}
+\end{center}
+\item Izra\v{c}unaj: \ $m(A)$, \quad $A\cap B$, \quad $(B\cup C)\cap A^{\mathsf{c}}$, \quad $(A - B)\cup C^{\mathsf{c}}$.
+\item V Vennovem diagramu osen\v{c}i mno\v{z}ico $(A\cup B)-C$.
+\begin{center}
+\begin{tikzpicture}[scale=0.55]\vennokvir\end{tikzpicture}
+\end{center}
+\end{enumerate}
+\end{naloga}
+\newpage
+
+%%%%%%%%%%%%%%%%%%%% NALOGA 6 -- osnovni izrek o deljenju
+\begin{naloga}[\hfill $\tockeF$] \addtocounter{tocke}{\numexpr\tockeF\relax}
+\begin{enumerate}[a)]
+\item Poi\v{s}\v{c}i vsa naravna \v{s}tevila $b$, pri katerih da deljenje \v{s}tevila $100$ z $b$ ostanek $4$.
+\item S katerim \v{s}tevilom moramo deliti \v{s}tevilo $2753$, da dobimo koli\v{c}nik $12$ in ostanek $5$?
+\end{enumerate}
+\end{naloga}
+
+\vfill
+\begin{kriterij*} \begin{center} \renewcommand{\arraystretch}{2.5}
+\begin{tabular}{|>{\columncolor{gray!20}}c||c|c|c|c|c||c|c|c|} \hline Odstotki &$[0,45)$ & $[45,60)$ & $[60,75)$ & $[75,90)$ & $[90,100]$& \v{S}t. mo\v{z}nih to\v{c}k& Dose\v{z}ene to\v{c}ke & OCENA \\ \hline Ocena & 1 & 2 & 3 & 4 & 5 &\cellcolor{gray!20} $\thetocke$&\cellcolor{gray!20} \phantom{ocena} & \cellcolor{gray!20} \phantom{a} \\ \hline \end{tabular} \end{center} \vspace{0.3cm} \end{kriterij*}
+
+%%%%%%%%%%%%%%%%%%%% RESITVE
+\newpage
+\textsc{\Large Re\v{s}itve s postopki}
+\vspace{0.5cm}
+
+\begin{resitev}[-- Deljivost z danim \v{s}tevilom]
+\begin{enumerate}[a)]
+\item \textit{Kriteriji:} \v{s}tevilo je deljivo s $4$, \v{c}e je deljivo s $4$ \v{s}tevilo, ki ga tvorita zadnji dve \v{s}tevki; deljivo s $3$, \v{c}e je vsota njegovih \v{s}tevk deljiva s $3$; deljivo s $6$, \v{c}e je deljivo z $2$ in s $3$.\\
+\textit{Deljivost s $4$:} $\overline{a4}$ deljivo s $4$ $\Rightarrow$ $a\in\{0,2,4,6,8\}$ \quad ($7304,\ 7324,\ 7344,\ 7364,\ 7384$).\\
+\textit{Deljivost s $3$:} $7+3+a+4=14+a$ deljivo s $3$ $\Rightarrow$ $a\in\{1,4,7\}$ \quad ($7314,\ 7344,\ 7374$).\\
+\textit{Deljivost s $6$:} zadnja \v{s}tevka $4$ je soda, zato je \v{s}tevilo vedno deljivo z $2$; potrebna je \v{s}e deljivost s $3$ $\Rightarrow$ $a\in\{1,4,7\}$ \quad ($7314,\ 7344,\ 7374$).
+\item Deljivost s $45$ ($5$ in $9$): kon\v{c}a se s $5$ \checkmark; $6+a+7+5=18+a$ deljivo z $9$ $\Rightarrow$ $a\in\{0,9\}$ \quad ($6075,\ 6975$).
+\end{enumerate}
+\end{resitev}
+
+\begin{resitev}[-- Deljivost izrazov]
+Izraz $a^2-a-6$ razcepimo z Vietovim pravilom: i\v{s}\v{c}emo \v{s}tevili z zmno\v{z}kom $-6$ in vsoto $-1$; to sta $-3$ in $2$, saj je $(-3)\cdot 2=-6$ in $-3+2=-1$. Torej
+\[a^2-a-6=(a-3)(a+2).\]
+\begin{itemize}
+\item $a+2$ je faktor razcepa, zato je $a^2-a-6$ deljiv z $a+2$: \ $(a^2-a-6):(a+2)=a-3$ \ $\Rightarrow$ \ \textbf{DA}.
+\item $a+3$ v razcepu ne nastopa, zato $a^2-a-6$ ni deljiv z $a+3$ (preverimo: za $a=-3$ je $9+3-6=6\neq 0$, ostanek je $6$) \ $\Rightarrow$ \ \textbf{NE}.
+\end{itemize}
+\textbf{Odgovor:} izraz $a^2-a-6$ je deljiv z $a+2$ (torej je $a+2$ njegov delitelj), z $a+3$ pa ni deljiv.
+\end{resitev}
+
+\begin{resitev}[-- Najve\v{c}ji skupni delitelj in najmanj\v{s}i skupni ve\v{c}kratnik]
+\begin{enumerate}[a)]
+\item $90=2\cdot 3^2\cdot 5$, \ $150=2\cdot 3\cdot 5^2$, \ $225=3^2\cdot 5^2$ \ $\Rightarrow$ \ $D=3\cdot 5=15$, \ $v=2\cdot 3^2\cdot 5^2=450$
+\item $x^2-16=(x-4)(x+4)$, \ $x^2+8x+16=(x+4)^2$ \ $\Rightarrow$ \ $D=x+4$, \ $v=(x-4)(x+4)^2$
+\item $8a^3b^2=2^3\cdot a^3b^2$, \ $12a^2b^5=2^2\cdot 3\cdot a^2b^5$ \ $\Rightarrow$ \ $D=4a^2b^2$, \ $v=24a^3b^5$
+\end{enumerate}
+\end{resitev}
+
+\begin{resitev}[-- Evklidov algoritem]
+$\begin{aligned}[t]
+2431&=2\cdot 1001+429\\
+1001&=2\cdot 429+143\\
+429&=3\cdot 143+0
+\end{aligned}$
+\quad $\Rightarrow$ \ $D=143$, \quad $v=\dfrac{2431\cdot 1001}{143}=2431\cdot 7=17017$
+\end{resitev}
+
+\begin{resitev}[-- Mno\v{z}ice]
+\begin{enumerate}[a)]
+\item $A=\{1,2,3,4,6,8,12\}$, \ $B=\{3,6,9,12\}$, \ $C=\{2,3,5,7,11,13\}$
+\begin{center}
+\begin{tikzpicture}[scale=1]
+\draw (-3.5,-3.3) rectangle (4.5,3.3);
+\node at (-3.1,2.9) {$\mathcal{U}$};
+\draw[thick,blue] (-0.8,0.6) circle (1.9);
+\draw[thick,red] (1.4,0.6) circle (1.9);
+\draw[thick,ForestGreen] (0.3,-1.2) circle (1.9);
+\node[blue] at (-2.4,2.3) {$A$};
+\node[red] at (3.0,2.3) {$B$};
+\node[ForestGreen] at (2.3,-2.6) {$C$};
+\node[font=\small] at (-1.7,1.2) {$1,\ 4,\ 8$};
+\node at (0.3,1.4) {$6,\ 12$};
+\node at (2.3,1.2) {$9$};
+\node at (-1.0,-0.6) {$2$};
+\node at (0.3,0.0) {$3$};
+\node[font=\small] at (0.3,-2.0) {$5,\ 7,\ 11,\ 13$};
+\node at (3.8,-1.8) {$10,\ 14$};
+\end{tikzpicture}
+\end{center}
+\item $m(A)=7$\\
+$A\cap B=\{3,6,12\}$\\
+$B\cup C=\{2,3,5,6,7,9,11,12,13\}$, \ $A^{\mathsf{c}}=\{5,7,9,10,11,13,14\}$ \ $\Rightarrow$ \ $(B\cup C)\cap A^{\mathsf{c}}=\{5,7,9,11,13\}$\\
+$A - B=\{1,2,4,8\}$, \ $C^{\mathsf{c}}=\{1,4,6,8,9,10,12,14\}$ \ $\Rightarrow$ \ $(A - B)\cup C^{\mathsf{c}}=\{1,2,4,6,8,9,10,12,14\}$
+\item $(A\cup B)-C$: osen\v{c}imo dele krogov $A$ in $B$, ki ne le\v{z}ijo v $C$ (elementi $1,4,8,6,12,9$).
+\begin{center}
+\begin{tikzpicture}[scale=0.55]
+\fill[brown!40] \vA; \fill[brown!40] \vB; \fill[white] \vC;
+\vennokvir\end{tikzpicture}
+\end{center}
+\end{enumerate}
+\end{resitev}
+
+\begin{resitev}[-- Osnovni izrek o deljenju]
+\begin{enumerate}[a)]
+\item $100=k\cdot b+4 \Rightarrow k\cdot b=96$, torej $b\mid 96$ in $b>4$ (ostanek je manj\v{s}i od delitelja).\\
+Delitelji \v{s}tevila $96$: $1,2,3,4,6,8,12,16,24,32,48,96$ \ $\Rightarrow$ \ $b\in\{6,8,12,16,24,32,48,96\}$.
+\item $a=k\cdot b+o$: \quad $2753=12\cdot b+5 \Rightarrow 12b=2748 \Rightarrow b=229$.\\
+(preverimo: $12\cdot 229+5=2748+5=2753$ \checkmark; ostanek $5<229$ \checkmark)
+\end{enumerate}
+\end{resitev}
+
+\end{document}

@@ -1,0 +1,344 @@
+\PassOptionsToPackage{usenames,dvipsnames}{xcolor}
+\documentclass[a4paper,12pt]{letter}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[english,slovene]{babel}
+\usepackage[tikz]{bclogo}
+\usepackage{qrcode,marvosym}
+\usepackage{pgf,tikz,pgfplots}
+\pgfplotsset{compat=1.14}
+\usepackage{mathrsfs}
+\usetikzlibrary{arrows}
+\usepackage{graphicx}
+\newcommand{\ds}{\displaystyle}
+\usepackage{fancybox}
+\usepackage{amsfonts}
+\usepackage{amsmath}
+\usepackage{wallpaper}
+\usepackage{hyperref}
+\usepackage{array}
+\newcolumntype{M}[1]{>{\centering\arraybackslash}m{#1}}
+\newcolumntype{N}{@{}m{0pt}@{}}
+\usepackage{fancyhdr,enumerate}
+\newcommand{\ora}{\overrightarrow}
+\renewcommand{\headrulewidth}{3pt}
+\renewcommand{\headrule}{\hbox to\headwidth{%
+  \color{gray}\leaders\hrule height \headrulewidth\hfill}}
+\renewcommand{\footrulewidth}{2pt}
+\renewcommand{\footrule}{\hbox to\headwidth{%
+  \color{brown}\leaders\hrule height \footrulewidth\hfill}}
+\usepackage{gensymb}
+\usepackage{amssymb}
+\textwidth 20 true cm
+\oddsidemargin -2 true cm
+\evensidemargin -2 true cm
+\topmargin -3.5 true cm
+\textheight 27.5 true cm
+\linespread{1.2}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\footrulewidth}{1.9pt}
+\definecolor{qqwuqq}{rgb}{1,0,0}
+\definecolor{qqqqff}{rgb}{0,0,1}
+\definecolor{qqffqq}{rgb}{0,1,0}
+\definecolor{ffqqqq}{rgb}{1,0,0}
+\definecolor{zzuxux}{rgb}{0,0,0}
+\usepackage{mdframed}
+\usepackage{multicol}
+\definecolor{bgblue}{RGB}{0,0,253}
+\usepackage{eurosym}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newcounter{tocke}
+\setcounter{tocke}{0}
+\usepackage{tikz-3dplot}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\mdfdefinestyle{theoremstyle}{%
+linecolor=brown!40,linewidth=1pt,%
+frametitlerule=true,%
+frametitlebackgroundcolor=brown!50,
+innertopmargin=\topskip,
+}
+\mdfdefinestyle{theoremstyle1}{%
+linecolor=brown,middlelinewidth=1pt,%
+frametitlerule=true,%
+apptotikzsetting={\tikzset{mdfframetitlebackground/.append style={%
+shade,left color=black!40, right color=gray!10},
+mdfbackground/.append style={
+top color=white!100!white,
+bottom color=black!5
+},
+}},
+frametitlerulecolor=gray,
+frametitlerulewidth=2pt,
+innertopmargin=\topskip,
+innerbottommargin=\topskip,
+}
+\mdtheorem[style=theoremstyle1]{naloga}{Naloga}
+\mdtheorem[style=theoremstyle]{resitev}{Analiza Naloge}
+\mdtheorem[style=theoremstyle]{kriterij}{\v{S}tevilo dose\v{z}enih to\v{c}k na testu}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\usepackage[table]{xcolor}
+\usepackage[printwatermark]{xwatermark}
+\newwatermark[allpages,color=brown!2,angle=45,scale=5,
+xpos=-5,ypos=0]{matej.info}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{document}
+\pagestyle{fancy}
+\renewcommand\headrulewidth{0pt}
+\lhead{}\chead{}\rhead{}
+\rfoot{\vspace*{-2\baselineskip}}
+\renewcommand{\vec}{\overrightarrow}
+%%%%%%%%%%%%%%%%%%%% podatki testa -- tu spreminjaj
+\def\programletnik{Gim - 4}
+\def\naslov{Test 2.1 - }
+\def\sklop{Zaporedja in obrestni ra\v{c}un}
+%%%%%%%%%%%%%%%%%%%% tocke po nalogah
+\def\tockeA{3+3}
+\def\tockeB{4+1+3}
+\def\tockeC{4}
+\def\tockeD{4+2}
+\def\tockeE{3+3}
+\def\tockeF{2+2}
+\def\tockeG{3+3}
+%%%%%%%%%%%%%%%%%%%%
+\begin{minipage}{20cm}
+\begin{bclogo}[couleur=brown!30,
+arrondi=0,ombre=true, couleurOmbre=gray!50,
+logo =\bcplume,
+noborder=true]
+{\textrm{{\Large{\naslov \sklop} \Huge{}
+\large{} \hfill $\programletnik$}}}
+\end{bclogo}
+\end{minipage}
+\begin{minipage}{20cm}
+\begin{bclogo}[couleur=brown!30,
+arrondi=0,ombre=true, couleurOmbre=gray!50,
+logo =\bcplume,
+noborder=true]
+{\textrm{{\raisebox{-0.3cm}{\large{Ime in Priimek: \rule{10cm}{0.1mm}} \Huge{}
+\large{} \hfill $ $}}}}
+\end{bclogo}
+\end{minipage}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% naloga 1 -- limite
+\begin{naloga}[\hfill $\tockeA$] \addtocounter{tocke}{\numexpr\tockeA\relax}
+Izra\v{c}unaj limito zaporedja:
+\begin{enumerate}[a)]
+\item $\ds\lim_{n\to\infty}\frac{4n^2-3n+2}{(2n+1)(3n-2)}$
+\item $\ds\lim_{n\to\infty}\frac{3^{n+1}+2^n}{5\cdot3^n-4}$
+\end{enumerate}
+\end{naloga}
+
+\vspace{7cm}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% naloga 1.2 -- limite
+\begin{naloga}[\hfill $\tockeG$] \addtocounter{tocke}{\numexpr\tockeG\relax}
+Izračunaj 25. člen in vsoto prvih 9 členov aritmetičnega zaporedja, če poznamo $a_4=\dfrac{3}{4}$ in $a_{9}=-\dfrac{1}{2}.$
+\end{naloga}\newpage
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% naloga 6 -- obrestni racun
+\begin{naloga}[\hfill $\tockeF$] \addtocounter{tocke}{\numexpr\tockeF\relax}
+Glavnica $5000$ \euro{} se obrestuje z letno obrestno mero $3\,\%$.
+\begin{enumerate}[a)]
+\item Kolik\v{s}ne so obresti po $73$ dneh pri navadnem obrestovanju? (Leto ima $365$ dni.)
+\item Kolik\v{s}ne so obresti po $7$ mesecih pri konformnem obrestovanju z mese\v{c}no kapitalizacijo?
+\end{enumerate}
+\end{naloga}
+\vspace{10cm}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% naloga 3 -- zaporedje, podano z vsoto
+\begin{naloga}[\hfill $\tockeC$] \addtocounter{tocke}{\numexpr\tockeC\relax}
+Vsota prvih $n$ \v{c}lenov zaporedja je $s_n=\dfrac{3n^2-n}{2}$.
+ Ali je \v{s}tevilo $2026$ \v{c}len zaporedja? Utemelji.
+\end{naloga}\newpage
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% naloga 4 -- geometrijsko zaporedje s parametrom
+\begin{naloga}[\hfill $\tockeD$] \addtocounter{tocke}{\numexpr\tockeD\relax}
+\v{S}tevila $x-1$, $x+3$ in $3x+9$ so prvi trije \v{c}leni geometrijskega zaporedja. Dolo\v{c}i $x$ in splo\v{s}ni \v{c}len zaporedja.
+\end{naloga}
+\vspace{9cm}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% naloga 5 -- geometrijska vrsta
+\begin{naloga}[\hfill $\tockeE$] \addtocounter{tocke}{\numexpr\tockeE\relax}
+\begin{enumerate}[a)]
+\item Izra\v{c}unaj vsoto vrste $54-18+6-2+\dots$
+\item Dolo\v{c}i $x$, da bo vsota vrste $\ds 3+3(2x-1)+3(2x-1)^2+3(2x-1)^3+\dots$ enaka $5$.
+\end{enumerate}
+\end{naloga}\newpage
+
+\begin{naloga}[\hfill $\tockeB$] \addtocounter{tocke}{\numexpr\tockeB\relax}
+Dano je zaporedje $a_n=\dfrac{4n+3}{2n-1}$.
+\begin{enumerate}[a)]
+\item Dolo\v{c}i monotonost. Zapiši zgornjo in spodnjo mejo.
+\item Izra\v{c}unaj limito zaporedja.
+\item Koliko \v{c}lenov zaporedja le\v{z}i zunaj $\varepsilon$-okolice limite za $\varepsilon=\dfrac{1}{100}$?
+\end{enumerate}
+\end{naloga}
+
+\vfill
+\begin{kriterij*} \begin{center} \renewcommand{\arraystretch}{2.5}
+\begin{tabular}{|>{\columncolor{gray!20}}c||c|c|c|c|c||c|c|c|} \hline Odstotki &$[0,45)$ & $[45,60)$ & $[60,75)$ & $[75,90)$ & $[90,100]$& \v{S}t. mo\v{z}nih to\v{c}k& Dose\v{z}ene to\v{c}ke & OCENA \\ \hline Ocena & 1 & 2 & 3 & 4 & 5 &\cellcolor{gray!20} $\thetocke$&\cellcolor{gray!20} \phantom{ocena} & \cellcolor{gray!20} \phantom{a} \\ \hline \end{tabular} \end{center} \vspace{0.3cm} \end{kriterij*}
+
+\newpage
+\textsc{\Large Re\v{s}itve s postopki}
+\vspace{0.4cm}
+
+%%%%%%%%%%%%%%%%%%%% pregled rezultatov
+\begin{center}
+\small
+\renewcommand{\arraystretch}{2.1}
+\begin{tabular}{|>{\columncolor{gray!20}}c|c|c|c|}
+\hline
+\textbf{Naloga} & \textbf{a)} & \textbf{b)} & \textbf{c)} \\ \hline
+\textbf{1} & $\frac23$ & $\frac35$ & -- \\ \hline
+\textbf{2} & \multicolumn{3}{c|}{$d=-\frac14$, $a_1=\frac32$, $a_{25}=-\frac92$, $s_9=\frac92$} \\ \hline
+\textbf{3} & $o=30{,}00$ \euro & $o\approx86{,}96$ \euro & -- \\ \hline
+\textbf{4} & \multicolumn{3}{c|}{$a_n=3n-2$, $2026=a_{676}$ je \v{c}len zaporedja} \\ \hline
+\textbf{5} & \multicolumn{3}{c|}{$x=3$, $a_n=2\cdot3^{n-1}$} \\ \hline
+\textbf{6} & $\frac{81}{2}=40{,}5$ & $x=\frac{7}{10}$ & -- \\ \hline
+\textbf{7} & pada, $2<a_n\le7$ & $\lim a_n=2$ & $250$ \v{c}lenov \\ \hline
+\end{tabular}
+\end{center}
+\vspace{0.2cm}
+
+%%%%%%%%%%%%%%%%%%%% naloga 1
+\begin{resitev}[-- limite zaporedij]
+\textbf{a)} Imenovalec je $(2n+1)(3n-2)=6n^2-n-2$. Deljenje z $n^2$:
+\[
+\lim_{n\to\infty}\frac{4n^2-3n+2}{6n^2-n-2}=\lim_{n\to\infty}\frac{4-\frac3n+\frac{2}{n^2}}{6-\frac1n-\frac{2}{n^2}}=\frac46=\frac23.
+\]
+\[
+\boxed{\frac23}
+\]
+
+\textbf{b)} $3^{n+1}=3\cdot3^n$. Deljenje s $3^n$:
+\[
+\lim_{n\to\infty}\frac{3\cdot3^n+2^n}{5\cdot3^n-4}=\lim_{n\to\infty}\frac{3+\left(\frac23\right)^n}{5-\frac{4}{3^n}}=\frac{3+0}{5-0}=\frac35.
+\]
+\[
+\boxed{\frac35}
+\]
+\end{resitev}
+
+%%%%%%%%%%%%%%%%%%%% naloga 2
+\begin{resitev}[-- aritmeti\v{c}no zaporedje]
+$a_4=\frac34$, $a_9=-\frac12$. Ker je $a_9=a_4+5d$:
+\[
+5d=a_9-a_4=-\frac12-\frac34=-\frac54\ \Rightarrow\ d=-\frac14,\qquad a_1=a_4-3d=\frac34+\frac34=\frac32.
+\]
+25. \v{c}len:
+\[
+a_{25}=a_1+24d=\frac32+24\cdot\left(-\frac14\right)=\frac32-6=-\frac92.
+\]
+Vsota prvih $9$ \v{c}lenov:
+\[
+s_9=\frac92\,(a_1+a_9)=\frac92\left(\frac32-\frac12\right)=\frac92.
+\]
+\[
+\boxed{a_{25}=-\frac92=-4{,}5,\qquad s_9=\frac92=4{,}5}
+\]
+\end{resitev}
+
+\newpage
+%%%%%%%%%%%%%%%%%%%% naloga 3
+\begin{resitev}[-- obrestni ra\v{c}un]
+$G_0=5000$ \euro, $p=3\,\%$, $r=1+\frac{p}{100}=1{,}03$.
+
+\textbf{a)} Navadno obrestovanje za $d=73$ dni:
+\[
+o=\frac{G_0\cdot p\cdot d}{100\cdot365}=\frac{5000\cdot3\cdot73}{36500}=30\ \text{\euro}.
+\]
+\[
+\boxed{o=30{,}00\ \text{\euro}}
+\]
+
+\textbf{b)} Konformna mese\v{c}na obrestna mera: $r_m=\sqrt[12]{1{,}03}$. Po $7$ mesecih:
+\[
+G_7=G_0\cdot r_m^7=5000\cdot1{,}03^{\frac{7}{12}}\approx5086{,}96\ \text{\euro},\qquad o=G_7-G_0\approx86{,}96\ \text{\euro}.
+\]
+\[
+\boxed{o\approx86{,}96\ \text{\euro}}
+\]
+\end{resitev}
+
+%%%%%%%%%%%%%%%%%%%% naloga 4
+\begin{resitev}[-- zaporedje, podano z vsoto $s_n$]
+Najprej dolo\v{c}imo splo\v{s}ni \v{c}len. $a_1=s_1=\frac{3-1}{2}=1$, za $n\ge2$ pa
+\[
+a_n=s_n-s_{n-1}=\frac{3n^2-n-3(n-1)^2+(n-1)}{2}=\frac{6n-4}{2}=3n-2.
+\]
+Formula velja tudi za $n=1$ (zaporedje je aritmeti\v{c}no z $a_1=1$, $d=3$). Re\v{s}imo ena\v{c}bo $a_n=2026$:
+\[
+3n-2=2026\ \Rightarrow\ 3n=2028\ \Rightarrow\ n=676\in\mathbb N.
+\]
+\[
+\boxed{2026=a_{676}\ \text{je \v{c}len zaporedja}}
+\]
+\end{resitev}
+
+\newpage
+%%%%%%%%%%%%%%%%%%%% naloga 5
+\begin{resitev}[-- geometrijsko zaporedje]
+Za zaporedne \v{c}lene geometrijskega zaporedja velja $a_2^2=a_1a_3$:
+\[
+(x+3)^2=(x-1)(3x+9)\ \Rightarrow\ x^2+6x+9=3x^2+6x-9\ \Rightarrow\ 2x^2=18\ \Rightarrow\ x=\pm3.
+\]
+Za $x=-3$ dobimo $-4,\ 0,\ 0$, kar ni geometrijsko zaporedje (\v{c}leni ne smejo biti $0$). Za $x=3$ so \v{c}leni $2,\ 6,\ 18$ in $q=3$.
+\[
+\boxed{x=3,\qquad a_n=2\cdot3^{n-1}}
+\]
+\end{resitev}
+
+%%%%%%%%%%%%%%%%%%%% naloga 6
+\begin{resitev}[-- geometrijska vrsta]
+Geometrijska vrsta konvergira za $|q|<1$, njena vsota je $s=\dfrac{a_1}{1-q}$.
+
+\textbf{a)} $a_1=54$, $q=-\frac{18}{54}=-\frac13$:
+\[
+s=\frac{54}{1+\frac13}=\frac{54}{\frac43}=\frac{81}{2}.
+\]
+\[
+\boxed{s=\frac{81}{2}=40{,}5}
+\]
+
+\textbf{b)} Vrsta je geometrijska z $a_1=3$ in $q=2x-1$:
+\[
+s=\frac{3}{1-(2x-1)}=\frac{3}{2-2x}=5\ \Rightarrow\ 2-2x=\frac35\ \Rightarrow\ 2x=\frac75\ \Rightarrow\ x=\frac{7}{10}.
+\]
+Preverimo pogoj konvergence: $q=2\cdot\frac{7}{10}-1=\frac25$, $|q|<1$.
+\[
+\boxed{x=\frac{7}{10}}
+\]
+\end{resitev}
+
+\newpage
+%%%%%%%%%%%%%%%%%%%% naloga 7
+\begin{resitev}[-- monotonost, meje in limita zaporedja]
+Zaporedje preoblikujemo: $a_n=\dfrac{2(2n-1)+5}{2n-1}=2+\dfrac{5}{2n-1}$.
+
+\textbf{a)} Razlika zaporednih \v{c}lenov:
+\[
+a_{n+1}-a_n=\frac{5}{2n+1}-\frac{5}{2n-1}=\frac{5(2n-1)-5(2n+1)}{(2n+1)(2n-1)}=\frac{-10}{(2n+1)(2n-1)}<0.
+\]
+Zaporedje je \textbf{strogo padajo\v{c}e}. Ker je $\frac{5}{2n-1}>0$, je $a_n>2$, zato je spodnja meja $m=2$ (natan\v{c}na spodnja meja, ki ni dose\v{z}ena). Najve\v{c}ji \v{c}len je prvi, $a_1=7$, zato je zgornja meja $M=7$.
+\[
+\boxed{\text{zaporedje pada, } 2<a_n\le7\ \ (m=2,\ M=7)}
+\]
+
+\textbf{b)} Ker gre $\frac{5}{2n-1}\to0$, je
+\[
+\boxed{\lim_{n\to\infty}a_n=2}
+\]
+
+\textbf{c)} \v{C}len le\v{z}i v $\varepsilon$-okolici, \v{c}e je $|a_n-2|<\varepsilon$:
+\[
+\frac{5}{2n-1}<\frac{1}{100}\ \Rightarrow\ 2n-1>500\ \Rightarrow\ n>250{,}5\ \Rightarrow\ n\ge251.
+\]
+Zunaj okolice so \v{c}leni $a_1,a_2,\dots,a_{250}$ (npr. $a_{250}-2=\frac{5}{499}>\frac1{100}$, $a_{251}-2=\frac{5}{501}<\frac1{100}$).
+\[
+\boxed{\text{zunaj okolice je } 250 \text{ \v{c}lenov}}
+\]
+\end{resitev}
+
+\end{document}

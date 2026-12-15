@@ -1,0 +1,396 @@
+\PassOptionsToPackage{usenames,dvipsnames}{xcolor}
+\documentclass[a4paper,12pt]{letter}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[english,slovene]{babel}
+\usepackage[tikz]{bclogo}
+\usepackage{qrcode,marvosym}
+\usepackage{pgf,tikz,pgfplots}
+\pgfplotsset{compat=1.14}
+\usepackage{mathrsfs}
+\usetikzlibrary{arrows,angles,quotes,calc}
+\usetikzlibrary{babel}
+\usepackage{graphicx}
+\newcommand{\ds}{\displaystyle}
+\usepackage{fancybox}
+\usepackage{amsfonts}
+\usepackage{amsmath}
+\usepackage{wallpaper}
+\usepackage{hyperref}
+\usepackage{array}
+\newcolumntype{M}[1]{>{\centering\arraybackslash}m{#1}}
+\newcolumntype{N}{@{}m{0pt}@{}}
+\usepackage{fancyhdr,enumerate}
+\renewcommand{\headrulewidth}{3pt}
+\renewcommand{\headrule}{\hbox to\headwidth{%
+  \color{gray}\leaders\hrule height \headrulewidth\hfill}}
+\renewcommand{\footrulewidth}{2pt}
+\renewcommand{\footrule}{\hbox to\headwidth{%
+  \color{brown}\leaders\hrule height \footrulewidth\hfill}}
+\usepackage{gensymb}
+\usepackage{amssymb}
+  \textwidth 20 true cm
+  \oddsidemargin -2 true cm
+  \evensidemargin -2 true cm
+  \topmargin -3.5 true cm
+  \textheight 27.5 true cm
+  \linespread{1.2}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\footrulewidth}{1.9pt}
+\definecolor{qqwuqq}{rgb}{1,0,0}
+\definecolor{qqqqff}{rgb}{0,0,1}
+\definecolor{ffqqqq}{rgb}{1,0,0}
+\definecolor{zelena}{rgb}{0,0.55,0}
+\usepackage{needspace}
+\usepackage{mdframed}
+\usepackage{multicol}
+\usepackage{eurosym}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\mdfdefinestyle{theoremstyle}{%
+linecolor=brown!40,linewidth=1pt,%
+frametitlerule=true,%
+frametitlebackgroundcolor=brown!50,
+innertopmargin=\topskip,
+}
+\mdfdefinestyle{theoremstyle1}{%
+linecolor=brown,middlelinewidth=1pt,%
+frametitlerule=true,%
+apptotikzsetting={\tikzset{mdfframetitlebackground/.append style={%
+shade,left color=black!40, right color=gray!10},
+mdfbackground/.append style={
+top color=white!100!white,
+bottom color=black!5
+},
+}},
+frametitlerulecolor=gray,
+frametitlerulewidth=2pt,
+innertopmargin=\topskip,
+innerbottommargin=\topskip,
+}
+\mdtheorem[style=theoremstyle1]{naloga}{Naloga}
+\mdtheorem[style=theoremstyle]{resitev}{Rešitev naloge}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\usepackage[table]{xcolor}
+\usepackage[printwatermark]{xwatermark}
+\newwatermark[allpages,color=brown!2,angle=45,scale=5,
+xpos=-5,ypos=0]{matej.info}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newcommand{\podnaslov}[1]{\par\smallskip\textbf{\textcolor{brown!80!black}{#1}}\par}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{document}
+\pagestyle{fancy}
+\renewcommand\headrulewidth{0pt}
+\lhead{}\chead{}\rhead{}
+\rfoot{\vspace*{-2\baselineskip}}
+%%%%%%%%%%%%%%%%%%%% podatki -- tu spreminjaj
+\def\programletnik{2. letnik}
+\def\naslov{Naloge - }
+\def\sklop{Podobnost trikotnikov}
+%%%%%%%%%%%%%%%%%%%%
+\begin{minipage}{20cm}
+\begin{bclogo}[couleur=brown!30,
+  arrondi=0,ombre=true, couleurOmbre=gray!50,
+logo =\bcplume,
+  noborder=true]
+{\textrm{{\Large{\naslov \sklop} \Huge{}
+\large{} \hfill $\programletnik$}}}
+\end{bclogo}
+\end{minipage}
+\begin{minipage}{20cm}
+\begin{bclogo}[couleur=brown!30,
+  arrondi=0,ombre=true, couleurOmbre=gray!50,
+logo =\bcplume,
+  noborder=true]
+{\textrm{{\raisebox{-0.3cm}{\large{Ime in Priimek: \rule{10cm}{0.1mm}} \Huge{}
+\large{} \hfill $ $}}}}
+\end{bclogo}
+\end{minipage}
+
+%%%%%%%%%%%%%%%%%%%% NALOGA 1
+\needspace{12\baselineskip}
+\begin{naloga}[-- Podobna trikotnika (znana najkrajša stranica)]
+\begin{minipage}[t]{0.52\textwidth}\vspace{0pt}
+Stranice trikotnika $ABC$ merijo $a=6\,\mathrm{cm}$, $b=4\,\mathrm{cm}$ in $c=8\,\mathrm{cm}$. Trikotnik $A'B'C'$ mu je podoben, njegova najkrajša stranica meri $b'=6\,\mathrm{cm}$.
+\begin{enumerate}[a)]
+\item Določi razmerje podobnosti $k$.
+\item Izračunaj dolžini neznanih stranic $a'$ in $c'$.
+\item Izračunaj obsega obeh trikotnikov in njuno razmerje.
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.44\textwidth}\vspace{0pt}\centering
+\begin{tikzpicture}[scale=0.30]
+\coordinate (A) at (0,0); \coordinate (B) at (8,0); \coordinate (C) at (2.75,2.905);
+\draw[thick,qqqqff] (A)--(B)--(C)--cycle;
+\node[below left] at (A) {\small $A$}; \node[below right] at (B) {\small $B$}; \node[above] at (C) {\small $C$};
+\node[below] at (4,0) {\small $8$}; \node[above left] at (1.375,1.45) {\small $4$}; \node[above right] at (5.4,1.45) {\small $6$};
+\begin{scope}[shift={(12,0)}]
+\coordinate (A) at (0,0); \coordinate (B) at (12,0); \coordinate (C) at (4.125,4.357);
+\draw[thick,ffqqqq] (A)--(B)--(C)--cycle;
+\node[below left] at (A) {\small $A'$}; \node[below right] at (B) {\small $B'$}; \node[above] at (C) {\small $C'$};
+\node[below] at (6,0) {\small $c'$}; \node[above left] at (2.06,2.18) {\small $6$}; \node[above right] at (8.06,2.18) {\small $a'$};
+\end{scope}
+\end{tikzpicture}
+\end{minipage}
+\end{naloga}
+
+%%%%%%%%%%%%%%%%%%%% NALOGA 2
+\needspace{12\baselineskip}
+\begin{naloga}[-- Podobna trikotnika (znana srednja stranica)]
+\begin{minipage}[t]{0.52\textwidth}\vspace{0pt}
+Stranice trikotnika $ABC$ merijo $a=7\,\mathrm{cm}$, $b=5\,\mathrm{cm}$ in $c=9\,\mathrm{cm}$. Trikotnik $A'B'C'$ mu je podoben, njegova srednje dolga stranica meri $a'=14\,\mathrm{cm}$.
+\begin{enumerate}[a)]
+\item Določi razmerje podobnosti $k$.
+\item Izračunaj dolžini neznanih stranic $b'$ in $c'$.
+\item Izračunaj obsega obeh trikotnikov in njuno razmerje.
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.44\textwidth}\vspace{0pt}\centering
+\begin{tikzpicture}[scale=0.22]
+\coordinate (A) at (0,0); \coordinate (B) at (9,0); \coordinate (C) at (3.167,3.869);
+\draw[thick,qqqqff] (A)--(B)--(C)--cycle;
+\node[below left] at (A) {\small $A$}; \node[below right] at (B) {\small $B$}; \node[above] at (C) {\small $C$};
+\node[below] at (4.5,0) {\small $9$}; \node[above left] at (1.58,1.93) {\small $5$}; \node[above right] at (6.08,1.93) {\small $7$};
+\begin{scope}[shift={(14,0)}]
+\coordinate (A) at (0,0); \coordinate (B) at (18,0); \coordinate (C) at (6.333,7.738);
+\draw[thick,ffqqqq] (A)--(B)--(C)--cycle;
+\node[below left] at (A) {\small $A'$}; \node[below right] at (B) {\small $B'$}; \node[above] at (C) {\small $C'$};
+\node[below] at (9,0) {\small $c'$}; \node[above left] at (3.17,3.87) {\small $b'$}; \node[above right] at (12.17,3.87) {\small $14$};
+\end{scope}
+\end{tikzpicture}
+\end{minipage}
+\end{naloga}
+
+%%%%%%%%%%%%%%%%%%%% NALOGA 3
+\needspace{12\baselineskip}
+\begin{naloga}[-- Podobna trikotnika (znana najdaljša stranica)]
+\begin{minipage}[t]{0.52\textwidth}\vspace{0pt}
+Stranice trikotnika $ABC$ merijo $a=9\,\mathrm{cm}$, $b=6\,\mathrm{cm}$ in $c=12\,\mathrm{cm}$. Trikotnik $A'B'C'$ mu je podoben, njegova najdaljša stranica meri $c'=8\,\mathrm{cm}$.
+\begin{enumerate}[a)]
+\item Določi razmerje podobnosti $k$. Je trikotnik $A'B'C'$ večji ali manjši?
+\item Izračunaj dolžini neznanih stranic $a'$ in $b'$.
+\item Izračunaj obsega obeh trikotnikov in njuno razmerje.
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.44\textwidth}\vspace{0pt}\centering
+\begin{tikzpicture}[scale=0.30]
+\coordinate (A) at (0,0); \coordinate (B) at (12,0); \coordinate (C) at (4.125,4.357);
+\draw[thick,qqqqff] (A)--(B)--(C)--cycle;
+\node[below left] at (A) {\small $A$}; \node[below right] at (B) {\small $B$}; \node[above] at (C) {\small $C$};
+\node[below] at (6,0) {\small $12$}; \node[above left] at (2.06,2.18) {\small $6$}; \node[above right] at (8.06,2.18) {\small $9$};
+\begin{scope}[shift={(16,0)}]
+\coordinate (A) at (0,0); \coordinate (B) at (8,0); \coordinate (C) at (2.75,2.905);
+\draw[thick,ffqqqq] (A)--(B)--(C)--cycle;
+\node[below left] at (A) {\small $A'$}; \node[below right] at (B) {\small $B'$}; \node[above] at (C) {\small $C'$};
+\node[below] at (4,0) {\small $8$}; \node[above left] at (1.375,1.45) {\small $b'$}; \node[above right] at (5.4,1.45) {\small $a'$};
+\end{scope}
+\end{tikzpicture}
+\end{minipage}
+\end{naloga}
+
+%%%%%%%%%%%%%%%%%%%% NALOGA 4
+\needspace{16\baselineskip}
+\begin{naloga}[-- Kot, presekan z dvema vzporednicama]
+Kraka kota z vrhom $V$ sekata vzporednici $AB\parallel A'B'$ ($A,A'$ ležita na enem kraku, $B,B'$ na drugem). Izračunaj neznane dolžine (v cm).
+\begin{center}
+\begin{tabular}{>{\centering\arraybackslash}p{5.5cm}>{\centering\arraybackslash}p{5.5cm}>{\centering\arraybackslash}p{5.5cm}}
+\begin{tikzpicture}[scale=0.36]
+\def\r{0.4}
+\coordinate (V) at (0,0); \coordinate (A1) at (8.66,5); \coordinate (B1) at (12.5,0);
+\coordinate (A) at ($(V)!\r!(A1)$); \coordinate (B) at ($(V)!\r!(B1)$);
+\draw[thick] (V)--($(V)!1.12!(A1)$); \draw[thick] (V)--($(V)!1.1!(B1)$);
+\draw[thick,qqqqff] (A)--(B); \draw[thick,ffqqqq] (A1)--(B1);
+\foreach \P in {V,A,B,A1,B1} \fill (\P) circle (2pt);
+\node[left] at (V) {\small $V$}; \node[above left] at (A) {\small $A$}; \node[below] at (B) {\small $B$};
+\node[above left] at (A1) {\small $A'$}; \node[below] at (B1) {\small $B'$};
+\node[above left] at ($(V)!0.5!(A)$) {\small $4$}; \node[above left] at ($(A)!0.5!(A1)$) {\small $6$};
+\node[below] at ($(V)!0.5!(B)$) {\small $5$}; \node[below] at ($(B)!0.5!(B1)$) {\small $x$};
+\node at (6,-2.3) {a)};
+\end{tikzpicture}
+\par\small $|VA|=4$, $|AA'|=6$, $|VB|=5$. \newline Izračunaj $x=|BB'|$.
+
+&
+\begin{tikzpicture}[scale=0.36]
+\def\r{0.3333}
+\coordinate (V) at (0,0); \coordinate (A1) at (8.66,5); \coordinate (B1) at (12.5,0);
+\coordinate (A) at ($(V)!\r!(A1)$); \coordinate (B) at ($(V)!\r!(B1)$);
+\draw[thick] (V)--($(V)!1.12!(A1)$); \draw[thick] (V)--($(V)!1.1!(B1)$);
+\draw[thick,qqqqff] (A)--(B); \draw[thick,ffqqqq] (A1)--(B1);
+\foreach \P in {V,A,B,A1,B1} \fill (\P) circle (2pt);
+\node[left] at (V) {\small $V$}; \node[above left] at (A) {\small $A$}; \node[below] at (B) {\small $B$};
+\node[above left] at (A1) {\small $A'$}; \node[below] at (B1) {\small $B'$};
+\node[above left] at ($(V)!0.5!(A)$) {\small $3$}; \node[above left] at ($(A)!0.5!(A1)$) {\small $6$};
+\node[right,qqqqff] at ($(A)!0.5!(B)$) {\small $4$}; \node[right,ffqqqq] at ($(A1)!0.5!(B1)$) {\small $x$};
+\node at (6,-2.3) {b)};
+\end{tikzpicture}
+\par\small $|VA|=3$, $|AA'|=6$, $|AB|=4$. \newline Izračunaj $x=|A'B'|$.
+
+&
+\begin{tikzpicture}[scale=0.36]
+\def\r{0.6667}
+\coordinate (V) at (0,0); \coordinate (A1) at (8.66,5); \coordinate (B1) at (12.5,0);
+\coordinate (A) at ($(V)!\r!(A1)$); \coordinate (B) at ($(V)!\r!(B1)$);
+\draw[thick] (V)--($(V)!1.12!(A1)$); \draw[thick] (V)--($(V)!1.1!(B1)$);
+\draw[thick,qqqqff] (A)--(B); \draw[thick,ffqqqq] (A1)--(B1);
+\foreach \P in {V,A,B,A1,B1} \fill (\P) circle (2pt);
+\node[left] at (V) {\small $V$}; \node[above left] at (A) {\small $A$}; \node[below] at (B) {\small $B$};
+\node[above left] at (A1) {\small $A'$}; \node[below] at (B1) {\small $B'$};
+\node[above left] at ($(V)!0.5!(A)$) {\small $6$}; \node[above left] at ($(A)!0.5!(A1)$) {\small $y$};
+\node[below] at ($(V)!0.5!(B)$) {\small $8$}; \node[below] at ($(B)!0.5!(B1)$) {\small $4$};
+\node[left,qqqqff] at ($(A)!0.5!(B)$) {\small $x$}; \node[right,ffqqqq] at ($(A1)!0.5!(B1)$) {\small $9$};
+\node at (6,-2.3) {c)};
+\end{tikzpicture}
+\par\small $|VA|=6$, $|VB|=8$, $|BB'|=4$, $|A'B'|=9$. \newline Izračunaj $x=|AB|$ in $y=|AA'|$.
+
+\end{tabular}
+\end{center}
+\end{naloga}
+
+%%%%%%%%%%%%%%%%%%%% NALOGA 5
+\needspace{14\baselineskip}
+\begin{naloga}[-- Paralelogram in podaljšana daljica]
+\begin{minipage}[t]{0.5\textwidth}\vspace{0pt}
+V paralelogramu $ABCD$ je $|AB|=6\,\mathrm{cm}$ in $|AD|=9\,\mathrm{cm}$. Na stranici $BC$ leži točka $E$, da je $|BE|=3\,\mathrm{cm}$. Daljico $DE$ podaljšamo čez $E$, da seka nosilko stranice $AB$ v točki $F$. Daljica $DF$ seka diagonalo $AC$ v točki $S$.
+\begin{enumerate}[a)]
+\item Utemelji, da sta trikotnika $FBE$ in $DCE$ podobna. Kolikšno je razmerje podobnosti?
+\item Izračunaj $|BF|$.
+\item V kakšnem razmerju točka $E$ deli daljico $DF$?
+\item V kakšnem razmerju točka $S$ deli diagonalo $AC$? Koliko meri $|AS|$, če je $|AC|=12\,\mathrm{cm}$?
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.46\textwidth}\vspace{0pt}\centering
+\begin{tikzpicture}[scale=0.52]
+\coordinate (A) at (0,0); \coordinate (B) at (6,0); \coordinate (C) at (10.5,7.794); \coordinate (D) at (4.5,7.794);
+\coordinate (E) at (7.5,2.598); \coordinate (F) at (9,0); \coordinate (S) at (6.3,4.676);
+\fill[qqqqff!12] (F)--(B)--(E)--cycle; \fill[ffqqqq!12] (D)--(C)--(E)--cycle;
+\draw[thick] (A)--(B)--(C)--(D)--cycle;
+\draw[thick,dashed] (B)--(F);
+\draw[thick,zelena] (A)--(C);
+\draw[thick,qqqqff] (D)--(F);
+\foreach \P in {E,F,S} \fill (\P) circle (2pt);
+\node[below left] at (A) {$A$}; \node[below] at (B) {$B$}; \node[above right] at (C) {$C$}; \node[above left] at (D) {$D$};
+\node[right] at (E) {$E$}; \node[below right] at (F) {$F$}; \node[left=2pt] at (S) {$S$};
+\node[below] at (3,0) {\small $6$}; \node[left] at (2.25,3.9) {\small $9$}; \node[right] at (6.6,1.1) {\small $3$};
+\end{tikzpicture}
+\end{minipage}
+\end{naloga}
+
+%%%%%%%%%%%%%%%%%%%% NALOGA 6
+\needspace{14\baselineskip}
+\begin{naloga}[-- Podaljšana kraka trapeza]
+\begin{minipage}[t]{0.58\textwidth}\vspace{0pt}
+Trapez $ABCD$ ima osnovnici $|AB|=12\,\mathrm{cm}$ in $|CD|=8\,\mathrm{cm}$ ter kraka $|AD|=5\,\mathrm{cm}$ in $|BC|=6\,\mathrm{cm}$. Kraka podaljšamo čez $D$ in $C$, da se sekata v točki $E$.
+\begin{enumerate}[a)]
+\item Utemelji, da sta trikotnika $DCE$ in $ABE$ podobna, in določi razmerje podobnosti.
+\item Izračunaj dolžini podaljškov $|DE|$ in $|CE|$.
+\item Izračunaj obsega trikotnikov $DCE$ in $ABE$ ter njuno razmerje.
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.38\textwidth}\vspace{0pt}\centering
+\begin{tikzpicture}[scale=0.26]
+\coordinate (A) at (0,0); \coordinate (B) at (12,0); \coordinate (E) at (1.875,14.88);
+\coordinate (D) at (0.625,4.96); \coordinate (C) at (8.625,4.96);
+\fill[brown!20] (A)--(B)--(C)--(D)--cycle;
+\draw[thick] (A)--(B)--(C)--(D)--cycle;
+\draw[thick,dashed,ffqqqq] (D)--(E)--(C);
+\fill (E) circle (4pt);
+\node[below left] at (A) {$A$}; \node[below right] at (B) {$B$}; \node[right] at (C) {$C$}; \node[left] at (D) {$D$}; \node[above] at (E) {$E$};
+\node[below] at (6,0) {\small $12$}; \node[above] at (4.6,4.96) {\small $8$};
+\node[left] at (0.3,2.5) {\small $5$}; \node[right] at (10.3,2.5) {\small $6$};
+\node[left] at (1.25,9.9) {\small $x$}; \node[right] at (5.25,9.9) {\small $y$};
+\end{tikzpicture}
+\end{minipage}
+\end{naloga}
+
+%%%%%%%%%%%%%%%%%%%% NALOGA 7
+\needspace{14\baselineskip}
+\begin{naloga}[-- Višina drevesa s palico]
+\begin{minipage}[t]{0.52\textwidth}\vspace{0pt}
+Sončni žarki so vzporedni, zato sta trikotnika, ki ju tvorita predmet in njegova senca, podobna.
+\begin{enumerate}[a)]
+\item Palica, visoka $2\,\mathrm{m}$, meče senco, dolgo $1{,}5\,\mathrm{m}$. Drevo ob istem času meče senco, dolgo $12\,\mathrm{m}$. Kako visoko je drevo?
+\item Drevo, visoko $9\,\mathrm{m}$, meče $6\,\mathrm{m}$ dolgo senco. Kako dolgo senco ob istem času meče Jan, ki je visok $1{,}8\,\mathrm{m}$?
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.44\textwidth}\vspace{0pt}\centering
+\begin{tikzpicture}[scale=0.75]
+\draw[thick] (-0.6,0)--(6.3,0);
+\fill[brown!60!black] (-0.1,0) rectangle (0.1,2.6);
+\fill[zelena!60] (0,3.1) circle (0.95);
+\draw[thick,brown!60!black] (0,0)--(0,4);
+\fill (0,4) circle (1.5pt);
+\draw[thick] (4.5,0)--(4.5,1); \fill (4.5,1) circle (1.5pt);
+\draw[ffqqqq,thick,dashed] (0,4)--(3,0); \draw[ffqqqq,thick,dashed] (4.5,1)--(5.25,0);
+\draw[ultra thick,gray] (0,0)--(3,0); \draw[ultra thick,gray] (4.5,0)--(5.25,0);
+\draw (0,0) rectangle +(0.25,0.25); \draw (4.5,0) rectangle +(0.2,0.2);
+\node[left] at (-0.95,2) {$h$};
+\draw[<->] (-0.95,0)--(-0.95,4);
+\node[below] at (1.5,0) {\small senca drevesa};
+\node[below] at (4.9,-0.35) {\small senca palice};
+\node[above] at (4.5,1.05) {\small palica};
+\draw[->,orange,thick] (2.6,4.2)--(1.9,3.27); \fill[orange] (2.9,4.6) circle (0.25);
+\end{tikzpicture}
+\end{minipage}
+\end{naloga}
+
+
+\end{document}
+\newpage
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% REŠITVE
+\begin{resitev}[-- Podobna trikotnika (znana najkrajša stranica)]
+\begin{enumerate}[a)]
+\item Najkrajši stranici si ustrezata: $k=\frac{b'}{b}=\frac64=1{,}5$
+\item $a'=k\cdot a=9\,\mathrm{cm}$, \ $c'=k\cdot c=12\,\mathrm{cm}$
+\item $o=18\,\mathrm{cm}$, $o'=27\,\mathrm{cm}$; \ $o':o=27:18=3:2$ (razmerje obsegov je enako $k$)
+\end{enumerate}
+\end{resitev}
+
+\begin{resitev}[-- Podobna trikotnika (znana srednja stranica)]
+\begin{enumerate}[a)]
+\item Srednji stranici si ustrezata: $k=\frac{a'}{a}=\frac{14}{7}=2$
+\item $b'=10\,\mathrm{cm}$, \ $c'=18\,\mathrm{cm}$
+\item $o=21\,\mathrm{cm}$, $o'=42\,\mathrm{cm}$; \ $o':o=2:1$
+\end{enumerate}
+\end{resitev}
+
+\begin{resitev}[-- Podobna trikotnika (znana najdaljša stranica)]
+\begin{enumerate}[a)]
+\item $k=\frac{c'}{c}=\frac{8}{12}=\frac23$; ker je $k<1$, je trikotnik $A'B'C'$ manjši.
+\item $a'=\frac23\cdot9=6\,\mathrm{cm}$, \ $b'=\frac23\cdot6=4\,\mathrm{cm}$
+\item $o=27\,\mathrm{cm}$, $o'=18\,\mathrm{cm}$; \ $o':o=2:3$
+\end{enumerate}
+\end{resitev}
+
+\begin{resitev}[-- Kot, presekan z dvema vzporednicama]
+\begin{enumerate}[a)]
+\item $\frac{|VA|}{|VA'|}=\frac{|VB|}{|VB'|}\Rightarrow\frac{4}{10}=\frac{5}{5+x}\Rightarrow5+x=12{,}5\Rightarrow x=7{,}5\,\mathrm{cm}$
+\item $\frac{|A'B'|}{|AB|}=\frac{|VA'|}{|VA|}\Rightarrow\frac{x}{4}=\frac{9}{3}\Rightarrow x=12\,\mathrm{cm}$
+\item $\frac{x}{9}=\frac{8}{12}\Rightarrow x=6\,\mathrm{cm}$; \ $\frac{6}{6+y}=\frac{8}{12}\Rightarrow6+y=9\Rightarrow y=3\,\mathrm{cm}$
+\end{enumerate}
+\end{resitev}
+
+\begin{resitev}[-- Paralelogram in podaljšana daljica]
+\begin{enumerate}[a)]
+\item $\angle BEF=\angle CED$ (sovršna kota), $\angle EBF=\angle ECD$ (izmenična kota, $AB\parallel CD$) $\Rightarrow\triangle FBE\sim\triangle DCE$; \ $|EC|=9-3=6$, \ $k=\frac{|BE|}{|CE|}=\frac36=\frac12$
+\item $|BF|=k\cdot|CD|=\frac12\cdot6=3\,\mathrm{cm}$
+\item $|DE|:|EF|=|CE|:|BE|=6:3=2:1$
+\item $\triangle AFS\sim\triangle CDS$: \ $|AS|:|SC|=|AF|:|CD|=9:6=3:2$; \ $|AS|=\frac35\cdot12=7{,}2\,\mathrm{cm}$
+\end{enumerate}
+\end{resitev}
+
+\begin{resitev}[-- Podaljšana kraka trapeza]
+\begin{enumerate}[a)]
+\item $DC\parallel AB$ $\Rightarrow$ kota ob vzporednicah sta enaka, kot pri $E$ je skupen $\Rightarrow\triangle DCE\sim\triangle ABE$, \ $k=\frac{8}{12}=\frac23$
+\item $\frac{x}{x+5}=\frac23\Rightarrow3x=2x+10\Rightarrow x=|DE|=10\,\mathrm{cm}$; \ $\frac{y}{y+6}=\frac23\Rightarrow y=|CE|=12\,\mathrm{cm}$
+\item $o_{DCE}=10+12+8=30\,\mathrm{cm}$, \ $o_{ABE}=15+18+12=45\,\mathrm{cm}$; \ $30:45=2:3$
+\end{enumerate}
+\end{resitev}
+
+\begin{resitev}[-- Višina drevesa s palico]
+\begin{enumerate}[a)]
+\item $\frac{h}{12}=\frac{2}{1{,}5}\Rightarrow h=16\,\mathrm{m}$
+\item $\frac{s}{1{,}8}=\frac{6}{9}\Rightarrow s=1{,}2\,\mathrm{m}$
+\end{enumerate}
+\end{resitev}
+
+\end{document}

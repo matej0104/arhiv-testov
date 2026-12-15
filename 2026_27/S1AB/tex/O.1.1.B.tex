@@ -1,0 +1,230 @@
+\PassOptionsToPackage{usenames,dvipsnames}{xcolor}
+\documentclass[a4paper,12pt]{letter}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[english,slovene]{babel}
+\usepackage[tikz]{bclogo}
+\usepackage{qrcode,marvosym}
+\usepackage{pgf,tikz,pgfplots}
+\pgfplotsset{compat=1.14}
+\usepackage{mathrsfs}
+\usetikzlibrary{arrows}
+\usepackage{graphicx}
+\newcommand{\ds}{\displaystyle}
+\usepackage{fancybox}
+\usepackage{amsfonts}
+\usepackage{amsmath}
+\usepackage{wallpaper}
+\usepackage{hyperref}
+\usepackage{array}
+\newcolumntype{M}[1]{>{\centering\arraybackslash}m{#1}}
+\newcolumntype{N}{@{}m{0pt}@{}}
+\usepackage{fancyhdr,enumerate}
+\newcommand{\ora}{\overrightarrow}
+\renewcommand{\headrulewidth}{3pt}
+\renewcommand{\headrule}{\hbox to\headwidth{%
+  \color{gray}\leaders\hrule height \headrulewidth\hfill}}
+\renewcommand{\footrulewidth}{2pt}
+\renewcommand{\footrule}{\hbox to\headwidth{%
+  \color{brown}\leaders\hrule height \footrulewidth\hfill}}
+\usepackage{gensymb}
+\usepackage{amssymb}
+  \textwidth 20 true cm
+  \oddsidemargin -2 true cm
+  \evensidemargin -2 true cm
+  \topmargin -3.5 true cm
+  \textheight 27.5 true cm
+  \linespread{1.2}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\footrulewidth}{1.9pt}
+\definecolor{qqwuqq}{rgb}{1,0,0}
+\definecolor{qqqqff}{rgb}{0,0,1}
+\definecolor{qqffqq}{rgb}{0,1,0}
+\definecolor{ffqqqq}{rgb}{1,0,0}
+\definecolor{zzuxux}{rgb}{0,0,0}
+\usepackage{mdframed}
+\usepackage{multicol}
+\definecolor{bgblue}{RGB}{0,0,253}
+\usepackage{eurosym}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newcounter{tocke}
+\setcounter{tocke}{0}
+\usepackage{tikz-3dplot}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\mdfdefinestyle{theoremstyle}{%
+linecolor=brown!40,linewidth=1pt,%
+frametitlerule=true,%
+frametitlebackgroundcolor=brown!50,
+innertopmargin=\topskip,
+}
+\mdfdefinestyle{theoremstyle1}{%
+linecolor=brown,middlelinewidth=1pt,%
+frametitlerule=true,%
+apptotikzsetting={\tikzset{mdfframetitlebackground/.append style={%
+shade,left color=black!40, right color=gray!10},
+mdfbackground/.append style={
+top color=white!100!white,
+bottom color=black!5
+},
+}},
+frametitlerulecolor=gray,
+frametitlerulewidth=2pt,
+innertopmargin=\topskip,
+innerbottommargin=\topskip,
+}
+\mdtheorem[style=theoremstyle1]{naloga}{Naloga}
+\mdtheorem[style=theoremstyle]{resitev}{Analiza Naloge}
+\mdtheorem[style=theoremstyle]{kriterij}{\v{S}tevilo dose\v{z}enih to\v{c}k na testu}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\usepackage[table]{xcolor}
+\usepackage[printwatermark]{xwatermark}
+\newwatermark[allpages,color=brown!2,angle=45,scale=5,
+xpos=-5,ypos=0]{matej.info}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{document}
+\pagestyle{fancy}
+\renewcommand\headrulewidth{0pt}
+\lhead{}\chead{}\rhead{}
+\rfoot{\vspace*{-2\baselineskip}}
+\renewcommand{\vec}{\overrightarrow}
+%%%%%%%%%%%%%%%%%%%% podatki testa -- tu spreminjaj
+\def\programletnik{\text{SSI-1}}
+\def\naslov{Test 1.1.B }
+\def\sklop{Ra\v{c}unanje s celimi \v{s}tevili, potence in izrazi}
+%%%%%%%%%%%%%%%%%%%% tocke po nalogah
+\def\tockeA{2+2}
+\def\tockeB{2+3+5}
+\def\tockeC{2+3+3+2}
+\def\tockeD{4}
+\def\tockeE{5+3}
+\def\tockeF{4} %neenačba
+%%%%%%%%%%%%%%%%%%%%
+\begin{minipage}{20cm}
+\begin{bclogo}[couleur=brown!30,
+  arrondi=0,ombre=true, couleurOmbre=gray!50,
+logo =\bcplume,
+  noborder=true]
+{\textrm{{\Large{\naslov \sklop} \Huge{}
+\large{} \hfill $\programletnik$}}}
+\end{bclogo}
+\end{minipage}
+\begin{minipage}{20cm}
+\begin{bclogo}[couleur=brown!30,
+  arrondi=0,ombre=true, couleurOmbre=gray!50,
+logo =\bcplume,
+  noborder=true]
+{\textrm{{\raisebox{-0.3cm}{\large{Ime in Priimek: \rule{10cm}{0.1mm}} \Huge{}
+\large{} \hfill $ $}}}}
+\end{bclogo}
+\end{minipage}
+
+%%%%%%%%%%%%%%%%%%%% NALOGA 1 -- cela stevila, potence
+\begin{naloga}[\hfill $\tockeA$] \addtocounter{tocke}{\numexpr\tockeA\relax}
+Izra\v{c}unaj.
+\begin{enumerate}[a)]
+\item $\displaystyle (-2)^3-3\cdot(-5)+(-3)^2-2^4$
+\item $\displaystyle -3^2+(-1)^4\cdot5-(4-7)^2+(-6)(-3)$
+\end{enumerate}
+\end{naloga}
+
+\vspace{5cm}
+%%%%%%%%%%%%%%%%%%%% NALOGA 2 -- poenostavljanje
+\begin{naloga}[\hfill $\tockeB$] \addtocounter{tocke}{\numexpr\tockeB\relax}
+Poenostavi izraze.
+\begin{enumerate}[a)]
+\item $\displaystyle (3x-2y)^2$
+\item $\displaystyle (x-2)^3$
+\item $\displaystyle (2x-5)(x+2)-(x-2)(x+2)-(-2x)$, rezultat razstavi
+\end{enumerate}
+\end{naloga}
+\newpage
+
+%%%%%%%%%%%%%%%%%%%% NALOGA 3 -- razstavljanje
+\begin{naloga}[\hfill $\tockeC$] \addtocounter{tocke}{\numexpr\tockeC\relax}
+Razstavi izraze.
+\begin{enumerate}[a)]
+\item $\displaystyle 9x^2-25$
+\item $\displaystyle x^3+64$
+\item $\displaystyle x^3+3x^2-2x-6$
+\item $\displaystyle x^2+x-12$
+\end{enumerate}
+\end{naloga}
+\newpage
+
+
+%%%%%%%%%%%%%%%%%%%% NALOGA 4 -- potence in vrednost izraza
+\begin{naloga}[\hfill $\tockeD$] \addtocounter{tocke}{\numexpr\tockeD\relax}
+Izraz $\displaystyle (-3xy^2)^2\cdot(2x^3y)^3$ poenostavi, nato izra\v{c}unaj njegovo vrednost za dane vrednosti spremenljivk.
+$\qquad x=-1,\ y=1$
+\end{naloga}
+\vspace{7cm}
+
+\begin{naloga}[\hfill $\tockeF$] \addtocounter{tocke}{\numexpr\tockeF\relax}
+Katera cela števila rešijo neenačbo:
+$2(x+1)-4(x-1)\geq 2$
+\end{naloga}
+\newpage
+
+\begin{naloga}[\hfill $\tockeE$] \addtocounter{tocke}{\numexpr\tockeE\relax}
+Reši enačbo:
+\begin{enumerate}[a)]
+\item $\displaystyle (x-2)+(x+1)^2=3+2x(x-1)-4$
+\item $x^2+x=12-3x$
+\end{enumerate}
+\end{naloga}
+
+
+\vfill
+\begin{kriterij*} \begin{center} \renewcommand{\arraystretch}{2.5}
+\begin{tabular}{|>{\columncolor{gray!20}}c||c|c|c|c|c||c|c|c|} \hline Odstotki &$[0,45)$ & $[45,60)$ & $[60,75)$ & $[75,90)$ & $[90,100]$& \v{S}t. mo\v{z}nih to\v{c}k& Dose\v{z}ene to\v{c}ke & OCENA \\ \hline Ocena & 1 & 2 & 3 & 4 & 5 &\cellcolor{gray!20} $\thetocke$&\cellcolor{gray!20} \phantom{ocena} & \cellcolor{gray!20} \phantom{a} \\ \hline \end{tabular} \end{center} \vspace{0.3cm}  \end{kriterij*}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newpage
+\textsc{\Large Re\v{s}itve s postopki -- skupina B}
+\vspace{0.5cm}
+
+\begin{resitev}[-- Ra\v{c}unanje s celimi \v{s}tevili]
+\begin{enumerate}[a)]
+\item $\displaystyle -8+15+9-16=0$
+\item $\displaystyle -9+1\cdot5-(-3)^2+18=-9+5-9+18=5$
+\end{enumerate}
+\end{resitev}
+
+\begin{resitev}[-- Poenostavljanje izrazov]
+\begin{enumerate}[a)]
+\item $\displaystyle (3x)^2-2\cdot3x\cdot2y+(2y)^2=9x^2-12xy+4y^2$
+\item $\displaystyle x^3-3\cdot x^2\cdot2+3\cdot x\cdot2^2-2^3=x^3-6x^2+12x-8$
+\item $\displaystyle (2x^2+4x-5x-10)-(x^2-4)+2x=2x^2-x-10-x^2+4+2x=x^2+x-6=(x+3)(x-2)$\quad $(3-2=1,\ 3\cdot(-2)=-6)$
+\end{enumerate}
+\end{resitev}
+
+\begin{resitev}[-- Razstavljanje izrazov]
+\begin{enumerate}[a)]
+\item Razlika kvadratov: $\displaystyle (3x)^2-5^2=(3x-5)(3x+5)$
+\item Vsota kubov: $\displaystyle x^3+4^3=(x+4)(x^2-4x+16)$
+\item Razstavljanje po delih: $\displaystyle x^2(x+3)-2(x+3)=(x+3)(x^2-2)$
+\item Vietovi formuli: $\displaystyle 4-3=1,\ 4\cdot(-3)=-12\ \Rightarrow\ (x+4)(x-3)$
+\end{enumerate}
+\end{resitev}
+
+\begin{resitev}[-- Potence in vrednost izraza]
+$\displaystyle (-3xy^2)^2\cdot(2x^3y)^3=9x^2y^4\cdot8x^9y^3=72x^{11}y^7$\\[1mm]
+$\displaystyle x=-1,\ y=1:\quad 72\cdot(-1)^{11}\cdot1^7=72\cdot(-1)\cdot1=-72$
+\end{resitev}
+
+\begin{resitev}[-- Neena\v{c}ba v celih \v{s}tevilih]
+$\displaystyle 2x+2-4x+4\ge2\ \Rightarrow\ -2x+6\ge2\ \Rightarrow\ -2x\ge-4\ \Rightarrow\ x\le2$ \ (pri deljenju z $-2$ obrnemo znak)\\[1mm]
+Cela \v{s}tevila: $\displaystyle x\in\{\dots,-1,0,1,2\}$
+\end{resitev}
+
+\begin{resitev}[-- Ena\v{c}be]
+\begin{enumerate}[a)]
+\item $\displaystyle x-2+x^2+2x+1=3+2x^2-2x-4\ \Rightarrow\ x^2+3x-1=2x^2-2x-1\ \Rightarrow\ 0=x^2-5x$\\[1mm]
+$\displaystyle x(x-5)=0\ \Rightarrow\ x_1=0,\ x_2=5$\\[1mm]
+Preizkus za $x=5$: \ $3+36=39$, \ $3+2\cdot5\cdot4-4=39$ \checkmark
+\item $\displaystyle x^2+x-12+3x=0\ \Rightarrow\ x^2+4x-12=0\ \Rightarrow\ (x+6)(x-2)=0\ \Rightarrow\ x_1=-6,\ x_2=2$\quad $(6-2=4,\ 6\cdot(-2)=-12)$
+\end{enumerate}
+\end{resitev}
+
+\end{document}

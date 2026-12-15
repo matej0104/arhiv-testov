@@ -1,0 +1,446 @@
+\PassOptionsToPackage{usenames,dvipsnames}{xcolor}
+\documentclass[a4paper,12pt]{letter}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[english,slovene]{babel}
+\usepackage[tikz]{bclogo}
+\usepackage{qrcode,marvosym}
+\usepackage{pgf,tikz,pgfplots}
+\pgfplotsset{compat=1.14}
+\usepackage{mathrsfs}
+\usetikzlibrary{arrows,angles,quotes,calc}
+\usetikzlibrary{babel}
+\usepackage{graphicx}
+\newcommand{\ds}{\displaystyle}
+\usepackage{fancybox}
+\usepackage{amsfonts}
+\usepackage{amsmath}
+\usepackage{wallpaper}
+\usepackage{hyperref}
+\usepackage{array}
+\newcolumntype{M}[1]{>{\centering\arraybackslash}m{#1}}
+\newcolumntype{N}{@{}m{0pt}@{}}
+\usepackage{fancyhdr,enumerate}
+\renewcommand{\headrulewidth}{3pt}
+\renewcommand{\headrule}{\hbox to\headwidth{%
+  \color{gray}\leaders\hrule height \headrulewidth\hfill}}
+\renewcommand{\footrulewidth}{2pt}
+\renewcommand{\footrule}{\hbox to\headwidth{%
+  \color{brown}\leaders\hrule height \footrulewidth\hfill}}
+\usepackage{gensymb}
+\usepackage{amssymb}
+  \textwidth 20 true cm
+  \oddsidemargin -2 true cm
+  \evensidemargin -2 true cm
+  \topmargin -3.5 true cm
+  \textheight 27.5 true cm
+  \linespread{1.2}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\footrulewidth}{1.9pt}
+\definecolor{qqwuqq}{rgb}{1,0,0}
+\definecolor{qqqqff}{rgb}{0,0,1}
+\definecolor{ffqqqq}{rgb}{1,0,0}
+\definecolor{zelena}{rgb}{0,0.55,0}
+\usepackage{needspace}
+\usepackage{mdframed}
+\usepackage{multicol}
+\usepackage{eurosym}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\mdfdefinestyle{theoremstyle}{%
+linecolor=brown!40,linewidth=1pt,%
+frametitlerule=true,%
+frametitlebackgroundcolor=brown!50,
+innertopmargin=\topskip,
+}
+\mdfdefinestyle{theoremstyle1}{%
+linecolor=brown,middlelinewidth=1pt,%
+frametitlerule=true,%
+apptotikzsetting={\tikzset{mdfframetitlebackground/.append style={%
+shade,left color=black!40, right color=gray!10},
+mdfbackground/.append style={
+top color=white!100!white,
+bottom color=black!5
+},
+}},
+frametitlerulecolor=gray,
+frametitlerulewidth=2pt,
+innertopmargin=\topskip,
+innerbottommargin=\topskip,
+}
+\mdtheorem[style=theoremstyle1]{naloga}{Naloga}
+\mdtheorem[style=theoremstyle]{resitev}{Rešitev naloge}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\usepackage[table]{xcolor}
+\usepackage[printwatermark]{xwatermark}
+\newwatermark[allpages,color=brown!2,angle=45,scale=5,
+xpos=-5,ypos=0]{matej.info}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newcommand{\podnaslov}[1]{\par\smallskip\textbf{\textcolor{brown!80!black}{#1}}\par}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{document}
+\pagestyle{fancy}
+\renewcommand\headrulewidth{0pt}
+\lhead{}\chead{}\rhead{}
+\rfoot{\vspace*{-2\baselineskip}}
+%%%%%%%%%%%%%%%%%%%% podatki -- tu spreminjaj
+\def\programletnik{2. letnik}
+\def\naslov{Naloge - }
+\def\sklop{Podobnost trikotnikov}
+%%%%%%%%%%%%%%%%%%%%
+\begin{minipage}{20cm}
+\begin{bclogo}[couleur=brown!30,
+  arrondi=0,ombre=true, couleurOmbre=gray!50,
+logo =\bcplume,
+  noborder=true]
+{\textrm{{\Large{\naslov \sklop} \Huge{}
+\large{} \hfill $\programletnik$}}}
+\end{bclogo}
+\end{minipage}
+\begin{minipage}{20cm}
+\begin{bclogo}[couleur=brown!30,
+  arrondi=0,ombre=true, couleurOmbre=gray!50,
+logo =\bcplume,
+  noborder=true]
+{\textrm{{\raisebox{-0.3cm}{\large{Ime in Priimek: \rule{10cm}{0.1mm}} \Huge{}
+\large{} \hfill $ $}}}}
+\end{bclogo}
+\end{minipage}
+
+%%%%%%%%%%%%%%%%%%%% NALOGA 1
+\needspace{12\baselineskip}
+\begin{naloga}[-- Vzporednica s stranico]
+\begin{minipage}[t]{0.58\textwidth}\vspace{0pt}
+V trikotniku $ABC$ je daljica $DE$ vzporedna s stranico $AB$, $D\in AC$, $E\in BC$. Znano je: $|CD|=3\,\mathrm{cm}$, $|CE|=4\,\mathrm{cm}$, $|EB|=6\,\mathrm{cm}$ in $|DE|=5\,\mathrm{cm}$.
+\begin{enumerate}[a)]
+\item Utemelji, zakaj sta trikotnika $DEC$ in $ABC$ podobna.
+\item Izračunaj $x=|DA|$.
+\item Izračunaj $|AB|$.
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.36\textwidth}\vspace{0pt}\centering
+\begin{tikzpicture}[scale=0.8]
+\coordinate (A) at (0,0); \coordinate (B) at (6,0); \coordinate (C) at (2.2,3.6);
+\coordinate (D) at (1.32,2.16); \coordinate (E) at (3.72,2.16);
+\draw[thick] (A)--(B)--(C)--cycle; \draw[thick,qqqqff] (D)--(E);
+\fill (D) circle (1.5pt); \fill (E) circle (1.5pt);
+\node[below left] at (A) {$A$}; \node[below right] at (B) {$B$}; \node[above] at (C) {$C$};
+\node[left] at (D) {$D$}; \node[right] at (E) {$E$};
+\node[left] at ($(C)!0.5!(D)$) {$3$}; \node[left] at ($(D)!0.5!(A)$) {$x$};
+\node[right] at ($(C)!0.5!(E)$) {$4$}; \node[right] at ($(E)!0.5!(B)$) {$6$};
+\node[above,qqqqff] at ($(D)!0.5!(E)$) {$5$};
+\end{tikzpicture}
+\end{minipage}
+\end{naloga}
+
+%%%%%%%%%%%%%%%%%%%% NALOGA 2
+\needspace{12\baselineskip}
+\begin{naloga}[-- Skupni kot]
+\begin{minipage}[t]{0.58\textwidth}\vspace{0pt}
+V trikotniku $ABC$ leži točka $D$ na stranici $AC$, točka $E$ pa na stranici $AB$, tako da je $\angle ADE=\angle ABC$ (glej skico). Velja $|AD|=4\,\mathrm{cm}$, $|AE|=3\,\mathrm{cm}$, $|AB|=8\,\mathrm{cm}$ in $|BC|=7\,\mathrm{cm}$.
+\begin{enumerate}[a)]
+\item Utemelji, da sta trikotnika $ADE$ in $ABC$ podobna, in zapiši, katera oglišča si ustrezajo.
+\item Izračunaj $|AC|$ in $|DE|$.
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.36\textwidth}\vspace{0pt}\centering
+\begin{tikzpicture}[scale=0.62]
+\coordinate (A) at (0,0); \coordinate (B) at (8,0); \coordinate (C) at (3.1875,5.083);
+\coordinate (D) at (2.125,3.389); \coordinate (E) at (3,0);
+\draw[thick] (A)--(B)--(C)--cycle; \draw[thick,qqqqff] (D)--(E);
+\pic[draw,ffqqqq,thick,angle radius=0.55cm] {angle=A--D--E};
+\pic[draw,ffqqqq,thick,angle radius=0.55cm] {angle=C--B--A};
+\fill (D) circle (1.5pt); \fill (E) circle (1.5pt);
+\node[below left] at (A) {$A$}; \node[below right] at (B) {$B$}; \node[above] at (C) {$C$};
+\node[left] at (D) {$D$}; \node[below] at (E) {$E$};
+\end{tikzpicture}
+\end{minipage}
+\end{naloga}
+
+%%%%%%%%%%%%%%%%%%%% NALOGA 3
+\needspace{12\baselineskip}
+\begin{naloga}[-- Merjenje višine z ogledalom]
+\begin{minipage}[t]{0.5\textwidth}\vspace{0pt}
+Ana položi ogledalo na tla $30\,\mathrm{m}$ od vznožja stavbe. Nato se od ogledala odmika, dokler v njem ne zagleda vrha stavbe; takrat stoji $2\,\mathrm{m}$ od ogledala. Njene oči so na višini $1{,}6\,\mathrm{m}$. Vpadni kot žarka je enak odbojnemu.
+\begin{enumerate}[a)]
+\item Poimenuj podobna trikotnika in utemelji podobnost.
+\item Kako visoka je stavba?
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.45\textwidth}\vspace{0pt}\centering
+\begin{tikzpicture}[scale=0.85]
+\draw[thick] (-0.5,0)--(8.3,0);
+\fill[brown!30] (0,0) rectangle (1.2,3.6); \draw[thick] (0,0) rectangle (1.2,3.6);
+\coordinate (V) at (1.2,3.6); \coordinate (O) at (6.2,0); \coordinate (X) at (7.6,1.0);
+\draw[ffqqqq,thick] (V)--(O)--(X);
+\draw[very thick,qqqqff] (5.95,0)--(6.45,0);
+\draw[thick] (7.6,0)--(7.6,1.0); \fill (X) circle (1.8pt);
+\draw (1.2,0) rectangle +(0.2,0.2); \draw (7.6,0) rectangle +(-0.2,0.2);
+\node[above] at (V) {$V$}; \node[below] at (O) {$O$}; \node[below left] at (1.2,0) {$N$}; \node[below right] at (7.6,0) {$F$}; \node[right] at (X) {$X$};
+\node[left] at (0,1.8) {$h$}; \node[right] at (7.6,0.5) {\small $1{,}6\,\mathrm{m}$};
+\draw[<->] (1.2,-0.6)--(6.2,-0.6) node[midway,below] {\small $30\,\mathrm{m}$};
+\draw[<->] (6.2,-0.6)--(7.6,-0.6) node[midway,below] {\small $2\,\mathrm{m}$};
+\end{tikzpicture}
+\end{minipage}
+\end{naloga}
+
+%%%%%%%%%%%%%%%%%%%% NALOGA 4
+\needspace{12\baselineskip}
+\begin{naloga}[-- Višina na hipotenuzo]
+\begin{minipage}[t]{0.55\textwidth}\vspace{0pt}
+V pravokotnem trikotniku $ABC$ s pravim kotom pri $C$ nožišče $D$ višine $v_c$ razdeli hipotenuzo na odseka $|AD|=9\,\mathrm{cm}$ in $|DB|=4\,\mathrm{cm}$.
+\begin{enumerate}[a)]
+\item Pokaži, da sta trikotnika $ADC$ in $CDB$ podobna.
+\item Iz podobnosti izračunaj višino $v_c$.
+\item Izračunaj kateti $a$ in $b$ ter ploščino trikotnika $ABC$.
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.4\textwidth}\vspace{0pt}\centering
+\begin{tikzpicture}[scale=0.5]
+\coordinate (A) at (0,0); \coordinate (B) at (13,0); \coordinate (C) at (9,6); \coordinate (D) at (9,0);
+\fill[qqqqff!10] (A)--(D)--(C)--cycle; \fill[ffqqqq!10] (D)--(B)--(C)--cycle;
+\draw[thick] (A)--(B)--(C)--cycle; \draw[thick,dashed] (C)--(D);
+\draw (D) rectangle +(-0.45,0.45);
+\pic[draw,angle radius=0.45cm] {right angle=A--C--B};
+\node[below left] at (A) {$A$}; \node[below right] at (B) {$B$}; \node[above] at (C) {$C$}; \node[below] at (D) {$D$};
+\node[below] at (4.5,0) {$9$}; \node[below] at (11,0) {$4$};
+\node[right] at (9,3) {$v_c$}; \node[above left] at (4.5,3) {$b$}; \node[above right] at (11,3) {$a$};
+\end{tikzpicture}
+\end{minipage}
+\end{naloga}
+
+%%%%%%%%%%%%%%%%%%%% NALOGA 5
+\needspace{12\baselineskip}
+\begin{naloga}[-- Kvadrat, včrtan v trikotnik]
+\begin{minipage}[t]{0.55\textwidth}\vspace{0pt}
+Trikotnik $ABC$ ima osnovnico $|AB|=12\,\mathrm{cm}$ in višino $v_c=8\,\mathrm{cm}$. Vanj včrtamo kvadrat $KLMN$ tako, da stranica $KL$ leži na osnovnici, oglišči $M$ in $N$ pa na stranicah $BC$ in $AC$.
+\begin{enumerate}[a)]
+\item Utemelji, da je trikotnik $NMC$ podoben trikotniku $ABC$.
+\item Izračunaj dolžino stranice kvadrata.
+\item Kolikšen del ploščine trikotnika zavzema kvadrat?
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.4\textwidth}\vspace{0pt}\centering
+\begin{tikzpicture}[scale=0.5]
+\coordinate (A) at (0,0); \coordinate (B) at (12,0); \coordinate (C) at (4,8);
+\coordinate (K) at (2.4,0); \coordinate (L) at (7.2,0); \coordinate (M) at (7.2,4.8); \coordinate (N) at (2.4,4.8);
+\fill[zelena!15] (K)--(L)--(M)--(N)--cycle;
+\draw[thick] (A)--(B)--(C)--cycle; \draw[thick,zelena] (K)--(L)--(M)--(N)--cycle;
+\draw[dashed] (C)--(4,0);
+\node[below left] at (A) {$A$}; \node[below right] at (B) {$B$}; \node[above] at (C) {$C$};
+\node[below] at (K) {$K$}; \node[below] at (L) {$L$}; \node[right] at (M) {$M$}; \node[left] at (N) {$N$};
+\node[right] at (4,6.4) {\small $v_c$};
+\end{tikzpicture}
+\end{minipage}
+\end{naloga}
+
+%%%%%%%%%%%%%%%%%%%% NALOGA 6
+\needspace{12\baselineskip}
+\begin{naloga}[-- Diagonali trapeza]
+\begin{minipage}[t]{0.55\textwidth}\vspace{0pt}
+V trapezu $ABCD$ ($AB\parallel CD$) je $|AB|=12\,\mathrm{cm}$, $|CD|=4\,\mathrm{cm}$, višina trapeza je $v=6\,\mathrm{cm}$ in diagonala $|AC|=10\,\mathrm{cm}$. Diagonali se sekata v točki $S$.
+\begin{enumerate}[a)]
+\item Utemelji, da sta trikotnika $ABS$ in $CDS$ podobna.
+\item Izračunaj $|AS|$ in $|SC|$.
+\item Kako daleč je točka $S$ od osnovnice $AB$?
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.4\textwidth}\vspace{0pt}\centering
+\begin{tikzpicture}[scale=0.5]
+\coordinate (A) at (0,0); \coordinate (B) at (12,0); \coordinate (C) at (8,6); \coordinate (D) at (4,6); \coordinate (S) at (6,4.5);
+\fill[qqqqff!10] (A)--(B)--(S)--cycle; \fill[ffqqqq!10] (C)--(D)--(S)--cycle;
+\draw[thick] (A)--(B)--(C)--(D)--cycle;
+\draw[thick,qqqqff] (A)--(C); \draw[thick,qqqqff] (B)--(D);
+\fill (S) circle (2.5pt);
+\node[below left] at (A) {$A$}; \node[below right] at (B) {$B$}; \node[above right] at (C) {$C$}; \node[above left] at (D) {$D$};
+\node[below=2pt] at (S) {$S$};
+\node[below] at (6,0) {$12$}; \node[above] at (6,6) {$4$};
+\end{tikzpicture}
+\end{minipage}
+\end{naloga}
+
+%%%%%%%%%%%%%%%%%%%% NALOGA 7
+\needspace{12\baselineskip}
+\begin{naloga}[-- Širina reke]
+\begin{minipage}[t]{0.5\textwidth}\vspace{0pt}
+Na drugem bregu reke stoji drevo $A$. Na tem bregu izberemo točko $B$ tako, da je $AB$ pravokotna na breg. Od $B$ gremo ob bregu $30\,\mathrm{m}$ do točke $C$ in še $10\,\mathrm{m}$ do točke $D$. Iz $D$ gremo pravokotno stran od reke, dokler ne pridemo v točko $E$, iz katere vidimo $C$ in $A$ v isti premici. Izmerimo $|DE|=12\,\mathrm{m}$.
+\begin{enumerate}[a)]
+\item Zakaj sta trikotnika $ABC$ in $EDC$ podobna?
+\item Kako široka je reka?
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.45\textwidth}\vspace{0pt}\centering
+\begin{tikzpicture}[scale=0.72]
+\fill[qqqqff!8] (-0.6,0) rectangle (5.6,3.6);
+\draw[thick] (-0.6,0)--(5.6,0); \draw[thick] (-0.6,3.6)--(5.6,3.6);
+\node[qqqqff] at (4.6,2.6) {\small reka};
+\coordinate (A) at (0,3.6); \coordinate (B) at (0,0); \coordinate (C) at (3,0); \coordinate (D) at (4.4,0); \coordinate (E) at (4.4,-1.68);
+\draw[thick] (A)--(B)--(C); \draw[thick] (C)--(D)--(E);
+\draw[thick,ffqqqq] (A)--(E);
+\draw (B) rectangle +(0.2,0.2); \draw (D) rectangle +(-0.2,-0.2);
+\foreach \P in {A,B,C,D,E} \fill (\P) circle (1.5pt);
+\node[above] at (A) {$A$}; \node[below left] at (B) {$B$}; \node[below left] at (C) {$C$}; \node[above right] at (D) {$D$}; \node[right] at (E) {$E$};
+\node[below] at (1.5,0) {\small $30$}; \node[below] at (3.75,0) {\small $10$}; \node[right] at (4.4,-0.84) {\small $12$};
+\end{tikzpicture}
+\end{minipage}
+\end{naloga}
+
+%%%%%%%%%%%%%%%%%%%% NALOGA 8
+\needspace{12\baselineskip}
+\begin{naloga}[-- Višini v trikotniku]
+\begin{minipage}[t]{0.55\textwidth}\vspace{0pt}
+V trikotniku $ABC$ sta narisani višini $AD$ ($D\in BC$) in $BE$ ($E\in AC$). Velja $|AC|=10\,\mathrm{cm}$, $|BC|=11\,\mathrm{cm}$ in $|AD|=6\,\mathrm{cm}$.
+\begin{enumerate}[a)]
+\item Utemelji, da sta trikotnika $ADC$ in $BEC$ podobna.
+\item Izračunaj $|CD|$ in višino $|BE|$.
+\item Izračunaj še $|CE|$.
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.4\textwidth}\vspace{0pt}\centering
+\begin{tikzpicture}[scale=0.48]
+\coordinate (C) at (0,0); \coordinate (B) at (11,0); \coordinate (A) at (8,6);
+\coordinate (D) at (8,0); \coordinate (E) at (7.04,5.28);
+\draw[thick] (A)--(B)--(C)--cycle;
+\draw[thick,qqqqff] (A)--(D); \draw[thick,ffqqqq] (B)--(E);
+\pic[draw,angle radius=0.4cm] {right angle=A--D--C};
+\pic[draw,angle radius=0.4cm] {right angle=B--E--C};
+\pic[draw,thick,zelena,angle radius=0.9cm] {angle=B--C--A};
+\node[above] at (A) {$A$}; \node[below right] at (B) {$B$}; \node[below left] at (C) {$C$};
+\node[below] at (D) {$D$}; \node[above left] at (E) {$E$};
+\end{tikzpicture}
+\end{minipage}
+\end{naloga}
+
+%%%%%%%%%%%%%%%%%%%% NALOGA 9
+\needspace{12\baselineskip}
+\begin{naloga}[-- Razpolovitev ploščine]
+\begin{minipage}[t]{0.55\textwidth}\vspace{0pt}
+Trikotnik $ABC$ ima osnovnico $|AB|=10\,\mathrm{cm}$ in višino $v_c=8\,\mathrm{cm}$. Z daljico $DE\parallel AB$ ga razdelimo na trikotnik $DEC$ in trapez $ABED$ z enako ploščino.
+\begin{enumerate}[a)]
+\item V kakšnem razmerju sta ploščini trikotnikov $DEC$ in $ABC$? Določi razmerje podobnosti $k$.
+\item Izračunaj $|DE|$.
+\item Kako daleč od oglišča $C$ leži daljica $DE$?
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.4\textwidth}\vspace{0pt}\centering
+\begin{tikzpicture}[scale=0.5]
+\coordinate (A) at (0,0); \coordinate (B) at (10,0); \coordinate (C) at (4,8);
+\coordinate (D) at (1.172,2.343); \coordinate (E) at (8.243,2.343);
+\fill[ffqqqq!12] (D)--(E)--(C)--cycle; \fill[qqqqff!12] (A)--(B)--(E)--(D)--cycle;
+\draw[thick] (A)--(B)--(C)--cycle; \draw[thick,qqqqff] (D)--(E);
+\draw[dashed] (C)--(4,0);
+\node[below left] at (A) {$A$}; \node[below right] at (B) {$B$}; \node[above] at (C) {$C$};
+\node[left] at (D) {$D$}; \node[right] at (E) {$E$};
+\node at (4.6,4.6) {\small $p_1$}; \node at (6.3,1.1) {\small $p_2$};
+\node[below] at (5,0) {$10$};
+\end{tikzpicture}
+\end{minipage}
+\end{naloga}
+
+%%%%%%%%%%%%%%%%%%%% NALOGA 10
+\needspace{12\baselineskip}
+\begin{naloga}[-- Tetivi v krožnici]
+\begin{minipage}[t]{0.55\textwidth}\vspace{0pt}
+Tetivi $AB$ in $CD$ krožnice se sekata v točki $P$. Velja $|PA|=4\,\mathrm{cm}$, $|PB|=6\,\mathrm{cm}$ in $|PC|=3\,\mathrm{cm}$.
+\begin{enumerate}[a)]
+\item Utemelji, da sta trikotnika $APC$ in $DPB$ podobna. \\ (Namig: obodni koti nad isto tetivo.)
+\item Izračunaj $|PD|$ in dolžino tetive $CD$.
+\item Če je $|AC|=4{,}5\,\mathrm{cm}$, koliko meri $|DB|$?
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.4\textwidth}\vspace{0pt}\centering
+\begin{tikzpicture}[scale=0.42]
+\coordinate (O) at (-1,-2.296);
+\coordinate (P) at (0,0); \coordinate (A) at (4,0); \coordinate (B) at (-6,0);
+\coordinate (C) at (1.026,2.819); \coordinate (D) at (-2.736,-7.518);
+\draw[thick] (O) circle (5.502);
+\fill[qqqqff!12] (A)--(P)--(C)--cycle; \fill[ffqqqq!12] (D)--(P)--(B)--cycle;
+\draw[thick] (A)--(B); \draw[thick] (C)--(D);
+\draw[qqqqff,thick] (A)--(C); \draw[ffqqqq,thick] (D)--(B);
+\fill (P) circle (2.5pt);
+\node[right] at (A) {$A$}; \node[left] at (B) {$B$}; \node[above] at (C) {$C$}; \node[below] at (D) {$D$};
+\node[below right] at (P) {$P$};
+\end{tikzpicture}
+\end{minipage}
+\end{naloga}
+
+\newpage
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% REŠITVE
+\begin{resitev}[-- Vzporednica s stranico]
+\begin{enumerate}[a)]
+\item Kot pri $C$ je skupen, $\angle CDE=\angle CAB$ (kota ob vzporednicah) $\Rightarrow\triangle DEC\sim\triangle ABC$ (izrek kk).
+\item $\frac{|CD|}{|CA|}=\frac{|CE|}{|CB|}\Rightarrow\frac{3}{3+x}=\frac{4}{10}\Rightarrow 3+x=7{,}5\Rightarrow x=4{,}5\,\mathrm{cm}$
+\item $k=\frac{|CB|}{|CE|}=\frac{10}{4}=2{,}5$: \ $|AB|=k\cdot|DE|=12{,}5\,\mathrm{cm}$
+\end{enumerate}
+\end{resitev}
+
+\begin{resitev}[-- Skupni kot]
+\begin{enumerate}[a)]
+\item Kot $\alpha$ je skupen in $\angle ADE=\angle ABC$ $\Rightarrow\triangle ADE\sim\triangle ABC$; ustrezajo si $A\leftrightarrow A$, $D\leftrightarrow B$, $E\leftrightarrow C$.
+\item $\frac{|AD|}{|AB|}=\frac{|AE|}{|AC|}=\frac{|DE|}{|BC|}=\frac48=\frac12$: \ $|AC|=2\cdot3=6\,\mathrm{cm}$, \ $|DE|=\frac72=3{,}5\,\mathrm{cm}$
+\end{enumerate}
+\end{resitev}
+
+\begin{resitev}[-- Merjenje višine z ogledalom]
+\begin{enumerate}[a)]
+\item $\triangle NOV\sim\triangle FOX$: oba sta pravokotna, kota pri $O$ sta enaka (vpadni = odbojni) $\Rightarrow$ podobna (kk).
+\item $\frac{h}{30}=\frac{1{,}6}{2}\Rightarrow h=24\,\mathrm{m}$
+\end{enumerate}
+\end{resitev}
+
+\begin{resitev}[-- Višina na hipotenuzo]
+\begin{enumerate}[a)]
+\item Oba sta pravokotna (pri $D$), $\angle DAC=\angle DCB$ (oba sta $90^\circ-\beta$) $\Rightarrow\triangle ADC\sim\triangle CDB$.
+\item $\frac{v_c}{9}=\frac{4}{v_c}\Rightarrow v_c^2=36\Rightarrow v_c=6\,\mathrm{cm}$
+\item $c=13\,\mathrm{cm}$; $a=\sqrt{4^2+6^2}=\sqrt{52}=2\sqrt{13}\approx7{,}21\,\mathrm{cm}$, \ $b=\sqrt{9^2+6^2}=\sqrt{117}=3\sqrt{13}\approx10{,}82\,\mathrm{cm}$; \ $p=\frac{c\,v_c}{2}=39\,\mathrm{cm^2}$
+\end{enumerate}
+\end{resitev}
+
+\begin{resitev}[-- Kvadrat, včrtan v trikotnik]
+\begin{enumerate}[a)]
+\item $NM\parallel AB$ $\Rightarrow$ kota ob vzporednicah sta enaka, kot pri $C$ je skupen $\Rightarrow\triangle NMC\sim\triangle ABC$.
+\item Višina trikotnika $NMC$ je $8-s$: \ $\frac{s}{12}=\frac{8-s}{8}\Rightarrow 8s=96-12s\Rightarrow s=4{,}8\,\mathrm{cm}$
+\item $p_\triangle=48\,\mathrm{cm^2}$, $p_\square=23{,}04\,\mathrm{cm^2}$: \ $\frac{23{,}04}{48}=0{,}48$, torej $48\,\%$.
+\end{enumerate}
+\end{resitev}
+
+\begin{resitev}[-- Diagonali trapeza]
+\begin{enumerate}[a)]
+\item $\angle SAB=\angle SCD$ in $\angle SBA=\angle SDC$ (izmenična kota ob vzporednicah) $\Rightarrow\triangle ABS\sim\triangle CDS$, $k=\frac{12}{4}=3$.
+\item $|AS|=3|SC|$, $|AS|+|SC|=10\Rightarrow|SC|=2{,}5\,\mathrm{cm}$, $|AS|=7{,}5\,\mathrm{cm}$
+\item Višini trikotnikov sta v razmerju $3:1$ in skupaj merita $6\,\mathrm{cm}$: \ $d(S,AB)=4{,}5\,\mathrm{cm}$
+\end{enumerate}
+\end{resitev}
+
+\begin{resitev}[-- Širina reke]
+\begin{enumerate}[a)]
+\item Oba sta pravokotna (pri $B$ in $D$), kota pri $C$ sta sovršna $\Rightarrow$ podobna (kk).
+\item $\frac{|AB|}{30}=\frac{12}{10}\Rightarrow|AB|=36\,\mathrm{m}$
+\end{enumerate}
+\end{resitev}
+
+\begin{resitev}[-- Višini v trikotniku]
+\begin{enumerate}[a)]
+\item Oba sta pravokotna (pri $D$ in $E$), kot $\gamma$ je skupen $\Rightarrow\triangle ADC\sim\triangle BEC$.
+\item $|CD|=\sqrt{10^2-6^2}=8\,\mathrm{cm}$; \ $\frac{|BE|}{|AD|}=\frac{|BC|}{|AC|}\Rightarrow|BE|=\frac{6\cdot11}{10}=6{,}6\,\mathrm{cm}$
+\item $\frac{|CE|}{|CD|}=\frac{|BC|}{|AC|}\Rightarrow|CE|=\frac{8\cdot11}{10}=8{,}8\,\mathrm{cm}$
+\end{enumerate}
+\end{resitev}
+
+\begin{resitev}[-- Razpolovitev ploščine]
+\begin{enumerate}[a)]
+\item $p_{DEC}:p_{ABC}=1:2$; ploščini sta v razmerju $k^2$: \ $k=\frac{1}{\sqrt2}=\frac{\sqrt2}{2}\approx0{,}707$
+\item $|DE|=k\cdot10=5\sqrt2\approx7{,}07\,\mathrm{cm}$
+\item $d=k\cdot8=4\sqrt2\approx5{,}66\,\mathrm{cm}$
+\end{enumerate}
+\end{resitev}
+
+\begin{resitev}[-- Tetivi v krožnici]
+\begin{enumerate}[a)]
+\item $\angle CAB=\angle CDB$ (obodna kota nad tetivo $CB$), kota pri $P$ sta sovršna $\Rightarrow\triangle APC\sim\triangle DPB$.
+\item $\frac{|PA|}{|PD|}=\frac{|PC|}{|PB|}\Rightarrow|PA|\cdot|PB|=|PC|\cdot|PD|\Rightarrow|PD|=\frac{4\cdot6}{3}=8\,\mathrm{cm}$; \ $|CD|=11\,\mathrm{cm}$
+\item $k=\frac{|PD|}{|PA|}=2$: \ $|DB|=2\cdot|AC|=9\,\mathrm{cm}$
+\end{enumerate}
+\end{resitev}
+
+\end{document}

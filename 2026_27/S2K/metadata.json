@@ -1,0 +1,12 @@
+{
+  "class": "S2K",
+  "school_year": "2026_27",
+  "subject": "Matematika",
+  "pattern": "Test*.tex",
+  "tags": [
+    "2026_27",
+    "S2K"
+  ],
+  "title": "Gradivo",
+  "public": true
+}

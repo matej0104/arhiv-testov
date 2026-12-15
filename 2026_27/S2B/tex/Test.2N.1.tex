@@ -1,0 +1,893 @@
+\PassOptionsToPackage{usenames,dvipsnames}{xcolor}
+\documentclass[a4paper,12pt]{letter}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[english,slovene]{babel}
+\usepackage[tikz]{bclogo}
+\usepackage{qrcode,marvosym}
+\usepackage{pgf,tikz,pgfplots}
+\pgfplotsset{compat=1.14}
+\usepackage{mathrsfs}
+\usetikzlibrary{arrows,angles,quotes,calc}
+\usetikzlibrary{babel}
+\usepackage{graphicx}
+\newcommand{\ds}{\displaystyle}
+\usepackage{fancybox}
+\usepackage{amsfonts}
+\usepackage{amsmath}
+\usepackage{wallpaper}
+\usepackage{hyperref}
+\usepackage{array}
+\newcolumntype{M}[1]{>{\centering\arraybackslash}m{#1}}
+\newcolumntype{N}{@{}m{0pt}@{}}
+\usepackage{fancyhdr,enumerate}
+\renewcommand{\headrulewidth}{3pt}
+\renewcommand{\headrule}{\hbox to\headwidth{%
+  \color{gray}\leaders\hrule height \headrulewidth\hfill}}
+\renewcommand{\footrulewidth}{2pt}
+\renewcommand{\footrule}{\hbox to\headwidth{%
+  \color{brown}\leaders\hrule height \footrulewidth\hfill}}
+\usepackage{gensymb}
+\usepackage{amssymb}
+  \textwidth 20 true cm
+  \oddsidemargin -2 true cm
+  \evensidemargin -2 true cm
+  \topmargin -3.5 true cm
+  \textheight 27.5 true cm
+  \linespread{1.2}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\footrulewidth}{1.9pt}
+\definecolor{qqwuqq}{rgb}{1,0,0}
+\definecolor{qqqqff}{rgb}{0,0,1}
+\definecolor{ffqqqq}{rgb}{1,0,0}
+\definecolor{zelena}{rgb}{0,0.55,0}
+\usepackage{needspace}
+\usepackage{mdframed}
+\usepackage{multicol}
+\usepackage{eurosym}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\mdfdefinestyle{theoremstyle}{%
+linecolor=brown!40,linewidth=1pt,%
+frametitlerule=true,%
+frametitlebackgroundcolor=brown!50,
+innertopmargin=\topskip,
+}
+\mdfdefinestyle{theoremstyle1}{%
+linecolor=brown,middlelinewidth=1pt,%
+frametitlerule=true,%
+apptotikzsetting={\tikzset{mdfframetitlebackground/.append style={%
+shade,left color=black!40, right color=gray!10},
+mdfbackground/.append style={
+top color=white!100!white,
+bottom color=black!5
+},
+}},
+frametitlerulecolor=gray,
+frametitlerulewidth=2pt,
+innertopmargin=\topskip,
+innerbottommargin=\topskip,
+}
+\mdtheorem[style=theoremstyle1]{naloga}{Naloga}
+\mdtheorem[style=theoremstyle]{resitev}{Rešitev naloge}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\usepackage[table]{xcolor}
+\usepackage[printwatermark]{xwatermark}
+\newwatermark[allpages,color=brown!2,angle=45,scale=5,
+xpos=-5,ypos=0]{matej.info}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newcommand{\podnaslov}[1]{\par\smallskip\textbf{\textcolor{brown!80!black}{#1}}\par}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{document}
+\pagestyle{fancy}
+\renewcommand\headrulewidth{0pt}
+\lhead{}\chead{}\rhead{}
+\rfoot{\vspace*{-2\baselineskip}}
+%%%%%%%%%%%%%%%%%%%% podatki -- tu spreminjaj
+\def\programletnik{2. letnik}
+\def\naslov{Naloge - }
+\def\sklop{Geometrija v ravnini}
+%%%%%%%%%%%%%%%%%%%%
+\begin{minipage}{20cm}
+\begin{bclogo}[couleur=brown!30,
+  arrondi=0,ombre=true, couleurOmbre=gray!50,
+logo =\bcplume,
+  noborder=true]
+{\textrm{{\Large{\naslov \sklop} \Huge{}
+\large{} \hfill $\programletnik$}}}
+\end{bclogo}
+\end{minipage}
+\begin{minipage}{20cm}
+\begin{bclogo}[couleur=brown!30,
+  arrondi=0,ombre=true, couleurOmbre=gray!50,
+logo =\bcplume,
+  noborder=true]
+{\textrm{{\raisebox{-0.3cm}{\large{Ime in Priimek: \rule{10cm}{0.1mm}} \Huge{}
+\large{} \hfill $ $}}}}
+\end{bclogo}
+\end{minipage}
+
+%%%%%%%%%%%%%%%%%%%% NALOGA 1
+\needspace{12\baselineskip}
+\begin{naloga}[-- Krožnici v ravnini, trikotniška neenakost]
+\podnaslov{A) Medsebojna lega dveh krožnic}
+Dani sta krožnici $\mathcal{K}_1(S_1,r_1)$ in $\mathcal{K}_2(S_2,r_2)$, razdalja med središčema je $d=|S_1S_2|$. Določi medsebojno lego krožnic in število skupnih točk.
+\begin{multicols}{2}
+\begin{enumerate}[a)]
+\item $r_1=5\,\mathrm{cm},\ r_2=3\,\mathrm{cm},\ d=10\,\mathrm{cm}$
+\item $r_1=4\,\mathrm{cm},\ r_2=2{,}5\,\mathrm{cm},\ d=6{,}5\,\mathrm{cm}$
+\item $r_1=5\,\mathrm{cm},\ r_2=4\,\mathrm{cm},\ d=7\,\mathrm{cm}$
+\item $r_1=6\,\mathrm{cm},\ r_2=2\,\mathrm{cm},\ d=3\,\mathrm{cm}$
+\end{enumerate}
+\end{multicols}
+\begin{enumerate}[a)]\setcounter{enumi}{4}
+\item Krožnici s polmeroma $r_1=7\,\mathrm{cm}$ in $r_2=3\,\mathrm{cm}$ se dotikata. Kolikšna je lahko razdalja med njunima središčema?
+\end{enumerate}
+
+\podnaslov{B) Označevanje območij}
+Točki $S_1$ in $S_2$ sta oddaljeni $4\,\mathrm{cm}$. V ravnini označi množico točk $T$, za katere velja:
+\begin{enumerate}[a)]
+\item $|TS_1|\le 3\,\mathrm{cm}$ \ in \ $|TS_2|\ge 2\,\mathrm{cm}$;
+\item $|TS_1|< 3\,\mathrm{cm}$ \ in \ $|TS_2|< 2\,\mathrm{cm}$;
+\item $1\,\mathrm{cm}\le|TS_1|\le 3\,\mathrm{cm}$ \ in \ $|TS_2|> 2\,\mathrm{cm}$.
+\end{enumerate}
+Vključene robove nariši s polno črto, nevključene s črtkano.
+\vspace{4.5cm}
+
+\podnaslov{C) Trikotniška neenakost}
+\begin{enumerate}[a)]
+\item Ali obstaja trikotnik s stranicami $4\,\mathrm{cm}$, $7\,\mathrm{cm}$ in $10\,\mathrm{cm}$? \ Kaj pa s stranicami $3\,\mathrm{cm}$, $5\,\mathrm{cm}$, $9\,\mathrm{cm}$ ali $2{,}5\,\mathrm{cm}$, $3{,}5\,\mathrm{cm}$, $6\,\mathrm{cm}$?
+\item Dve stranici trikotnika merita $5\,\mathrm{cm}$ in $9\,\mathrm{cm}$. V katerih mejah je dolžina tretje stranice? Koliko je možnih celoštevilskih dolžin (v cm)?
+\item Dve stranici enakokrakega trikotnika merita $4\,\mathrm{cm}$ in $9\,\mathrm{cm}$. Izračunaj obseg trikotnika in utemelji.
+\end{enumerate}
+\podnaslov{D) Kro\v{z}nica in premica}
+Kro\v{z}nica s polmerom $5\,\mathrm{cm}$ seka premico v to\v{c}kah $A$ in $B$. Izra\v{c}unaj razdaljo $|AB|$, \v{c}e je premica od sredi\v{s}\v{c}a kro\v{z}nice oddaljena za $3\,\mathrm{cm}$.
+\end{naloga}
+
+%%%%%%%%%%%%%%%%%%%% NALOGA 2
+\needspace{12\baselineskip}
+\begin{naloga}[-- Notranji in zunanji koti trikotnika]
+Izračunaj vse notranje kote $\alpha,\beta,\gamma$ in vse zunanje kote $\alpha',\beta',\gamma'$ trikotnika $ABC$.
+\begin{enumerate}[a)]
+\item $\alpha=52^\circ,\ \beta=71^\circ$
+\item $\alpha'=115^\circ,\ \beta=48^\circ$
+\item Notranji koti so v razmerju $\alpha:\beta:\gamma=2:3:7$.
+\item Trikotnik je enakokrak z osnovnico $AB$, zunanji kot ob vrhu meri $\gamma'=100^\circ$.
+\item V trikotniku je $\alpha=64^\circ$ in $\beta=46^\circ$. Simetrali kotov $\alpha$ in $\beta$ se sekata v točki $S$. Izračunaj tudi kot $\angle ASB$.
+\end{enumerate}
+\podnaslov{Naloge s preteklih testov}
+\begin{enumerate}[a)]\setcounter{enumi}{5}
+\item V trikotniku je $\alpha=32^\circ12'$ in $\beta:\gamma=1:3$. Izra\v{c}unaj notranje kote. Koliko meri najmanj\v{s}i zunanji kot?
+\end{enumerate}
+\end{naloga}
+
+%%%%%%%%%%%%%%%%%%%% NALOGA 3
+\needspace{12\baselineskip}
+\begin{naloga}[-- Konstrukcije trikotnikov in znamenitih točk]
+Načrtaj trikotnik $ABC$ z danimi podatki in mu določi zahtevano znamenito točko. Zapiši postopek konstrukcije in število rešitev.
+\begin{enumerate}[a)]
+\item $c=6\,\mathrm{cm},\ a=5\,\mathrm{cm},\ b=4\,\mathrm{cm}$; \ trikotniku očrtaj krožnico.
+\item $c=7\,\mathrm{cm},\ \alpha=60^\circ,\ \beta=45^\circ$; \ trikotniku včrtaj krožnico.
+\item $a=5\,\mathrm{cm},\ b=6\,\mathrm{cm},\ \gamma=75^\circ$; \ določi višinsko točko.
+\item $c=6\,\mathrm{cm},\ v_c=4\,\mathrm{cm},\ a=5\,\mathrm{cm}$; \ določi težišče.
+\item Pravokotni trikotnik s hipotenuzo $c=8\,\mathrm{cm}$ in kotom $\alpha=30^\circ$; \ določi središče očrtane krožnice in višinsko točko. Kaj opaziš?
+\end{enumerate}
+\podnaslov{Naloge s preteklih testov}
+\begin{enumerate}[a)]\setcounter{enumi}{5}
+\item $c=8\,\mathrm{cm},\ \alpha=60^\circ,\ t_c=5\,\mathrm{cm}$; \ trikotniku o\v{c}rtaj kro\v{z}nico.
+\item $\alpha=75^\circ,\ c=5\,\mathrm{cm},\ t_c=4\,\mathrm{cm}$.
+\end{enumerate}
+\end{naloga}
+
+%%%%%%%%%%%%%%%%%%%% NALOGA 4
+\needspace{12\baselineskip}
+\begin{naloga}[-- Središčni in obodni kot]
+\begin{center}
+\begin{tikzpicture}[scale=1]
+\draw[thick] (0,0) circle (1.6);
+\coordinate (S) at (0,0); \coordinate (A) at (210:1.6); \coordinate (B) at (330:1.6); \coordinate (C) at (100:1.6);
+\draw[qqqqff,thick] (A)--(S)--(B); \draw[ffqqqq,thick] (A)--(C)--(B); \draw (A)--(B);
+\fill (S) circle (1.5pt) node[above right] {$S$};
+\node[below left] at (A) {$A$}; \node[below right] at (B) {$B$}; \node[above] at (C) {$C$};
+\node at (0,-2.1) {a), b)};
+\end{tikzpicture}
+\hspace{1.5cm}
+\begin{tikzpicture}[scale=1]
+\draw[thick] (0,0) circle (1.6);
+\coordinate (A) at (180:1.6); \coordinate (B) at (0:1.6); \coordinate (C) at (60:1.6);
+\draw[thick] (A)--(B)--(C)--cycle;
+\fill (0,0) circle (1.5pt) node[below] {$S$};
+\node[left] at (A) {$A$}; \node[right] at (B) {$B$}; \node[above right] at (C) {$C$};
+\node at (0,-2.1) {c)};
+\end{tikzpicture}
+\hspace{1.5cm}
+\begin{tikzpicture}[scale=1]
+\draw[thick] (0,0) circle (1.6);
+\coordinate (A) at (210:1.6); \coordinate (B) at (320:1.6); \coordinate (C) at (40:1.6); \coordinate (D) at (125:1.6);
+\draw[thick] (A)--(B)--(C)--(D)--cycle;
+\node[below left] at (A) {$A$}; \node[below right] at (B) {$B$}; \node[above right] at (C) {$C$}; \node[above left] at (D) {$D$};
+\node at (0,-2.1) {d)};
+\end{tikzpicture}
+\end{center}
+\begin{enumerate}[a)]
+\item Obodni kot $\angle ACB$ nad tetivo $AB$ meri $35^\circ$. Koliko meri pripadajoči središčni kot $\angle ASB$?
+\item Središčni kot nad tetivo $AB$ meri $130^\circ$. Koliko merita obodna kota nad to tetivo na večjem in na manjšem loku?
+\item Daljica $AB$ je premer krožnice, točka $C$ leži na krožnici in $\angle CAB=28^\circ$. Izračunaj $\angle ACB$ in $\angle ABC$.
+\item Štirikotnik $ABCD$ je tetiven, $\alpha=74^\circ$ in $\beta=96^\circ$. Izračunaj $\gamma$ in $\delta$ ter utemelji.
+\item Tetiva $AB$ je enako dolga kot polmer krožnice. Koliko meri središčni kot in koliko obodni koti nad to tetivo?
+\end{enumerate}
+\podnaslov{Naloge s preteklih testov}
+\begin{enumerate}[a)]\setcounter{enumi}{5}
+\item \begin{minipage}{0.6\textwidth}
+Na sliki je $S$ sredi\v{s}\v{c}e kro\v{z}nice in $\angle ACB=34^\circ$. Izra\v{c}unaj neznana kota $x$ in $y$.
+\end{minipage}\hfill
+\begin{minipage}{0.32\textwidth}\centering
+\begin{tikzpicture}[scale=0.8]
+\draw[thick] (0,0) circle (1.8);
+\coordinate (S) at (0,0); \coordinate (A) at (160:1.8); \coordinate (B) at (92:1.8); \coordinate (C) at (290:1.8);
+\draw[thick] (A)--(B)--(C)--cycle; \draw (A)--(S)--(B);
+\pic[draw,angle radius=0.5cm,"\scriptsize$34^\circ$",angle eccentricity=1.7] {angle=B--C--A};
+\pic[draw,angle radius=0.35cm,"\scriptsize$y$",angle eccentricity=1.6] {angle=B--S--A};
+\pic[draw,angle radius=0.45cm,"\scriptsize$x$",angle eccentricity=1.6] {angle=S--A--B};
+\fill (S) circle (1.5pt) node[below right] {\small $S$};
+\node[left] at (A) {\small $A$}; \node[above] at (B) {\small $B$}; \node[below] at (C) {\small $C$};
+\end{tikzpicture}
+\end{minipage}
+\item Nari\v{s}i kro\v{z}nico s polmerom $4\,\mathrm{cm}$ in premerom $AB$. Na kro\v{z}nici izberi to\v{c}ko $C$, ki je od to\v{c}ke $B$ oddaljena $3\,\mathrm{cm}$, ter jo prezrcali preko $AB$ v to\v{c}ko $D$. Koliko merita kota \v{s}tirikotnika $ACBD$ z vrhoma v $C$ in $D$? Izra\v{c}unaj obseg \v{s}tirikotnika. Diagonali \v{s}tirikotnika se sekata v $M$. Koliko meri $|AM|$?
+\end{enumerate}
+\end{naloga}
+
+\newpage
+%%%%%%%%%%%%%%%%%%%% NALOGA 5
+\begin{naloga}[-- Konstrukcije štirikotnikov]
+Načrtaj štirikotnik $ABCD$ z danimi podatki in zapiši postopek. Oznake: $a=|AB|$, $b=|BC|$, $c=|CD|$, $d=|DA|$, $e=|AC|$, $f=|BD|$, $\varphi$ je kot med diagonalama, $v$ višina.
+\begin{multicols}{2}
+\textbf{Kvadrat}
+\begin{enumerate}[a)]
+\item $a=4\,\mathrm{cm}$
+\item $e=6\,\mathrm{cm}$
+\item obseg $o=18\,\mathrm{cm}$
+\end{enumerate}
+\textbf{Pravokotnik}
+\begin{enumerate}[a)]\setcounter{enumi}{3}
+\item $a=6\,\mathrm{cm},\ b=3{,}5\,\mathrm{cm}$
+\item $a=5\,\mathrm{cm},\ e=7\,\mathrm{cm}$
+\item $e=7\,\mathrm{cm},\ \varphi=60^\circ$
+\end{enumerate}
+\textbf{Paralelogram}
+\begin{enumerate}[a)]\setcounter{enumi}{6}
+\item $a=6\,\mathrm{cm},\ b=4\,\mathrm{cm},\ \alpha=60^\circ$
+\item $a=6\,\mathrm{cm},\ b=4\,\mathrm{cm},\ e=8\,\mathrm{cm}$
+\item $e=8\,\mathrm{cm},\ f=6\,\mathrm{cm},\ \varphi=45^\circ$
+\end{enumerate}
+\columnbreak
+\textbf{Romb}
+\begin{enumerate}[a)]\setcounter{enumi}{9}
+\item $a=5\,\mathrm{cm},\ \alpha=60^\circ$
+\item $e=8\,\mathrm{cm},\ f=6\,\mathrm{cm}$
+\item $a=5\,\mathrm{cm},\ e=8\,\mathrm{cm}$
+\end{enumerate}
+\textbf{Trapez} ($AB\parallel CD$)
+\begin{enumerate}[a)]\setcounter{enumi}{12}
+\item $a=7,\ b=4,\ c=3,\ d=5$ (v cm)
+\item $a=7\,\mathrm{cm},\ d=4\,\mathrm{cm},\ c=3\,\mathrm{cm},\ \alpha=60^\circ$
+\item enakokraki: $a=8\,\mathrm{cm},\ c=4\,\mathrm{cm},\ b=d=3\,\mathrm{cm}$
+\end{enumerate}
+\textbf{Deltoid} ($|AB|=|AD|=a$, $|CB|=|CD|=b$)
+\begin{enumerate}[a)]\setcounter{enumi}{15}
+\item $a=5\,\mathrm{cm},\ b=3\,\mathrm{cm},\ e=6\,\mathrm{cm}$
+\item $a=5\,\mathrm{cm},\ b=3\,\mathrm{cm},\ f=4\,\mathrm{cm}$
+\item $e=7\,\mathrm{cm},\ f=4\,\mathrm{cm}$, diagonali se sekata v $M$, $|AM|=2\,\mathrm{cm}$
+\end{enumerate}
+\textbf{S preteklih testov}
+\begin{enumerate}[a)]\setcounter{enumi}{18}
+\item enakokraki trapez: $a=8\,\mathrm{cm},\ c=2\,\mathrm{cm},\ v=4\,\mathrm{cm}$
+\item paralelogram: $a=5\,\mathrm{cm},\ b=4\,\mathrm{cm},\ e=8\,\mathrm{cm}$
+\item deltoid: $|BD|=4\,\mathrm{cm}$ (diagonalo $AC$ jo razpolovi), $|AC|=5\,\mathrm{cm}$, $a=3\,\mathrm{cm}$
+\end{enumerate}
+\end{multicols}
+\end{naloga}
+
+%%%%%%%%%%%%%%%%%%%% NALOGA 6
+\needspace{12\baselineskip}
+\begin{naloga}[-- Diagonale in notranji koti $n$-kotnika]
+Uporabi: število diagonal $\ds d_n=\frac{n(n-3)}{2}$, vsota notranjih kotov $\ds \Sigma=(n-2)\cdot180^\circ$, notranji kot pravilnega $n$-kotnika $\ds \alpha=\frac{(n-2)\cdot180^\circ}{n}$.
+\begin{enumerate}[a)]
+\item Za osemkotnik izračunaj število diagonal iz enega oglišča, število vseh diagonal, vsoto notranjih kotov in notranji kot pravilnega osemkotnika.
+\item Enako kot v a) za dvanajstkotnik.
+\item Koliko stranic ima mnogokotnik, ki ima $35$ diagonal?
+\item Notranji kot pravilnega mnogokotnika meri $140^\circ$. Koliko stranic in koliko diagonal ima?
+\item Vsota notranjih kotov mnogokotnika je $2340^\circ$. Koliko oglišč in koliko diagonal ima?
+\end{enumerate}
+\podnaslov{Naloge s preteklih testov}
+\begin{enumerate}[a)]\setcounter{enumi}{5}
+\item Izra\v{c}unaj \v{s}tevilo diagonal v pravilnem 12-kotniku in velikost njegovega notranjega kota.
+\item V pravilnem ve\v{c}kotniku meri vsota notranjih kotov $1980^\circ$. Koliko stranic in koliko diagonal ima?
+\item \begin{minipage}{0.55\textwidth}
+Na sliki je pravilni desetkotnik s sredi\v{s}\v{c}em $S$.\\
+1) Koliko je vseh mo\v{z}nih diagonal?\\
+2) Koliko merita kota $\angle ASB$ in $\angle ASD$?\\
+3) Izra\v{c}unaj notranje kote trikotnika $ADH$.\\
+4) Koliko meri stranica $AD$, \v{c}e so ogli\v{s}\v{c}a od sredi\v{s}\v{c}a $S$ oddaljena za $5\,\mathrm{cm}$?
+\end{minipage}\hfill
+\begin{minipage}{0.35\textwidth}\centering
+\begin{tikzpicture}[scale=0.55]
+\foreach \l [count=\k from 0] in {A,B,C,D,E,F,G,H,I,J} {\coordinate (\l) at (270+36*\k:3); \node at (270+36*\k:3.45) {\small $\l$};}
+\fill[brown!10] (A)--(D)--(H)--cycle;
+\draw[thick,brown!70!black] (A)--(B)--(C)--(D)--(E)--(F)--(G)--(H)--(I)--(J)--cycle;
+\draw[thick] (A)--(D)--(H)--cycle;
+\fill (0,0) circle (2pt) node[above] {\small $S$};
+\end{tikzpicture}
+\end{minipage}
+\end{enumerate}
+\end{naloga}
+
+%%%%%%%%%%%%%%%%%%%% NALOGA 7
+\needspace{12\baselineskip}
+\begin{naloga}[-- Podobnost trikotnikov]
+\begin{multicols}{2}
+\begin{enumerate}[a)]
+\item Ali sta trikotnika s stranicami $3$, $4$, $6$ in $4{,}5$, $6$, $9$ (v cm) podobna? Določi razmerje podobnosti.
+\item Stranice trikotnika merijo $4$, $6$ in $7\,\mathrm{cm}$. Podoben trikotnik ima najkrajšo stranico $10\,\mathrm{cm}$. Izračunaj ostali stranici in obseg večjega trikotnika.
+\item Razmerje podobnosti dveh trikotnikov je $k=3$. Manjši trikotnik ima ploščino $8\,\mathrm{cm^2}$. Kolikšna je ploščina večjega?
+\item Palica, visoka $1{,}5\,\mathrm{m}$, meče $2\,\mathrm{m}$ dolgo senco. Drevo ob istem času meče $14\,\mathrm{m}$ dolgo senco. Kako visoko je drevo?
+\end{enumerate}
+\columnbreak
+\begin{center}
+\begin{tikzpicture}[scale=0.75]
+\coordinate (A) at (0,0); \coordinate (B) at (6,0); \coordinate (C) at (2,4);
+\coordinate (D) at (0.8,1.6); \coordinate (E) at (4.4,1.6);
+\draw[thick] (A)--(B)--(C)--cycle; \draw[thick,qqqqff] (D)--(E);
+\node[below left] at (A) {$A$}; \node[below right] at (B) {$B$}; \node[above] at (C) {$C$};
+\node[left] at (D) {$D$}; \node[right] at (E) {$E$};
+\node at (3,-0.6) {e)};
+\end{tikzpicture}
+\end{center}
+\begin{enumerate}[a)]\setcounter{enumi}{4}
+\item V trikotniku $ABC$ je $DE\parallel AB$, $D\in AC$, $E\in BC$. Velja $|CD|=4\,\mathrm{cm}$, $|DA|=6\,\mathrm{cm}$ in $|DE|=5\,\mathrm{cm}$. Izračunaj $|AB|$.
+\item Pravokotni trikotnik ima kateti $a=6\,\mathrm{cm}$ in $b=8\,\mathrm{cm}$. S pomočjo podobnih trikotnikov izračunaj višino $v_c$ ter odseka, na katera nožišče višine razdeli hipotenuzo.
+\end{enumerate}
+\end{multicols}
+\podnaslov{Naloge s preteklih testov}
+\begin{enumerate}[a)]\setcounter{enumi}{6}
+\item Trikotnika $ABC$ in $A'B'C'$ sta si podobna. Stranice prvega merijo $4$, $9$ in $12\,\mathrm{cm}$, v drugem je najkraj\v{s}a stranica dolga $6\,\mathrm{cm}$. Koliko meri obseg trikotnika $A'B'C'$?
+\item Stranice trikotnika so v razmerju $4:5:7$. Koliko merijo, \v{c}e ima trikotnik obseg $24\,\mathrm{cm}$?
+\item \begin{minipage}{0.5\textwidth}
+Izra\v{c}unaj $x$ in $y$, \v{c}e sta daljici z dol\v{z}inama $9$ in $6$ vzporedni.
+\end{minipage}\hfill
+\begin{minipage}{0.42\textwidth}\centering
+\begin{tikzpicture}[scale=0.9]
+\coordinate (V) at (0,0); \coordinate (A) at (1.5,2.598); \coordinate (A1) at (2.25,3.897); \coordinate (B) at (3.478,0.932); \coordinate (B1) at (5.216,1.398);
+\draw[thick] (-0.15,-0.26)--(2.7,4.677); \draw[thick] (-0.29,-0.078)--(6.086,1.632);
+\draw[thick] (0.907,3.098)--(4.071,0.432); \draw[thick] (1.509,4.522)--(5.958,0.773);
+\node[left] at (0.75,1.3) {$10$}; \node[left] at (1.875,3.25) {$x$};
+\node[below] at (1.74,0.466) {$12$}; \node[below] at (4.35,1.165) {$y$};
+\node[above right] at (2.49,1.765) {$6$}; \node[above right] at (3.73,2.65) {$9$};
+\end{tikzpicture}
+\end{minipage}
+\end{enumerate}
+\end{naloga}
+
+%%%%%%%%%%%%%%%%%%%% NALOGA 8
+\needspace{12\baselineskip}
+\begin{naloga}[-- Kotne funkcije v pravokotnem trikotniku]
+\begin{multicols}{2}
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+\coordinate (A) at (0,0); \coordinate (B) at (5,0); \coordinate (C) at (5,3);
+\draw[thick] (A)--(B)--(C)--cycle;
+\draw (4.7,0)--(4.7,0.3)--(5,0.3);
+\pic[draw,angle radius=0.8cm,"$\alpha$",angle eccentricity=1.4] {angle=B--A--C};
+\pic[draw,angle radius=0.6cm,"$\beta$",angle eccentricity=1.5] {angle=A--C--B};
+\node[below left] at (A) {$A$}; \node[below right] at (B) {$C$}; \node[above] at (C) {$B$};
+\node[below] at (2.5,0) {$b$}; \node[right] at (5,1.5) {$a$}; \node[above left] at (2.5,1.5) {$c$};
+\end{tikzpicture}
+\end{center}
+\columnbreak
+Pravokotni trikotnik $ABC$ s pravim kotom pri $C$ ima kateti $a$, $b$ in hipotenuzo $c$. Kote izračunaj na stotinko stopinje natančno, dolžine na dve decimalki.
+\end{multicols}
+\begin{enumerate}[a)]
+\item $a=5\,\mathrm{cm},\ b=12\,\mathrm{cm}$: izračunaj $c$, vse štiri kotne funkcije kota $\alpha$ ter kota $\alpha$ in $\beta$.
+\item $c=10\,\mathrm{cm},\ \alpha=30^\circ$: izračunaj $a$, $b$ in $\beta$ (točne vrednosti).
+\item $b=7\,\mathrm{cm},\ \alpha=40^\circ$: izračunaj $a$, $c$ in $\beta$.
+\item Lestev, dolga $6\,\mathrm{m}$, je naslonjena na steno in s tlemi oklepa kot $70^\circ$. Kako visoko seže lestev in kako daleč od stene je njen spodnji konec?
+\item Opazovalec stoji $50\,\mathrm{m}$ od stolpa in vidi vrh stolpa pod kotom $32^\circ$. Njegove oči so na višini $1{,}7\,\mathrm{m}$. Kako visok je stolp?
+\item Enakokraki trikotnik ima osnovnico $10\,\mathrm{cm}$ in krak $13\,\mathrm{cm}$. Izračunaj vse njegove notranje kote.
+\end{enumerate}
+\podnaslov{Naloge s preteklih testov}
+\begin{enumerate}[a)]\setcounter{enumi}{6}
+\item Nari\v{s}i pravokotnik s stranico $a=5\,\mathrm{cm}$ in diagonalo $d=7\,\mathrm{cm}$. Koliko meri kot med diagonalo in stranico $a$?
+\item Enakokraki trapez ima osnovnici $a=8\,\mathrm{cm}$, $c=2\,\mathrm{cm}$ in vi\v{s}ino $v=4\,\mathrm{cm}$. Izra\v{c}unaj krak, kot ob dalj\v{s}i osnovnici in dol\v{z}ino diagonale.
+\item V trapezu $ABCD$ je kot v ogli\v{s}\v{c}u $A$ enak $90^\circ$, en krak meri $5\,\mathrm{cm}$, vi\v{s}ina $4\,\mathrm{cm}$, kraj\v{s}a osnovnica pa $5\,\mathrm{cm}$. Izra\v{c}unaj kot $\beta$, dalj\v{s}o osnovnico in dol\v{z}ini obeh diagonal.
+\item V rombu sta si sosednja kota v razmerju $2:7$. Koliko merijo notranji koti? Kraj\v{s}a diagonala meri $4\,\mathrm{cm}$. Koliko meri dalj\v{s}a diagonala?
+\item V pravokotnem trikotniku merita kateti $5\,\mathrm{cm}$ in $6\,\mathrm{cm}$. Izra\v{c}unaj ostra kota do kotne minute natan\v{c}no.
+\end{enumerate}
+\end{naloga}
+\end{document}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newpage
+\textsc{\Large Rešitve}
+\vspace{0.5cm}
+
+\needspace{8\baselineskip}
+\begin{resitev}[-- Krožnici v ravnini, trikotniška neenakost]
+\podnaslov{A)}
+\begin{enumerate}[a)]
+\item $d=10>r_1+r_2=8$: krožnici ležita druga zunaj druge, ni skupnih točk.
+\item $d=6{,}5=r_1+r_2$: krožnici se dotikata od zunaj, 1 skupna točka.
+\item $r_1-r_2=1<d=7<r_1+r_2=9$: krožnici se sekata, 2 skupni točki.
+\item $d=3<r_1-r_2=4$: manjša krožnica leži znotraj večje, ni skupnih točk.
+\item Zunanji dotik: $d=r_1+r_2=10\,\mathrm{cm}$; notranji dotik: $d=r_1-r_2=4\,\mathrm{cm}$.
+\end{enumerate}
+\podnaslov{B)} \ ($S_1$ levo, $S_2$ desno; ker je $r_1-r_2<d<r_1+r_2$, se krožnici sekata.)
+\begin{center}
+\begin{tikzpicture}[scale=0.5]
+\begin{scope}\clip (0,0) circle (3); \fill[brown!40] (0,0) circle (3); \fill[white] (4,0) circle (2); \end{scope}
+\draw[thick] (0,0) circle (3); \draw[thick] (4,0) circle (2);
+\fill (0,0) circle (3pt) node[below] {\small $S_1$}; \fill (4,0) circle (3pt) node[below] {\small $S_2$};
+\node at (2,-3.8) {a)};
+\end{tikzpicture}
+\hfill
+\begin{tikzpicture}[scale=0.5]
+\begin{scope}\clip (0,0) circle (3); \fill[brown!40] (4,0) circle (2); \end{scope}
+\draw[thick,dashed] (0,0) circle (3); \draw[thick,dashed] (4,0) circle (2);
+\fill (0,0) circle (3pt) node[below] {\small $S_1$}; \fill (4,0) circle (3pt) node[below] {\small $S_2$};
+\node at (2,-3.8) {b)};
+\end{tikzpicture}
+\hfill
+\begin{tikzpicture}[scale=0.5]
+\begin{scope}\clip (0,0) circle (3); \fill[brown!40] (0,0) circle (3); \fill[white] (4,0) circle (2); \fill[white] (0,0) circle (1); \end{scope}
+\draw[thick] (0,0) circle (3); \draw[thick] (0,0) circle (1); \draw[thick,dashed] (4,0) circle (2);
+\fill (0,0) circle (3pt) node[below] {\small $S_1$}; \fill (4,0) circle (3pt) node[below] {\small $S_2$};
+\node at (2,-3.8) {c)};
+\end{tikzpicture}
+\end{center}
+a) krog $\mathcal{K}_1$ brez notranjosti kroga $\mathcal{K}_2$; \ b) presek obeh odprtih krogov; \ c) kolobar okoli $S_1$ brez zaprtega kroga okoli $S_2$.
+\podnaslov{C)}
+\begin{enumerate}[a)]
+\item $4+7=11>10$: obstaja. \ $3+5=8<9$: ne obstaja. \ $2{,}5+3{,}5=6$: ne obstaja (izrojen trikotnik -- točke ležijo na premici).
+\item $9-5<c<9+5$, torej $4\,\mathrm{cm}<c<14\,\mathrm{cm}$; celoštevilske dolžine: $5,6,\dots,13$, to je $9$ možnosti.
+\item Krak $4\,\mathrm{cm}$ ni mogoč, ker $4+4<9$. Krak meri $9\,\mathrm{cm}$: $o=9+9+4=22\,\mathrm{cm}$.
+\end{enumerate}
+\podnaslov{D)}
+Polovica tetive, razdalja do sredi\v{s}\v{c}a in polmer tvorijo pravokotni trikotnik: $|AB|=2\sqrt{r^2-d^2}=2\sqrt{25-9}=8\,\mathrm{cm}$.
+\end{resitev}
+
+\needspace{8\baselineskip}
+\begin{resitev}[-- Notranji in zunanji koti trikotnika]
+Velja $\alpha+\beta+\gamma=180^\circ$ in $\alpha'=180^\circ-\alpha$ (zunanji kot je enak vsoti nepriležnih notranjih kotov).
+\begin{enumerate}[a)]
+\item $\gamma=57^\circ$; \ $\alpha'=128^\circ,\ \beta'=109^\circ,\ \gamma'=123^\circ$
+\item $\alpha=65^\circ,\ \gamma=67^\circ$; \ $\beta'=132^\circ,\ \gamma'=113^\circ$
+\item $2x+3x+7x=180^\circ\Rightarrow x=15^\circ$: \ $\alpha=30^\circ,\ \beta=45^\circ,\ \gamma=105^\circ$; \ $\alpha'=150^\circ,\ \beta'=135^\circ,\ \gamma'=75^\circ$
+\item $\gamma=80^\circ,\ \alpha=\beta=50^\circ$; \ $\alpha'=\beta'=130^\circ,\ \gamma'=100^\circ$
+\item $\gamma=70^\circ$; \ $\alpha'=116^\circ,\ \beta'=134^\circ,\ \gamma'=110^\circ$; \ $\angle ASB=180^\circ-32^\circ-23^\circ=125^\circ$
+\end{enumerate}
+\podnaslov{Naloge s preteklih testov}
+\begin{enumerate}[a)]\setcounter{enumi}{5}
+\item $\beta+\gamma=180^\circ-32^\circ12'=147^\circ48'$, \ $\beta=\frac14\cdot147^\circ48'=36^\circ57'$, \ $\gamma=3\beta=110^\circ51'$.\\
+Najmanj\v{s}i zunanji kot je ob najve\v{c}jem notranjem: $\gamma'=180^\circ-110^\circ51'=69^\circ9'$.
+\end{enumerate}
+\end{resitev}
+
+\needspace{8\baselineskip}
+\begin{resitev}[-- Konstrukcije trikotnikov in znamenitih točk]
+\begin{enumerate}[a)]
+\item \begin{minipage}[t]{0.6\textwidth}\textbf{Postopek:} 1.~Nariši $AB=c=6\,\mathrm{cm}$. 2.~Krožni lok s središčem $A$ in polmerom $b=4\,\mathrm{cm}$. 3.~Krožni lok s središčem $B$ in polmerom $a=5\,\mathrm{cm}$. 4.~Presečišče lokov je $C$. 5.~Načrtaj simetrali dveh stranic (npr.\ $AB$ in $BC$); njuno presečišče je središče očrtane krožnice $O$. 6.~Nariši krožnico s središčem $O$ skozi $A$.\\
+Ena rešitev (do skladnosti); trikotnik je ostrokoten, zato $O$ leži znotraj; $R\approx3{,}02\,\mathrm{cm}$.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.34\textwidth}\vspace{0pt}\centering
+\begin{tikzpicture}[scale=0.45]
+\draw[blue,dashed] (3,0.378) circle (3.024);
+\draw[gray,dashed] (3,0)--(3,0.378) (4.125,1.654)--(3,0.378);
+\fill (3,0.378) circle (1.5pt) node[right] {\scriptsize $O$};
+\draw[very thick,red!70!black] (0,0)--(6,0)--(2.25,3.307)--cycle;
+\node at (-0.418,-0.167) {\scriptsize $A$}; \node at (6.426,-0.145) {\scriptsize $B$}; \node at (2.15,3.746) {\scriptsize $C$};
+\end{tikzpicture}
+\end{minipage}
+\smallskip
+\item \begin{minipage}[t]{0.6\textwidth}\textbf{Postopek:} 1.~Nariši $AB=c=7\,\mathrm{cm}$. 2.~V $A$ načrtaj kot $60^\circ$ (s šestilom -- enakostranični trikotnik). 3.~V $B$ načrtaj kot $45^\circ$ (pravokotnica v $B$ in njena simetrala kota). 4.~Kraka se sekata v $C$. 5.~Načrtaj simetrali dveh notranjih kotov; njuno presečišče je središče včrtane krožnice $S$. 6.~Iz $S$ spusti pravokotnico na eno stranico -- dobiš polmer $\rho$; nariši krožnico.\\
+Ena rešitev; $\gamma=75^\circ$, $\rho\approx1{,}69\,\mathrm{cm}$.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.34\textwidth}\vspace{0pt}\centering
+\begin{tikzpicture}[scale=0.42]
+\draw[blue,dashed] (2.924,1.688) circle (1.688);
+\draw[gray,dashed] (0,0)--(2.924,1.688) (7,0)--(2.924,1.688);
+\fill (2.924,1.688) circle (1.5pt) node[above] {\scriptsize $S$};
+\draw[very thick,red!70!black] (0,0)--(7,0)--(2.562,4.438)--cycle;
+\node at (-0.408,-0.189) {\scriptsize $A$}; \node at (7.42,-0.163) {\scriptsize $B$}; \node at (2.469,4.878) {\scriptsize $C$};
+\end{tikzpicture}
+\end{minipage}
+\smallskip
+\item \begin{minipage}[t]{0.6\textwidth}\textbf{Postopek:} 1.~V oglišču $C$ načrtaj kot $75^\circ$ ($60^\circ$ in simetrala kota med $60^\circ$ in $90^\circ$, tj.\ $60^\circ+15^\circ$). 2.~Na en krak nanesi $|CB|=a=5\,\mathrm{cm}$, na drugega $|CA|=b=6\,\mathrm{cm}$. 3.~Poveži $A$ in $B$. 4.~Iz dveh oglišč spusti pravokotnici na nasprotni stranici (višini); presečišče je višinska točka $V$.\\
+Ena rešitev; $c\approx6{,}74\,\mathrm{cm}$, trikotnik je ostrokoten, zato $V$ leži znotraj trikotnika.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.34\textwidth}\vspace{0pt}\centering
+\begin{tikzpicture}[scale=0.45]
+\draw[gray,dashed] (1.553,5.796)--(1.553,0) (5,0)--(0.335,1.25) (0,0)--(3.693,2.197);
+\fill (1.553,0.924) circle (1.5pt) node[right] {\scriptsize $H$};
+\draw[very thick,red!70!black] (1.553,5.796)--(5,0)--(0,0)--cycle;
+\node at (1.48,6.24) {\scriptsize $A$}; \node at (5.371,-0.255) {\scriptsize $B$}; \node at (-0.337,-0.298) {\scriptsize $C$};
+\end{tikzpicture}
+\end{minipage}
+\smallskip
+\item \begin{minipage}[t]{0.6\textwidth}\textbf{Postopek:} 1.~Nariši $AB=c=6\,\mathrm{cm}$. 2.~Načrtaj vzporednico $p$ k $AB$ na razdalji $v_c=4\,\mathrm{cm}$ (pravokotnica na $AB$, nanos $4\,\mathrm{cm}$, pravokotnica). 3.~Krožni lok s središčem $B$ in polmerom $a=5\,\mathrm{cm}$ seka $p$ v $C_1$ in $C_2$. 4.~Razpolovi dve stranici in nariši težiščnici; presečišče je težišče $T$ (deli težiščnico v razmerju $2:1$).\\
+Dve rešitvi (trikotnika $ABC_1$ in $ABC_2$).
+\end{minipage}\hfill
+\begin{minipage}[t]{0.34\textwidth}\vspace{0pt}\centering
+\begin{tikzpicture}[scale=0.36]
+\draw[gray,dashed] (-0.5,4)--(9.5,4);
+\draw[gray,dashed] (3,4)--(3,0) (0,0)--(4.5,2);
+\fill (3,1.333) circle (1.5pt) node[below right] {\scriptsize $T_1$};
+\draw[gray,dashed] (9,4)--(3,0) (0,0)--(7.5,2);
+\fill (5,1.333) circle (1.5pt) node[below right] {\scriptsize $T_2$};
+\draw[very thick,red!70!black] (0,0)--(6,0)--(3,4)--cycle;
+\draw[very thick,red!50!black,densely dotted] (6,0)--(9,4)--(0,0);
+\node[below left] at (0,0) {\scriptsize $A$}; \node[below] at (6,0) {\scriptsize $B$}; \node[above] at (3,4) {\scriptsize $C_1$}; \node[above] at (9,4) {\scriptsize $C_2$};
+\end{tikzpicture}
+\end{minipage}
+\smallskip
+\item \begin{minipage}[t]{0.6\textwidth}\textbf{Postopek:} 1.~Nariši $AB=c=8\,\mathrm{cm}$. 2.~Razpolovi $AB$ (razpolovišče $O$) in nariši Talesovo krožnico s polmerom $4\,\mathrm{cm}$. 3.~V $A$ načrtaj kot $30^\circ$ (razpolovi kot $60^\circ$). 4.~Krak seka Talesovo krožnico v $C$.\\
+Središče očrtane krožnice je razpolovišče hipotenuze $O$, višinska točka je oglišče pravega kota $C$ (kateti sta hkrati višini). $a=4\,\mathrm{cm}$, $b=4\sqrt3\approx6{,}93\,\mathrm{cm}$.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.34\textwidth}\vspace{0pt}\centering
+\begin{tikzpicture}[scale=0.36]
+\draw[blue,dashed] (4,0) circle (4);
+\fill (4,0) circle (1.5pt) node[below] {\scriptsize $O$};
+\fill (6,3.464) circle (1.5pt) node[above right] {\scriptsize $H=C$};
+\draw[very thick,red!70!black] (0,0)--(8,0)--(6,3.464)--cycle;
+\node[left] at (0,0) {\scriptsize $A$}; \node[right] at (8,0) {\scriptsize $B$};
+\end{tikzpicture}
+\end{minipage}
+\smallskip
+\end{enumerate}
+\podnaslov{Naloge s preteklih testov}
+\begin{enumerate}[a)]\setcounter{enumi}{5}
+\item \begin{minipage}[t]{0.6\textwidth}\textbf{Postopek:} 1.~Nari\v{s}i $AB=c=8\,\mathrm{cm}$. 2.~V $A$ na\v{c}rtaj kot $60^\circ$. 3.~Razpolovi $AB$ (razpolovi\v{s}\v{c}e $M$). 4.~Lok s sredi\v{s}\v{c}em $M$ in polmerom $t_c=5\,\mathrm{cm}$ seka krak kota v $C$. 5.~Simetrali dveh stranic se sekata v $O$; nari\v{s}i o\v{c}rtano kro\v{z}nico.\\
+Ena re\v{s}itev ($b=2+\sqrt{13}\approx5{,}61\,\mathrm{cm}$, $R\approx4{,}11\,\mathrm{cm}$).
+\end{minipage}\hfill
+\begin{minipage}[t]{0.34\textwidth}\vspace{0pt}\centering
+\begin{tikzpicture}[scale=0.36]
+\draw[blue,dashed] (4,0.927) circle (4.106);
+\draw[gray,dashed] (2.803,4.855)--(4,0);
+\node[gray] at (3.751,2.427) {\scriptsize $t_c$};
+\fill (4,0.927) circle (1.5pt) node[right] {\scriptsize $O$};
+\draw[very thick,red!70!black] (0,0)--(8,0)--(2.803,4.855)--cycle;
+\node at (-0.41,-0.184) {\scriptsize $A$}; \node at (8.422,-0.155) {\scriptsize $B$}; \node at (2.695,5.291) {\scriptsize $C$};
+\end{tikzpicture}
+\end{minipage}
+\smallskip
+\item \begin{minipage}[t]{0.6\textwidth}\textbf{Postopek:} 1.~Nari\v{s}i $AB=c=5\,\mathrm{cm}$. 2.~V $A$ na\v{c}rtaj kot $75^\circ$ ($60^\circ+15^\circ$ ali $45^\circ+30^\circ$). 3.~Razpolovi\v{s}\v{c}e $M$ stranice $AB$. 4.~Lok s sredi\v{s}\v{c}em $M$ in polmerom $t_c=4\,\mathrm{cm}$ seka krak v $C$.\\
+Ena re\v{s}itev ($b\approx3{,}84\,\mathrm{cm}$).
+\end{minipage}\hfill
+\begin{minipage}[t]{0.34\textwidth}\vspace{0pt}\centering
+\begin{tikzpicture}[scale=0.42]
+\clip (-1.8,-1) rectangle (7,4.6);
+\draw[gray,dashed] (0.993,3.705)--(2.5,0);
+\draw[gray,dashed] (2.5,0) circle (4);
+\node[gray] at (2.096,1.853) {\scriptsize $t_c$};
+\draw[very thick,red!70!black] (0,0)--(5,0)--(0.993,3.705)--cycle;
+\node at (-0.383,-0.237) {\scriptsize $A$}; \node at (5.416,-0.171) {\scriptsize $B$}; \node at (0.823,4.122) {\scriptsize $C$};
+\end{tikzpicture}
+\end{minipage}
+\smallskip
+\end{enumerate}
+\end{resitev}
+
+\needspace{8\baselineskip}
+\begin{resitev}[-- Središčni in obodni kot]
+Središčni kot je dvakrat večji od obodnega kota nad istim lokom; obodna kota nad isto tetivo na nasprotnih lokih sta suplementarna.
+\begin{enumerate}[a)]
+\item $\angle ASB=70^\circ$
+\item na večjem loku $65^\circ$, na manjšem loku $180^\circ-65^\circ=115^\circ$
+\item $\angle ACB=90^\circ$ (Talesov izrek), $\angle ABC=62^\circ$
+\item V tetivnem štirikotniku sta nasprotna kota suplementarna: $\gamma=106^\circ$, $\delta=84^\circ$
+\item Trikotnik $ABS$ je enakostraničen: središčni kot $60^\circ$; obodni kot $30^\circ$ (na večjem loku) oz.\ $150^\circ$ (na manjšem loku)
+\end{enumerate}
+\podnaslov{Naloge s preteklih testov}
+\begin{enumerate}[a)]\setcounter{enumi}{5}
+\item $y=\angle ASB=2\cdot34^\circ=68^\circ$ (sredi\v{s}\v{c}ni kot nad lokom $AB$). Trikotnik $ASB$ je enakokrak ($|SA|=|SB|=r$): $x=\frac{180^\circ-68^\circ}{2}=56^\circ$.
+\item Kota pri $C$ in $D$ merita $90^\circ$ (Talesov izrek). $|BC|=|BD|=3\,\mathrm{cm}$, $|AC|=|AD|=\sqrt{8^2-3^2}=\sqrt{55}\approx7{,}42\,\mathrm{cm}$, \ $o=2\left(3+\sqrt{55}\right)\approx20{,}83\,\mathrm{cm}$.\\
+$CD\perp AB$, zato je $M$ no\v{z}i\v{s}\v{c}e vi\v{s}ine iz $C$ v pravokotnem trikotniku $ABC$; po Evklidovem izreku $|AM|=\frac{|AC|^2}{|AB|}=\frac{55}{8}=6{,}875\,\mathrm{cm}$.
+\end{enumerate}
+\begin{center}
+\begin{tikzpicture}[scale=0.45]
+\draw[thick] (0,0) circle (4);
+\draw[gray,dashed] (-4,0)--(4,0) (2.875,2.781)--(2.875,-2.781);
+\draw[very thick,red!70!black] (-4,0)--(2.875,2.781)--(4,0)--(2.875,-2.781)--cycle;
+\node[left] at (-4,0) {\scriptsize $A$}; \node[right] at (4,0) {\scriptsize $B$}; \node[above] at (2.875,2.781) {\scriptsize $C$}; \node[below] at (2.875,-2.781) {\scriptsize $D$};
+\fill (2.875,0) circle (1.5pt) node[below left] {\scriptsize $M$}; \fill (0,0) circle (1.5pt);
+\end{tikzpicture}
+\end{center}
+\end{resitev}
+
+\needspace{8\baselineskip}
+\begin{resitev}[-- Konstrukcije štirikotnikov]
+\textbf{Kvadrat}
+\begin{enumerate}[a)]
+\item \begin{minipage}[t]{0.6\textwidth}Nariši $AB=4\,\mathrm{cm}$, v $A$ in $B$ pravokotnici, na obe nanesi $4\,\mathrm{cm}$ ($D$, $C$), poveži $C$ in $D$.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.34\textwidth}\vspace{0pt}\centering
+\begin{tikzpicture}[scale=0.45]
+\draw[gray,dashed] (0,0)--(4,4) (4,0)--(0,4);
+\draw[very thick,red!70!black] (0,0)--(4,0)--(4,4)--(0,4)--cycle;
+\node at (-0.318,-0.318) {\scriptsize $A$}; \node at (4.318,-0.318) {\scriptsize $B$}; \node at (4.318,4.318) {\scriptsize $C$}; \node at (-0.318,4.318) {\scriptsize $D$};
+\end{tikzpicture}
+\end{minipage}
+\smallskip
+\item \begin{minipage}[t]{0.6\textwidth}Nariši diagonalo $AC=6\,\mathrm{cm}$, načrtaj njeno simetralo; od razpolovišča $S$ nanesi na simetralo na obe strani $3\,\mathrm{cm}$ ($B$, $D$). ($a=3\sqrt2\approx4{,}24\,\mathrm{cm}$)
+\end{minipage}\hfill
+\begin{minipage}[t]{0.34\textwidth}\vspace{0pt}\centering
+\begin{tikzpicture}[scale=0.4]
+\draw[gray,dashed] (0,0)--(4.243,4.243) (4.243,0)--(0,4.243);
+\draw[very thick,red!70!black] (0,0)--(4.243,0)--(4.243,4.243)--(0,4.243)--cycle;
+\node at (-0.318,-0.318) {\scriptsize $A$}; \node at (4.561,-0.318) {\scriptsize $B$}; \node at (4.561,4.561) {\scriptsize $C$}; \node at (-0.318,4.561) {\scriptsize $D$};
+\end{tikzpicture}
+\end{minipage}
+\smallskip
+\item \begin{minipage}[t]{0.6\textwidth}$a=o:4=4{,}5\,\mathrm{cm}$. Nari\v{s}i $AB=4{,}5\,\mathrm{cm}$, v $A$ in $B$ pravokotnici, na obe nanesi $4{,}5\,\mathrm{cm}$ ($D$, $C$), pove\v{z}i.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.34\textwidth}\vspace{0pt}\centering
+\begin{tikzpicture}[scale=0.4]
+\draw[gray,dashed] (0,0)--(4.5,4.5) (4.5,0)--(0,4.5);
+\draw[very thick,red!70!black] (0,0)--(4.5,0)--(4.5,4.5)--(0,4.5)--cycle;
+\node at (-0.318,-0.318) {\scriptsize $A$}; \node at (4.818,-0.318) {\scriptsize $B$}; \node at (4.818,4.818) {\scriptsize $C$}; \node at (-0.318,4.818) {\scriptsize $D$};
+\end{tikzpicture}
+\end{minipage}
+\smallskip
+\end{enumerate}
+\textbf{Pravokotnik}
+\begin{enumerate}[a)]\setcounter{enumi}{3}
+\item \begin{minipage}[t]{0.6\textwidth}Nariši $AB=6\,\mathrm{cm}$, v $A$ in $B$ pravokotnici, nanesi $3{,}5\,\mathrm{cm}$ ($D$, $C$), poveži.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.34\textwidth}\vspace{0pt}\centering
+\begin{tikzpicture}[scale=0.4]
+\draw[gray,dashed] (0,0)--(6,3.5) (6,0)--(0,3.5);
+\draw[very thick,red!70!black] (0,0)--(6,0)--(6,3.5)--(0,3.5)--cycle;
+\node at (-0.389,-0.227) {\scriptsize $A$}; \node at (6.389,-0.227) {\scriptsize $B$}; \node at (6.389,3.727) {\scriptsize $C$}; \node at (-0.389,3.727) {\scriptsize $D$};
+\end{tikzpicture}
+\end{minipage}
+\smallskip
+\item \begin{minipage}[t]{0.6\textwidth}Nariši $AB=5\,\mathrm{cm}$ in pravokotnico v $B$; lok s središčem $A$ in polmerom $7\,\mathrm{cm}$ jo seka v $C$; $D$ dobiš z lokoma ($A$, $r=|BC|$) in ($C$, $r=5\,\mathrm{cm}$). ($b=\sqrt{24}\approx4{,}90\,\mathrm{cm}$)
+\end{minipage}\hfill
+\begin{minipage}[t]{0.34\textwidth}\vspace{0pt}\centering
+\begin{tikzpicture}[scale=0.4]
+\draw[gray,dashed] (0,0)--(5,4.899) (5,0)--(0,4.899);
+\draw[very thick,red!70!black] (0,0)--(5,0)--(5,4.899)--(0,4.899)--cycle;
+\node at (-0.321,-0.315) {\scriptsize $A$}; \node at (5.321,-0.315) {\scriptsize $B$}; \node at (5.321,5.214) {\scriptsize $C$}; \node at (-0.321,5.214) {\scriptsize $D$};
+\end{tikzpicture}
+\end{minipage}
+\smallskip
+\item \begin{minipage}[t]{0.6\textwidth}Nariši $AC=7\,\mathrm{cm}$ in razpolovišče $S$; skozi $S$ nariši premico pod kotom $60^\circ$ na $AC$; nanjo nanesi na obe strani $3{,}5\,\mathrm{cm}$ ($B$, $D$) -- diagonali sta enako dolgi in se razpolavljata. (stranici $3{,}5\,\mathrm{cm}$ in $\approx6{,}06\,\mathrm{cm}$)
+\end{minipage}\hfill
+\begin{minipage}[t]{0.34\textwidth}\vspace{0pt}\centering
+\begin{tikzpicture}[scale=0.45]
+\draw[gray,dashed] (-1.75,-3.031)--(1.75,3.031) (1.75,-3.031)--(-1.75,3.031);
+\draw[very thick,red!70!black] (-1.75,-3.031)--(1.75,-3.031)--(1.75,3.031)--(-1.75,3.031)--cycle;
+\node at (-1.975,-3.421) {\scriptsize $A$}; \node at (1.975,-3.421) {\scriptsize $B$}; \node at (1.975,3.421) {\scriptsize $C$}; \node at (-1.975,3.421) {\scriptsize $D$};
+\end{tikzpicture}
+\end{minipage}
+\smallskip
+\end{enumerate}
+\textbf{Paralelogram}
+\begin{enumerate}[a)]\setcounter{enumi}{6}
+\item \begin{minipage}[t]{0.6\textwidth}Nariši $AB=6\,\mathrm{cm}$, v $A$ kot $60^\circ$, na krak nanesi $AD=4\,\mathrm{cm}$; $C$ je presečišče lokov ($D$, $r=6\,\mathrm{cm}$) in ($B$, $r=4\,\mathrm{cm}$).
+\end{minipage}\hfill
+\begin{minipage}[t]{0.34\textwidth}\vspace{0pt}\centering
+\begin{tikzpicture}[scale=0.4]
+\draw[very thick,red!70!black] (0,0)--(6,0)--(8,3.464)--(2,3.464)--cycle;
+\node at (-0.413,-0.179) {\scriptsize $A$}; \node at (6.34,-0.295) {\scriptsize $B$}; \node at (8.413,3.643) {\scriptsize $C$}; \node at (1.66,3.759) {\scriptsize $D$};
+\end{tikzpicture}
+\end{minipage}
+\smallskip
+\item \begin{minipage}[t]{0.6\textwidth}Načrtaj trikotnik $ABC$ s stranicami $AB=6$, $BC=4$, $AC=8\,\mathrm{cm}$; $D$ je presečišče lokov ($A$, $r=4\,\mathrm{cm}$) in ($C$, $r=6\,\mathrm{cm}$).
+\end{minipage}\hfill
+\begin{minipage}[t]{0.34\textwidth}\vspace{0pt}\centering
+\begin{tikzpicture}[scale=0.38]
+\draw[gray,dashed] (0,0)--(7,3.873) (6,0)--(1,3.873);
+\draw[very thick,red!70!black] (0,0)--(6,0)--(7,3.873)--(1,3.873)--cycle;
+\node at (-0.394,-0.218) {\scriptsize $A$}; \node at (6.356,-0.276) {\scriptsize $B$}; \node at (7.394,4.091) {\scriptsize $C$}; \node at (0.644,4.149) {\scriptsize $D$};
+\end{tikzpicture}
+\end{minipage}
+\smallskip
+\item \begin{minipage}[t]{0.6\textwidth}Nariši $AC=8\,\mathrm{cm}$ in razpolovišče $S$; skozi $S$ premica pod kotom $45^\circ$; nanjo nanesi na obe strani $f/2=3\,\mathrm{cm}$ ($B$, $D$) -- diagonali se razpolavljata.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.34\textwidth}\vspace{0pt}\centering
+\begin{tikzpicture}[scale=0.45]
+\draw[gray,dashed] (-4,0)--(4,0) (-2.121,-2.121)--(2.121,2.121);
+\draw[very thick,red!70!black] (-4,0)--(-2.121,-2.121)--(4,0)--(2.121,2.121)--cycle;
+\node at (-4.45,0) {\scriptsize $A$}; \node at (-2.44,-2.44) {\scriptsize $B$}; \node at (4.45,0) {\scriptsize $C$}; \node at (2.44,2.44) {\scriptsize $D$};
+\end{tikzpicture}
+\end{minipage}
+\smallskip
+\end{enumerate}
+\textbf{Romb}
+\begin{enumerate}[a)]\setcounter{enumi}{9}
+\item \begin{minipage}[t]{0.6\textwidth}Nariši $AB=5\,\mathrm{cm}$, v $A$ kot $60^\circ$ (s šestilom), $AD=5\,\mathrm{cm}$; $C$ je presečišče lokov iz $B$ in $D$ s polmerom $5\,\mathrm{cm}$.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.34\textwidth}\vspace{0pt}\centering
+\begin{tikzpicture}[scale=0.36]
+\draw[gray,dashed] (0,0)--(7.5,4.33) (5,0)--(2.5,4.33);
+\draw[very thick,red!70!black] (0,0)--(5,0)--(7.5,4.33)--(2.5,4.33)--cycle;
+\node at (-0.39,-0.225) {\scriptsize $A$}; \node at (5.225,-0.39) {\scriptsize $B$}; \node at (7.89,4.555) {\scriptsize $C$}; \node at (2.275,4.72) {\scriptsize $D$};
+\end{tikzpicture}
+\end{minipage}
+\smallskip
+\item \begin{minipage}[t]{0.6\textwidth}Nariši $AC=8\,\mathrm{cm}$ in njeno simetralo; od razpolovišča $S$ nanesi na obe strani $3\,\mathrm{cm}$ ($B$, $D$) -- diagonali sta pravokotni in se razpolavljata. ($a=5\,\mathrm{cm}$)
+\end{minipage}\hfill
+\begin{minipage}[t]{0.34\textwidth}\vspace{0pt}\centering
+\begin{tikzpicture}[scale=0.4]
+\draw[gray,dashed] (-4,0)--(4,0) (0,-3)--(0,3);
+\draw[very thick,red!70!black] (-4,0)--(0,-3)--(4,0)--(0,3)--cycle;
+\node at (-4.45,0) {\scriptsize $A$}; \node at (0,-3.45) {\scriptsize $B$}; \node at (4.45,0) {\scriptsize $C$}; \node at (0,3.45) {\scriptsize $D$};
+\end{tikzpicture}
+\end{minipage}
+\smallskip
+\item \begin{minipage}[t]{0.6\textwidth}Nariši $AC=8\,\mathrm{cm}$; loki s središčema $A$ in $C$ ter polmerom $5\,\mathrm{cm}$ se sekajo v $B$ in $D$. ($f=6\,\mathrm{cm}$)
+\end{minipage}\hfill
+\begin{minipage}[t]{0.34\textwidth}\vspace{0pt}\centering
+\begin{tikzpicture}[scale=0.4]
+\draw[gray,dashed] (-4,0)--(4,0) (0,-3)--(0,3);
+\draw[very thick,red!70!black] (-4,0)--(0,-3)--(4,0)--(0,3)--cycle;
+\node at (-4.45,0) {\scriptsize $A$}; \node at (0,-3.45) {\scriptsize $B$}; \node at (4.45,0) {\scriptsize $C$}; \node at (0,3.45) {\scriptsize $D$};
+\end{tikzpicture}
+\end{minipage}
+\smallskip
+\end{enumerate}
+\textbf{Trapez}
+\begin{enumerate}[a)]\setcounter{enumi}{12}
+\item \begin{minipage}[t]{0.6\textwidth}Pomožni trikotnik $AED$: $AE=a-c=4$, $AD=d=5$, $ED=b=4\,\mathrm{cm}$. Podaljšaj $AE$ za $c=3\,\mathrm{cm}$ do $B$. Skozi $D$ nariši vzporednico k $AB$ in nanesi $DC=3\,\mathrm{cm}$ ($EBCD$ je paralelogram, zato $BC=ED=4\,\mathrm{cm}$).
+\end{minipage}\hfill
+\begin{minipage}[t]{0.34\textwidth}\vspace{0pt}\centering
+\begin{tikzpicture}[scale=0.42]
+\draw[very thick,red!70!black] (0,0)--(7,0)--(6.125,3.903)--(3.125,3.903)--cycle;
+\node at (-0.406,-0.195) {\scriptsize $A$}; \node at (7.375,-0.249) {\scriptsize $B$}; \node at (6.452,4.212) {\scriptsize $C$}; \node at (2.93,4.309) {\scriptsize $D$};
+\end{tikzpicture}
+\end{minipage}
+\smallskip
+\item \begin{minipage}[t]{0.6\textwidth}Nariši $AB=7\,\mathrm{cm}$, v $A$ kot $60^\circ$, nanesi $AD=4\,\mathrm{cm}$; skozi $D$ vzporednica k $AB$, nanesi $DC=3\,\mathrm{cm}$; poveži $B$ in $C$.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.34\textwidth}\vspace{0pt}\centering
+\begin{tikzpicture}[scale=0.42]
+\draw[very thick,red!70!black] (0,0)--(7,0)--(5,3.464)--(2,3.464)--cycle;
+\node at (-0.403,-0.2) {\scriptsize $A$}; \node at (7.403,-0.2) {\scriptsize $B$}; \node at (5.295,3.804) {\scriptsize $C$}; \node at (1.705,3.804) {\scriptsize $D$};
+\end{tikzpicture}
+\end{minipage}
+\smallskip
+\item \begin{minipage}[t]{0.6\textwidth}Nariši $AB=8\,\mathrm{cm}$; od $A$ in od $B$ nanesi $(a-c)/2=2\,\mathrm{cm}$ (točki $E$, $F$) in v njiju nariši pravokotnici; loka s središčema $A$ in $B$ ter polmerom $3\,\mathrm{cm}$ ju sekata v $D$ in $C$. ($v=\sqrt5\approx2{,}24\,\mathrm{cm}$)
+\end{minipage}\hfill
+\begin{minipage}[t]{0.34\textwidth}\vspace{0pt}\centering
+\begin{tikzpicture}[scale=0.4]
+\draw[very thick,red!70!black] (0,0)--(8,0)--(6,2.236)--(2,2.236)--cycle;
+\node at (-0.433,-0.121) {\scriptsize $A$}; \node at (8.433,-0.121) {\scriptsize $B$}; \node at (6.393,2.456) {\scriptsize $C$}; \node at (1.607,2.456) {\scriptsize $D$};
+\end{tikzpicture}
+\end{minipage}
+\smallskip
+\end{enumerate}
+\textbf{Deltoid}
+\begin{enumerate}[a)]\setcounter{enumi}{15}
+\item \begin{minipage}[t]{0.6\textwidth}Nariši $AC=6\,\mathrm{cm}$; loka ($A$, $r=5\,\mathrm{cm}$) in ($C$, $r=3\,\mathrm{cm}$) se sekata v $B$ in $D$.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.34\textwidth}\vspace{0pt}\centering
+\begin{tikzpicture}[scale=0.45]
+\draw[gray,dashed] (0,0)--(6,0) (4.333,-2.494)--(4.333,2.494);
+\draw[very thick,red!70!black] (0,0)--(4.333,-2.494)--(6,0)--(4.333,2.494)--cycle;
+\node at (-0.45,0) {\scriptsize $A$}; \node at (4.45,-2.929) {\scriptsize $B$}; \node at (6.45,0) {\scriptsize $C$}; \node at (4.45,2.929) {\scriptsize $D$};
+\end{tikzpicture}
+\end{minipage}
+\smallskip
+\item \begin{minipage}[t]{0.6\textwidth}Nariši $BD=4\,\mathrm{cm}$ in njeno simetralo; lok ($B$, $r=5\,\mathrm{cm}$) seka simetralo v $A$, lok ($B$, $r=3\,\mathrm{cm}$) na drugi strani $BD$ v $C$. ($e=\sqrt{21}+\sqrt5\approx6{,}82\,\mathrm{cm}$; če $C$ izberemo na isti strani kot $A$, dobimo nekonveksen deltoid.)
+\end{minipage}\hfill
+\begin{minipage}[t]{0.34\textwidth}\vspace{0pt}\centering
+\begin{tikzpicture}[scale=0.45]
+\draw[gray,dashed] (0,0)--(6.819,0) (4.583,-2)--(4.583,2);
+\draw[very thick,red!70!black] (0,0)--(4.583,-2)--(6.819,0)--(4.583,2)--cycle;
+\node at (-0.45,0) {\scriptsize $A$}; \node at (4.709,-2.432) {\scriptsize $B$}; \node at (7.269,0) {\scriptsize $C$}; \node at (4.709,2.432) {\scriptsize $D$};
+\end{tikzpicture}
+\end{minipage}
+\smallskip
+\item \begin{minipage}[t]{0.6\textwidth}Nariši $AC=7\,\mathrm{cm}$, nanesi $AM=2\,\mathrm{cm}$; v $M$ pravokotnica na $AC$, nanjo nanesi na obe strani $2\,\mathrm{cm}$ ($B$, $D$). ($a=2\sqrt2\approx2{,}83\,\mathrm{cm}$, $b=\sqrt{29}\approx5{,}39\,\mathrm{cm}$)
+\end{minipage}\hfill
+\begin{minipage}[t]{0.34\textwidth}\vspace{0pt}\centering
+\begin{tikzpicture}[scale=0.45]
+\draw[gray,dashed] (0,0)--(7,0) (2,-2)--(2,2);
+\draw[very thick,red!70!black] (0,0)--(2,-2)--(7,0)--(2,2)--cycle;
+\node at (-0.45,0) {\scriptsize $A$}; \node at (1.842,-2.421) {\scriptsize $B$}; \node at (7.45,0) {\scriptsize $C$}; \node at (1.842,2.421) {\scriptsize $D$};
+\end{tikzpicture}
+\end{minipage}
+\smallskip
+\end{enumerate}
+\podnaslov{Naloge s preteklih testov}
+\begin{enumerate}[a)]\setcounter{enumi}{18}
+\item \begin{minipage}[t]{0.6\textwidth}Nari\v{s}i $AB=8\,\mathrm{cm}$ in vzporednico na razdalji $v=4\,\mathrm{cm}$. Simetrala $AB$ jo seka v $N$; od $N$ nanesi na obe strani $1\,\mathrm{cm}$ ($D$, $C$). (krak $5\,\mathrm{cm}$)
+\end{minipage}\hfill
+\begin{minipage}[t]{0.34\textwidth}\vspace{0pt}\centering
+\begin{tikzpicture}[scale=0.4]
+\draw[very thick,red!70!black] (0,0)--(8,0)--(5,4)--(3,4)--cycle;
+\node at (-0.402,-0.201) {\scriptsize $A$}; \node at (8.402,-0.201) {\scriptsize $B$}; \node at (5.201,4.402) {\scriptsize $C$}; \node at (2.799,4.402) {\scriptsize $D$};
+\end{tikzpicture}
+\end{minipage}
+\smallskip
+\item \begin{minipage}[t]{0.6\textwidth}Trikotnik $ABC$ iz treh stranic: $AB=5\,\mathrm{cm}$, loka ($A$, $8\,\mathrm{cm}$) in ($B$, $4\,\mathrm{cm}$) se sekata v $C$. $D$ dobi\v{s} z lokoma ($A$, $4\,\mathrm{cm}$) in ($C$, $5\,\mathrm{cm}$).
+\end{minipage}\hfill
+\begin{minipage}[t]{0.34\textwidth}\vspace{0pt}\centering
+\begin{tikzpicture}[scale=0.4]
+\draw[gray,dashed] (0,0)--(7.3,3.273) (5,0)--(2.3,3.273);
+\draw[very thick,red!70!black] (0,0)--(5,0)--(7.3,3.273)--(2.3,3.273)--cycle;
+\node at (-0.411,-0.184) {\scriptsize $A$}; \node at (5.286,-0.347) {\scriptsize $B$}; \node at (7.711,3.457) {\scriptsize $C$}; \node at (2.014,3.62) {\scriptsize $D$};
+\end{tikzpicture}
+\end{minipage}
+\smallskip
+\item \begin{minipage}[t]{0.6\textwidth}Nari\v{s}i $BD=4\,\mathrm{cm}$ in njegovo simetralo (razpolovi\v{s}\v{c}e $M$). Lok ($B$, $a=3\,\mathrm{cm}$) seka simetralo v $A$ ($|MA|=\sqrt5\approx2{,}24\,\mathrm{cm}$). Na drugi strani $BD$ nanesi $C$ tako, da je $|AC|=5\,\mathrm{cm}$ ($|MC|\approx2{,}76\,\mathrm{cm}$).
+\end{minipage}\hfill
+\begin{minipage}[t]{0.34\textwidth}\vspace{0pt}\centering
+\begin{tikzpicture}[scale=0.5]
+\draw[gray,dashed] (0,0)--(5,0) (2.236,-2)--(2.236,2);
+\draw[very thick,red!70!black] (0,0)--(2.236,-2)--(5,0)--(2.236,2)--cycle;
+\node at (-0.45,0) {\scriptsize $A$}; \node at (2.206,-2.449) {\scriptsize $B$}; \node at (5.45,0) {\scriptsize $C$}; \node at (2.206,2.449) {\scriptsize $D$};
+\end{tikzpicture}
+\end{minipage}
+\smallskip
+\end{enumerate}
+\end{resitev}
+
+\needspace{8\baselineskip}
+\begin{resitev}[-- Diagonale in notranji koti $n$-kotnika]
+\begin{enumerate}[a)]
+\item $n=8$: iz enega oglišča $5$ diagonal; $d_8=20$; $\Sigma=1080^\circ$; $\alpha=135^\circ$
+\item $n=12$: iz enega oglišča $9$ diagonal; $d_{12}=54$; $\Sigma=1800^\circ$; $\alpha=150^\circ$
+\item $n(n-3)=70\Rightarrow n^2-3n-70=0\Rightarrow (n-10)(n+7)=0$: \ $n=10$
+\item Zunanji kot $40^\circ$, $n=360^\circ:40^\circ=9$; \ $d_9=27$
+\item $(n-2)\cdot180^\circ=2340^\circ\Rightarrow n-2=13\Rightarrow n=15$; \ $d_{15}=90$
+\end{enumerate}
+\podnaslov{Naloge s preteklih testov}
+\begin{enumerate}[a)]\setcounter{enumi}{5}
+\item $d_{12}=\frac{12\cdot9}{2}=54$, \ $\alpha=\frac{(12-2)\cdot180^\circ}{12}=150^\circ$
+\item $(n-2)\cdot180^\circ=1980^\circ\Rightarrow n=13$, \ $d_{13}=\frac{13\cdot10}{2}=65$
+\item 1) $d_{10}=\frac{10\cdot7}{2}=35$; \ 2) $\angle ASB=\frac{360^\circ}{10}=36^\circ$, $\angle ASD=3\cdot36^\circ=108^\circ$;\\
+3) obodni koti: $\angle AHD=\frac12\cdot108^\circ=54^\circ$, $\angle HAD=\frac12\cdot4\cdot36^\circ=72^\circ$, $\angle ADH=\frac12\cdot108^\circ=54^\circ$;\\
+4) trikotnik $ASD$ je enakokrak s kotom $108^\circ$ pri $S$: $|AD|=2\cdot5\cdot\sin54^\circ\approx8{,}09\,\mathrm{cm}$.
+\end{enumerate}
+\end{resitev}
+
+\needspace{8\baselineskip}
+\begin{resitev}[-- Podobnost trikotnikov]
+\begin{enumerate}[a)]
+\item $\frac{4{,}5}{3}=\frac{6}{4}=\frac{9}{6}=1{,}5$: podobna, $k=1{,}5$
+\item $k=\frac{10}{4}=2{,}5$: stranici $15\,\mathrm{cm}$ in $17{,}5\,\mathrm{cm}$, obseg $42{,}5\,\mathrm{cm}$
+\item Ploščini sta v razmerju $k^2=9$: $72\,\mathrm{cm^2}$
+\item $\frac{h}{14}=\frac{1{,}5}{2}\Rightarrow h=10{,}5\,\mathrm{m}$
+\item $\triangle DEC\sim\triangle ABC$, $k=\frac{|CA|}{|CD|}=\frac{10}{4}=2{,}5$: \ $|AB|=12{,}5\,\mathrm{cm}$
+\item $c=10\,\mathrm{cm}$; iz podobnosti $a^2=c\cdot c_a$, $b^2=c\cdot c_b$: odseka $3{,}6\,\mathrm{cm}$ (ob $a$) in $6{,}4\,\mathrm{cm}$ (ob $b$); $v_c=\frac{ab}{c}=4{,}8\,\mathrm{cm}$
+\end{enumerate}
+\podnaslov{Naloge s preteklih testov}
+\begin{enumerate}[a)]\setcounter{enumi}{6}
+\item $k=\frac64=1{,}5$: stranice $6$, $13{,}5$ in $18\,\mathrm{cm}$; \ $o'=k\cdot o=1{,}5\cdot25=37{,}5\,\mathrm{cm}$.
+\item $4k+5k+7k=24\Rightarrow k=1{,}5$: stranice merijo $6$, $7{,}5$ in $10{,}5\,\mathrm{cm}$.
+\item Trikotnika z vrhom v prese\v{c}i\v{s}\v{c}u premic sta podobna (vzporednici): $\frac{10}{10+x}=\frac69\Rightarrow x=5$, \ $\frac{12}{12+y}=\frac69\Rightarrow y=6$.
+\end{enumerate}
+\end{resitev}
+
+\needspace{8\baselineskip}
+\begin{resitev}[-- Kotne funkcije v pravokotnem trikotniku]
+\begin{enumerate}[a)]
+\item $c=13\,\mathrm{cm}$; $\sin\alpha=\frac{5}{13}$, $\cos\alpha=\frac{12}{13}$, $\tan\alpha=\frac{5}{12}$, $\cot\alpha=\frac{12}{5}$; $\alpha\approx22{,}62^\circ$, $\beta\approx67{,}38^\circ$
+\item $a=c\sin\alpha=5\,\mathrm{cm}$, $b=c\cos\alpha=5\sqrt3\approx8{,}66\,\mathrm{cm}$, $\beta=60^\circ$
+\item $a=b\tan\alpha\approx5{,}87\,\mathrm{cm}$, $c=\frac{b}{\cos\alpha}\approx9{,}14\,\mathrm{cm}$, $\beta=50^\circ$
+\item višina $6\sin70^\circ\approx5{,}64\,\mathrm{m}$, odmik od stene $6\cos70^\circ\approx2{,}05\,\mathrm{m}$
+\item $h=50\tan32^\circ+1{,}7\approx31{,}24+1{,}7\approx32{,}94\,\mathrm{m}$
+\item $\cos\alpha=\frac{5}{13}\Rightarrow\alpha=\beta\approx67{,}38^\circ$, $\gamma\approx45{,}24^\circ$
+\end{enumerate}
+\podnaslov{Naloge s preteklih testov}
+\begin{enumerate}[a)]\setcounter{enumi}{6}
+\item $\cos\varphi=\frac{a}{d}=\frac57\Rightarrow\varphi\approx44{,}42^\circ$; kot med diagonalo in stranico $b=\sqrt{24}\approx4{,}90\,\mathrm{cm}$ meri $90^\circ-\varphi\approx45{,}58^\circ$.
+\item $\frac{a-c}{2}=3\,\mathrm{cm}$, krak $b=\sqrt{3^2+4^2}=5\,\mathrm{cm}$; \ $\tan\alpha=\frac43\Rightarrow\alpha\approx53{,}13^\circ$; \ $e=\sqrt{(a-3)^2+v^2}=\sqrt{41}\approx6{,}40\,\mathrm{cm}$.
+\item Krak ob pravem kotu je vi\v{s}ina: $d=4\,\mathrm{cm}$, drugi krak $b=5\,\mathrm{cm}$. \ $\sin\beta=\frac{v}{b}=\frac45\Rightarrow\beta\approx53{,}13^\circ$;\\
+$a=c+\sqrt{b^2-v^2}=5+3=8\,\mathrm{cm}$; \ $|AC|=\sqrt{c^2+v^2}=\sqrt{41}\approx6{,}40\,\mathrm{cm}$, \ $|BD|=\sqrt{a^2+v^2}=\sqrt{80}\approx8{,}94\,\mathrm{cm}$.
+\item $2x+7x=180^\circ\Rightarrow x=20^\circ$: kota merita $40^\circ$ in $140^\circ$. Kraj\v{s}a diagonala le\v{z}i nasproti ostrega kota:\\
+$\tan20^\circ=\frac{f/2}{e/2}\Rightarrow e=\frac{f}{\tan20^\circ}=\frac{4}{\tan20^\circ}\approx10{,}99\,\mathrm{cm}$.
+\item $\tan\alpha=\frac56\Rightarrow\alpha\approx39^\circ48'$, \ $\beta=90^\circ-\alpha\approx50^\circ12'$.
+\end{enumerate}
+\end{resitev}
+
+\end{document}

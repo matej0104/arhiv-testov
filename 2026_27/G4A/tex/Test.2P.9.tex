@@ -1,0 +1,435 @@
+\PassOptionsToPackage{usenames,dvipsnames}{xcolor}
+\documentclass[a4paper,12pt]{letter}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[english,slovene]{babel}
+\usepackage[tikz]{bclogo}
+\usepackage{qrcode,marvosym}
+\usepackage{pgf,tikz,pgfplots}
+\pgfplotsset{compat=1.14}
+\usepackage{mathrsfs}
+\usetikzlibrary{arrows}
+\usetikzlibrary{decorations.pathreplacing}
+\usepackage{graphicx}
+\newcommand{\ds}{\displaystyle}
+\usepackage{fancybox}
+\usepackage{amsfonts}
+\usepackage{amsmath}
+\usepackage{wallpaper}
+\usepackage{hyperref}
+\usepackage{array}
+\newcolumntype{M}[1]{>{\centering\arraybackslash}m{#1}}
+\newcolumntype{N}{@{}m{0pt}@{}}
+\usepackage{fancyhdr,enumerate}
+\newcommand{\ora}{\overrightarrow}
+\renewcommand{\headrulewidth}{3pt}
+\renewcommand{\headrule}{\hbox to\headwidth{%
+  \color{gray}\leaders\hrule height \headrulewidth\hfill}}
+\renewcommand{\footrulewidth}{2pt}
+\renewcommand{\footrule}{\hbox to\headwidth{%
+  \color{brown}\leaders\hrule height \footrulewidth\hfill}}
+\usepackage{gensymb}
+\usepackage{amssymb}
+  \textwidth 20 true cm
+  \oddsidemargin -2 true cm
+  \evensidemargin -2 true cm
+  \topmargin -3.5 true cm
+  \textheight 27.5 true cm
+  \linespread{1.2}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\footrulewidth}{1.9pt}
+\definecolor{qqwuqq}{rgb}{1,0,0}
+\definecolor{qqqqff}{rgb}{0,0,1}
+\definecolor{qqffqq}{rgb}{0,1,0}
+\definecolor{ffqqqq}{rgb}{1,0,0}
+\definecolor{zzuxux}{rgb}{0,0,0}
+\usepackage{mdframed}
+\usepackage{multicol}
+\definecolor{bgblue}{RGB}{0,0,253}
+\usepackage{eurosym}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newcounter{tocke}
+\setcounter{tocke}{0}
+\usepackage{tikz-3dplot}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\mdfdefinestyle{theoremstyle}{%
+linecolor=brown!40,linewidth=1pt,%
+frametitlerule=true,%
+frametitlebackgroundcolor=brown!50,
+innertopmargin=\topskip,
+}
+\mdfdefinestyle{theoremstyle1}{%
+linecolor=brown,middlelinewidth=1pt,%
+frametitlerule=true,%
+apptotikzsetting={\tikzset{mdfframetitlebackground/.append style={%
+shade,left color=black!40, right color=gray!10},
+mdfbackground/.append style={
+top color=white!100!white,
+bottom color=black!5
+},
+}},
+frametitlerulecolor=gray,
+frametitlerulewidth=2pt,
+innertopmargin=\topskip,
+innerbottommargin=\topskip,
+}
+\mdtheorem[style=theoremstyle1]{naloga}{Naloga}
+\mdtheorem[style=theoremstyle]{resitev}{Analiza Naloge}
+\mdtheorem[style=theoremstyle]{kriterij}{\v{S}tevilo dose\v{z}enih to\v{c}k na testu}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\usepackage[table]{xcolor}
+\usepackage[printwatermark]{xwatermark}
+\newwatermark[allpages,color=brown!2,angle=45,scale=5,
+xpos=-5,ypos=0]{matej.info}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{document}
+\pagestyle{fancy}
+\renewcommand\headrulewidth{0pt}
+\lhead{}\chead{}\rhead{}
+\rfoot{\vspace*{-2\baselineskip}}
+\renewcommand{\vec}{\overrightarrow}
+%%%%%%%%%%%%%%%%%%%% podatki testa -- tu spreminjaj
+\def\programletnik{Gim - 4}
+\def\naslov{Test preverjanja - }
+\def\sklop{Zaporedja in vrste}
+%%%%%%%%%%%%%%%%%%%% tocke po nalogah
+\def\tockeA{3+3}
+\def\tockeB{3}
+\def\tockeC{2+2+2}
+\def\tockeD{3+2}
+\def\tockeE{2+2}
+\def\tockeF{2+2}
+\def\tockeG{2+2+2+2}
+\def\tockeH{2+2+2}
+\def\tockeI{4+2+2}
+\def\tockeJ{3+3}
+%%%%%%%%%%%%%%%%%%%%
+\begin{minipage}{20cm}
+\begin{bclogo}[couleur=brown!30,
+  arrondi=0,ombre=true, couleurOmbre=gray!50,
+logo =\bcplume,
+  noborder=true]
+{\textrm{{\Large{\naslov \sklop} \Huge{}
+\large{} \hfill $\programletnik$}}}
+\end{bclogo}
+\end{minipage}
+\begin{minipage}{20cm}
+\begin{bclogo}[couleur=brown!30,
+  arrondi=0,ombre=true, couleurOmbre=gray!50,
+logo =\bcplume,
+  noborder=true]
+{\textrm{{\raisebox{-0.3cm}{\large{Ime in Priimek: \rule{10cm}{0.1mm}} \Huge{}
+\large{} \hfill $ $}}}}
+\end{bclogo}
+\end{minipage}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{naloga}[\hfill $\tockeA$] \addtocounter{tocke}{\numexpr\tockeA\relax}
+Dolo\v{c}i manjkajo\v{c}e \v{c}lene v zaporedju in pri vsakem primeru zapi\v{s}i splo\v{s}ni \v{c}len:
+\begin{enumerate}[a)]
+\item aritmeti\v{c}no zaporedje: $\dfrac{7}{3},\ \underline{\hspace{0.8cm}},\ \underline{\hspace{0.8cm}},\ \underline{\hspace{0.8cm}},\ -\dfrac{17}{3},\dots$
+\item geometrijsko zaporedje (poi\v{s}\v{c}i vse mo\v{z}nosti): $\dfrac{3}{16},\ \underline{\hspace{0.8cm}},\ \underline{\hspace{0.8cm}},\ \underline{\hspace{0.8cm}},\ 48,\dots$
+\end{enumerate}
+\end{naloga}
+\newpage
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{naloga}[\hfill $\tockeB$] \addtocounter{tocke}{\numexpr\tockeB\relax}
+Dolo\v{c}i $x$, da bo zaporedje $\log_3(x-2),\ 2,\ \log_3(2x+5)$ aritmeti\v{c}no. Zapi\v{s}i \v{c}lene zaporedja in dolo\v{c}i diferenco.
+\end{naloga}
+\newpage
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{naloga}[\hfill $\tockeC$] \addtocounter{tocke}{\numexpr\tockeC\relax}
+Re\v{s}itve ena\v{c}be $x^3-9x^2+11x+21=0$ so prvi trije \v{c}leni nara\v{s}\v{c}ajo\v{c}ega aritmeti\v{c}nega zaporedja.
+\begin{enumerate}[a)]
+\item Zapi\v{s}i splo\v{s}ni \v{c}len in izra\v{c}unaj $40$. \v{c}len zaporedja.
+\item Izra\v{c}unaj vsoto $a_{10}+a_{11}+a_{12}+\dots+a_{30}$.
+\item Na katerem mestu je prvi\v{c} \v{c}len zaporedja ve\v{c}ji od $500$?
+\end{enumerate}
+\end{naloga}
+\newpage
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{naloga}[\hfill $\tockeD$] \addtocounter{tocke}{\numexpr\tockeD\relax}
+Produkt prvih treh \v{c}lenov geometrijskega zaporedja je enak $-216$, njihova vsota pa $14$.
+\begin{enumerate}[a)]
+\item Zapi\v{s}i vse mo\v{z}ne prve tri \v{c}lene in za vsako mo\v{z}nost izra\v{c}unaj vsoto prvih $6$ \v{c}lenov.
+\item Za katero mo\v{z}nost je geometrijska vrsta konvergentna? Izra\v{c}unaj njeno vsoto.
+\end{enumerate}
+\end{naloga}
+\newpage
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{naloga}[\hfill $\tockeE$] \addtocounter{tocke}{\numexpr\tockeE\relax}
+Dano je zaporedje $\dfrac14,\ \dfrac37,\ \dfrac{5}{10},\ \dfrac{7}{13},\dots$
+\begin{enumerate}[a)]
+\item Zapi\v{s}i splo\v{s}ni \v{c}len in izra\v{c}unaj limito zaporedja.
+\item Koliko \v{c}lenov zaporedja se od limite razlikuje za ve\v{c} kot $0{,}01$?
+\end{enumerate}
+\end{naloga}
+\newpage
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{naloga}[\hfill $\tockeF$] \addtocounter{tocke}{\numexpr\tockeF\relax}
+Izra\v{c}unaj:
+\begin{enumerate}[a)]
+\item $\ds\sum_{i=4}^{\infty}3\cdot\left(\frac23\right)^{i}$
+\item $\ds\sqrt{2\sqrt{8\sqrt{2\sqrt{8\sqrt{2\cdots}}}}}$
+\end{enumerate}
+\end{naloga}
+\newpage
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{naloga}[\hfill $\tockeG$] \addtocounter{tocke}{\numexpr\tockeG\relax}
+Izra\v{c}unaj limite zaporedij:
+\begin{enumerate}[a)]
+\item $\ds\lim_{n\to\infty}\frac{3n^2-2n+1}{6n^2+5}$
+\item $\ds\lim_{n\to\infty}\frac{5^n+2^{2n+1}}{3\cdot5^n-4^n}$
+\item $\ds\lim_{n\to\infty}\left(\frac{3n-1}{3n+2}\right)^{2n}$
+\item $\ds\lim_{n\to\infty}\left(\sqrt{n^2+6n}-n\right)$
+\end{enumerate}
+\end{naloga}
+\newpage
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{naloga}[\hfill $\tockeH$] \addtocounter{tocke}{\numexpr\tockeH\relax}
+Glavnica $4000$ \euro{} se obrestuje z letno obrestno mero $6\,\%$.
+\begin{enumerate}[a)]
+\item Kolik\v{s}ne so obresti po $8$ mesecih pri navadnem obrestovanju?
+\item Kolik\v{s}ne so obresti po $8$ mesecih pri konformnem obrestovanju?
+\item Po koliko letih naraste glavnica pri obrestnem obrestovanju z letno kapitalizacijo na $6000$ \euro?
+\end{enumerate}
+\end{naloga}
+
+\newpage
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{naloga}[\hfill $\tockeI$] \addtocounter{tocke}{\numexpr\tockeI\relax}
+Tri \v{s}tevila, katerih vsota je $15$, so zaporedni \v{c}leni aritmeti\v{c}nega zaporedja. \v{C}e prvemu \v{s}tevilu pri\v{s}tejemo $1$, drugemu $1$, tretjemu pa $4$, dobimo zaporedne \v{c}lene geometrijskega zaporedja.
+\begin{enumerate}[a)]
+\item Dolo\v{c}i vse mo\v{z}ne trojice \v{s}tevil ter pripadajo\v{c}a aritmeti\v{c}na in geometrijska zaporedja.
+\item Za nara\v{s}\v{c}ajo\v{c}e geometrijsko zaporedje izra\v{c}unaj, koliko \v{c}lenov moramo se\v{s}teti, da bo vsota ve\v{c}ja od $3000$.
+\item Za padajo\v{c}e geometrijsko zaporedje izra\v{c}unaj vsoto geometrijske vrste.
+\end{enumerate}
+\end{naloga}
+
+
+\end{document}
+\newpage
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{naloga}[\hfill $\tockeJ$] \addtocounter{tocke}{\numexpr\tockeJ\relax}
+S popolno indukcijo doka\v{z}i, da za vsako naravno \v{s}tevilo $n$ velja:
+\begin{enumerate}[a)]
+\item $\ds 1\cdot2+2\cdot3+3\cdot4+\dots+n(n+1)=\frac{n(n+1)(n+2)}{3}$,
+\item \v{s}tevilo $4^n+15n-1$ je deljivo z $9$.
+\end{enumerate}
+\end{naloga}
+
+\vfill
+\begin{kriterij*} \begin{center} \renewcommand{\arraystretch}{2.5}
+\begin{tabular}{|>{\columncolor{gray!20}}c||c|c|c|c|c||c|c|c|} \hline Odstotki &$[0,45)$ & $[45,60)$ & $[60,75)$ & $[75,90)$ & $[90,100]$& \v{S}t. mo\v{z}nih to\v{c}k& Dose\v{z}ene to\v{c}ke & OCENA \\ \hline Ocena & 1 & 2 & 3 & 4 & 5 &\cellcolor{gray!20} $\thetocke$&\cellcolor{gray!20} \phantom{ocena} & \cellcolor{gray!20} \phantom{a} \\ \hline \end{tabular} \end{center} \vspace{0.3cm}  \end{kriterij*}
+
+
+\newpage
+\textsc{\Large Re\v{s}itve s postopki}
+\vspace{0.4cm}
+
+%%%%%%%%%%%%%%%%%%%% pregled rezultatov
+\begin{center}
+\small
+\renewcommand{\arraystretch}{2.1}
+\begin{tabular}{|>{\columncolor{gray!20}}c|c|c|c|c|}
+\hline
+\textbf{Naloga} & \textbf{a)} & \textbf{b)} & \textbf{c)} & \textbf{d)} \\ \hline
+\textbf{1} & \begin{tabular}{@{}c@{}}$d=-2$: $\frac13,-\frac53,-\frac{11}{3}$\\ $a_n=-2n+\frac{13}{3}$\end{tabular} & \begin{tabular}{@{}c@{}}$q=4$: $\frac34,3,12$; $a_n=3\cdot4^{n-3}$\\ $q=-4$: $-\frac34,3,-12$; $a_n=\frac{3}{16}(-4)^{n-1}$\end{tabular} & -- & -- \\ \hline
+\textbf{2} & \begin{tabular}{@{}c@{}}$x=\frac{13}{2}$; $2-\log_32,\ 2,\ 2+\log_32$; $d=\log_32$\end{tabular} & -- & -- & -- \\ \hline
+\textbf{3} & $a_n=4n-5$, $a_{40}=155$ & $1575$ & $n=127$ & -- \\ \hline
+\textbf{4} & \begin{tabular}{@{}c@{}}$2,-6,18$: $s_6=-364$\\ $18,-6,2$: $s_6=\frac{364}{27}$\end{tabular} & $q=-\frac13$: $s=\frac{27}{2}$ & -- & -- \\ \hline
+\textbf{5} & $a_n=\frac{2n-1}{3n+1}$, $\lim a_n=\frac23$ & $55$ \v{c}lenov & -- & -- \\ \hline
+\textbf{6} & $\frac{16}{9}$ & $2\sqrt[3]{4}\approx3{,}17$ & -- & -- \\ \hline
+\textbf{7} & $\frac12$ & $\frac13$ & $e^{-2}\approx0{,}135$ & $3$ \\ \hline
+\textbf{8} & $o=160$ \euro & $o\approx158{,}44$ \euro & $n\approx6{,}96$ let & -- \\ \hline
+\textbf{9} & \begin{tabular}{@{}c@{}}$2,5,8\to3,6,12$ ($q=2$)\\ $11,5,-1\to12,6,3$ ($q=\frac12$)\end{tabular} & $n=10$ & $s=24$ & -- \\ \hline
+\textbf{10} & dokaz & dokaz & -- & -- \\ \hline
+\end{tabular}
+\end{center}
+\vspace{0.2cm}
+
+%%%%%%%%%%%%%%%%%%%% naloga 1
+\begin{resitev}[-- manjkajo\v{c}i \v{c}leni aritmeti\v{c}nega in geometrijskega zaporedja]
+\textbf{a)} $a_1=\frac{7}{3}$, $a_5=-\frac{17}{3}$: $a_5=a_1+4d\Rightarrow 4d=-\dfrac{17}{3}-\dfrac73=-8\Rightarrow d=-2$.
+\[
+a_n=a_1+(n-1)d=\frac73-2(n-1)=-2n+\frac{13}{3}
+\]
+\[
+\boxed{\tfrac73,\ \tfrac13,\ -\tfrac53,\ -\tfrac{11}{3},\ -\tfrac{17}{3},\qquad a_n=-2n+\frac{13}{3}}
+\]
+
+\textbf{b)} $a_1=\frac{3}{16}$, $a_5=48$: $q^4=\dfrac{48}{\frac{3}{16}}=256\Rightarrow q=\pm4$.
+\[
+\boxed{q=4:\ \tfrac{3}{16},\ \tfrac34,\ 3,\ 12,\ 48\qquad q=-4:\ \tfrac{3}{16},\ -\tfrac34,\ 3,\ -12,\ 48}
+\]
+Splo\v{s}ni \v{c}len $a_n=a_1q^{n-1}$:
+\[
+\boxed{q=4:\ a_n=\frac{3}{16}\cdot4^{n-1}=3\cdot4^{n-3}\qquad q=-4:\ a_n=\frac{3}{16}\cdot(-4)^{n-1}}
+\]
+\end{resitev}
+
+%%%%%%%%%%%%%%%%%%%% naloga 2
+\begin{resitev}[-- aritmeti\v{c}no zaporedje z logaritmi]
+Pogoj $2a_2=a_1+a_3$:
+\[
+2\cdot2=\log_3(x-2)+\log_3(2x+5)=\log_3\big((x-2)(2x+5)\big)\ \Rightarrow\ (x-2)(2x+5)=81.
+\]
+\[
+2x^2+x-91=0\ \Rightarrow\ x_{1,2}=\frac{-1\pm\sqrt{1+728}}{4}=\frac{-1\pm27}{4}\ \Rightarrow\ x_1=\frac{13}{2},\ x_2=-7.
+\]
+Pogoj $x-2>0$ izlo\v{c}i $x_2=-7$, zato $x=\frac{13}{2}$. \v{C}leni:
+\[
+\log_3\tfrac92=2-\log_32,\qquad 2,\qquad \log_318=2+\log_32
+\]
+\[
+\boxed{x=\tfrac{13}{2},\qquad d=\log_32\approx0{,}631}
+\]
+\end{resitev}
+
+%%%%%%%%%%%%%%%%%%%% naloga 3
+\begin{resitev}[-- aritmeti\v{c}no zaporedje iz re\v{s}itev ena\v{c}be]
+Uganemo re\v{s}itev $x=-1$: \ $-1-9-11+21=0$. Hornerjev algoritem da
+\[
+x^3-9x^2+11x+21=(x+1)(x^2-10x+21)=(x+1)(x-3)(x-7).
+\]
+Nara\v{s}\v{c}ajo\v{c}e: $a_1=-1$, $a_2=3$, $a_3=7$, \ $d=4$.
+
+\textbf{a)} $a_n=-1+4(n-1)=4n-5$, \quad $a_{40}=160-5=155$.
+
+\textbf{b)} $a_{10}=35$, $a_{30}=115$, \v{c}lenov je $30-10+1=21$:
+\[
+a_{10}+\dots+a_{30}=\frac{21\,(35+115)}{2}=\boxed{1575}
+\]
+
+\textbf{c)} $4n-5>500\Rightarrow n>\dfrac{505}{4}=126{,}25\Rightarrow \boxed{n=127}$ \quad ($a_{127}=503$).
+\end{resitev}
+
+%%%%%%%%%%%%%%%%%%%% naloga 4
+\begin{resitev}[-- produkt in vsota \v{c}lenov geometrijskega zaporedja]
+\textbf{a)} $a_1a_2a_3=\dfrac{a_2}{q}\cdot a_2\cdot a_2q=a_2^3=-216\Rightarrow a_2=-6$.
+\[
+\frac{-6}{q}-6-6q=14\ /\cdot q\ \Rightarrow\ 6q^2+20q+6=0\ \Rightarrow\ 3q^2+10q+3=0\ \Rightarrow\ q_1=-3,\ q_2=-\frac13.
+\]
+\[
+q=-3:\ 2,\ -6,\ 18,\qquad s_6=2\cdot\frac{(-3)^6-1}{-3-1}=2\cdot\frac{728}{-4}=\boxed{-364}
+\]
+\[
+q=-\tfrac13:\ 18,\ -6,\ 2,\qquad s_6=18\cdot\frac{1-\left(-\frac13\right)^6}{1+\frac13}=18\cdot\frac{728}{729}\cdot\frac34=\boxed{\frac{364}{27}\approx13{,}48}
+\]
+
+\textbf{b)} Vrsta je konvergentna, \v{c}e je $|q|<1$, torej le za $q=-\frac13$:
+\[
+s=\frac{a_1}{1-q}=\frac{18}{1+\frac13}=\boxed{\frac{27}{2}}
+\]
+Za $q=-3$ vrsta ni konvergentna.
+\end{resitev}
+
+%%%%%%%%%%%%%%%%%%%% naloga 5
+\begin{resitev}[-- splo\v{s}ni \v{c}len, limita in $\varepsilon$-okolica]
+\textbf{a)} \v{S}tevci $1,3,5,7,\dots$ in imenovalci $4,7,10,13,\dots$ so aritmeti\v{c}na zaporedja:
+\[
+a_n=\frac{2n-1}{3n+1},\qquad \lim_{n\to\infty}a_n=\lim_{n\to\infty}\frac{2-\frac1n}{3+\frac1n}=\boxed{\frac23}
+\]
+
+\textbf{b)}
+\[
+\left|a_n-\frac23\right|=\left|\frac{3(2n-1)-2(3n+1)}{3(3n+1)}\right|=\frac{5}{9n+3}>\frac{1}{100}
+\ \Rightarrow\ 9n+3<500\ \Rightarrow\ n<55{,}2
+\]
+Od limite se za ve\v{c} kot $0{,}01$ razlikuje $\boxed{55\ \text{\v{c}lenov}}$.
+\end{resitev}
+
+%%%%%%%%%%%%%%%%%%%% naloga 6
+\begin{resitev}[-- geometrijska vrsta in neskon\v{c}ni koren]
+\textbf{a)} Vrsta se za\v{c}ne pri $i=4$, zato je prvi \v{c}len $a_1=3\cdot\left(\frac23\right)^4=3\cdot\frac{16}{81}=\frac{16}{27}$, kvocient pa $q=\frac23$. Ker je $|q|<1$, je vrsta konvergentna:
+\[
+\sum_{i=4}^{\infty}3\cdot\left(\frac23\right)^{i}=\frac{16}{27}+\frac{32}{81}+\frac{64}{243}+\dots=\frac{a_1}{1-q}=\frac{\frac{16}{27}}{1-\frac23}=\boxed{\frac{16}{9}}
+\]
+
+\textbf{b)} Ozna\v{c}imo $x=\sqrt{2\sqrt{8\sqrt{2\cdots}}}$, potem $x=\sqrt{2\sqrt{8x}}\Rightarrow x^2=2\sqrt{8x}\Rightarrow x^4=32x\Rightarrow x^3=32$.
+\[
+x=\sqrt[3]{32}=\boxed{2\sqrt[3]{4}\approx3{,}17}
+\]
+Drugi na\v{c}in: $2^{\frac12+\frac18+\dots}\cdot8^{\frac14+\frac1{16}+\dots}=2^{\frac23}\cdot\left(2^3\right)^{\frac13}=2^{\frac53}$.
+\end{resitev}
+
+%%%%%%%%%%%%%%%%%%%% naloga 7
+\begin{resitev}[-- limite zaporedij]
+\textbf{a)} $\ds\lim_{n\to\infty}\frac{3-\frac2n+\frac1{n^2}}{6+\frac5{n^2}}=\boxed{\frac12}$
+
+\textbf{b)} Delimo s $5^n$ ($2^{2n+1}=2\cdot4^n$):
+\[
+\lim_{n\to\infty}\frac{1+2\left(\frac45\right)^n}{3-\left(\frac45\right)^n}=\frac{1+0}{3-0}=\boxed{\frac13}
+\]
+
+\textbf{c)} $\dfrac{3n-1}{3n+2}=1-\dfrac{3}{3n+2}=1+\dfrac{1}{-\frac{3n+2}{3}}$:
+\[
+\lim_{n\to\infty}\left[\left(1+\frac{1}{-\frac{3n+2}{3}}\right)^{-\frac{3n+2}{3}}\right]^{-\frac{6n}{3n+2}}=e^{-2}=\boxed{\frac{1}{e^2}\approx0{,}135}
+\]
+
+\textbf{d)} Racionaliziramo:
+\[
+\lim_{n\to\infty}\frac{n^2+6n-n^2}{\sqrt{n^2+6n}+n}=\lim_{n\to\infty}\frac{6}{\sqrt{1+\frac6n}+1}=\boxed{3}
+\]
+\end{resitev}
+
+%%%%%%%%%%%%%%%%%%%% naloga 8
+\begin{resitev}[-- navadno, konformno in obrestno obrestovanje]
+\textbf{a)} $\ds o=\frac{G_0\,p\,m}{100\cdot12}=\frac{4000\cdot6\cdot8}{1200}=\boxed{160\ \text{\euro}}$
+
+\textbf{b)} $\ds G_n=G_0\cdot1{,}06^{\frac{8}{12}}=4000\cdot1{,}06^{\frac23}\approx4158{,}44\ \text{\euro}$, \quad $o=G_n-G_0\approx\boxed{158{,}44\ \text{\euro}}$
+
+\textbf{c)} $4000\cdot1{,}06^n=6000\Rightarrow1{,}06^n=1{,}5$:
+\[
+n=\frac{\log1{,}5}{\log1{,}06}\approx\boxed{6{,}96\ \text{let}}
+\]
+(po $7$ letih glavnica prvi\v{c} prese\v{z}e $6000$ \euro).
+\end{resitev}
+
+%%%%%%%%%%%%%%%%%%%% naloga 9
+\begin{resitev}[-- aritmeti\v{c}no in geometrijsko zaporedje]
+\textbf{a)} \v{S}tevila zapi\v{s}emo kot $a-d,\ a,\ a+d$. Iz $3a=15$ sledi $a=5$, \v{s}tevila so $5-d,\ 5,\ 5+d$.\\
+Nova \v{s}tevila $6-d,\ 6,\ 9+d$ so geometrijsko zaporedje, zato velja $6^2=(6-d)(9+d)$:
+\[
+36=54-3d-d^2\ \Rightarrow\ d^2+3d-18=0\ \Rightarrow\ (d+6)(d-3)=0\ \Rightarrow\ d_1=3,\ d_2=-6.
+\]
+\[
+\boxed{d=3:\ 2,\ 5,\ 8\ \to\ 3,\ 6,\ 12\ (q=2)\qquad d=-6:\ 11,\ 5,\ -1\ \to\ 12,\ 6,\ 3\ \left(q=\tfrac12\right)}
+\]
+
+\textbf{b)} $b_1=3$, $q=2$: \ $\ds s_n=3\cdot\frac{2^n-1}{2-1}>3000\Rightarrow 2^n>1001$. Ker je $2^9=512$ in $2^{10}=1024$, je $\boxed{n=10}$.
+
+\textbf{c)} $b_1=12$, $q=\frac12$, $|q|<1$: \ $\ds s=\frac{12}{1-\frac12}=\boxed{24}$
+\end{resitev}
+
+%%%%%%%%%%%%%%%%%%%% naloga 10
+\begin{resitev}[-- popolna indukcija]
+\textbf{a)} \emph{Baza} ($n=1$): leva stran $1\cdot2=2$, desna stran $\frac{1\cdot2\cdot3}{3}=2$. Trditev velja.\\
+\emph{Induktivna predpostavka:} za neki $n$ velja $1\cdot2+\dots+n(n+1)=\frac{n(n+1)(n+2)}{3}$.\\
+\emph{Induktivni korak} ($n\to n+1$):
+\[
+\underbrace{1\cdot2+\dots+n(n+1)}_{\frac{n(n+1)(n+2)}{3}}+(n+1)(n+2)=(n+1)(n+2)\left(\frac n3+1\right)=\frac{(n+1)(n+2)(n+3)}{3},
+\]
+kar je trditev za $n+1$. Po principu popolne indukcije trditev velja za vsak $n\in\mathbb{N}$.
+
+\textbf{b)} \emph{Baza} ($n=1$): $4+15-1=18=9\cdot2$. Trditev velja.\\
+\emph{Induktivna predpostavka:} $4^n+15n-1=9k$ za neki $k\in\mathbb{Z}$, torej $4^n=9k-15n+1$.\\
+\emph{Induktivni korak} ($n\to n+1$):
+\[
+4^{n+1}+15(n+1)-1=4\cdot4^n+15n+14=4(9k-15n+1)+15n+14=36k-45n+18=9(4k-5n+2),
+\]
+kar je deljivo z $9$. Po principu popolne indukcije trditev velja za vsak $n\in\mathbb{N}$.
+\end{resitev}
+
+
+
+\end{document}
