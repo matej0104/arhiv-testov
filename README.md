@@ -7,7 +7,7 @@ Arhiv kontrolnih nalog: **Overleaf → GitHub → Actions → PDF → WordPress 
 ```
 arhiv-testov/
 ├── .github/workflows/
-│   ├── sync-overleaf.yml     # klonira .tex iz Overleafa (cron / rocno / iz WordPressa)
+│   ├── sync-overleaf.yml     # klonira .tex iz Overleafa (rocno / iz WordPressa)
 │   └── build-pdf.yml         # prevede .tex → PDF in ustvari index.json
 ├── config/
 │   └── projects.json         # seznam Overleaf projektov (ureja WordPress vticnik)
@@ -35,8 +35,6 @@ V GitHubu: **Settings → Secrets and variables → Actions → New repository s
 | Secret | Vrednost |
 |---|---|
 | `OVERLEAF_TOKEN` | Overleaf git token |
-| `WP_WEBHOOK_URL` | (neobvezno) `https://matej.info/wp-json/arhiv-testov/v1/webhook` |
-| `WP_WEBHOOK_SECRET` | (neobvezno) isti niz kot v vticniku |
 
 ### 2. config/projects.json
 
@@ -51,10 +49,12 @@ To datoteko lahko urejas rocno ali preko WordPress vticnika.
 
 ### 3. Actions
 
-- `sync-overleaf.yml` tece vsakih 30 minut, ob rocnem zagonu, ali ko ga
+- `sync-overleaf.yml` tece samo ob rocnem zagonu ali ko ga
   sprozi WordPress vticnik (`repository_dispatch`, event `sync-overleaf`).
 - Ce so se `.tex` datoteke spremenile, samodejno pozene `build-pdf.yml`.
 - `build-pdf.yml` prevede samo spremenjene datoteke (`--force` prevede vse).
+- WordPress se ne obvesca samodejno: vticnik prenese nove PDF-je sele,
+  ko to zahtevas v admin panelu (prebere `index.json`).
 
 ## Rocni zagon lokalno
 

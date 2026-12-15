@@ -68,53 +68,52 @@ jobs:
       - name: Generate index.json
         run: python scripts/generate_index.py
 
-      # Objava z rebase in ponovnimi poskusi: med prevajanjem lahko WordPress
-      # vticnik (ali ti sam) potisne nov commit in preprost push bi propadel
-      # z "non-fast-forward".
+      # Objava: najprej poskusi preprost push. Ce ga zavrne (vmes je npr.
+      # WordPress vticnik potisnil svoj commit), NE delamo rebase -- ta je
+      # pri generiranem index.json in PDF-jih vodil v konflikte. Namesto tega
+      # prevzamemo najnovejsi main, ponovno pozenemo (inkrementalno) prevajanje
+      # in index ter objavimo na novo.
       - name: Commit PDFs and index
+        env:
+          FORCE_FLAG: ${{ (inputs.force && '--force') || '' }}
         run: |
           set -u
 
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
-          git add index.json || true
-
-          pdf_dirs=$(find . -path ./.git -prune -o -type d -name pdf -print)
-          if [ -n "$pdf_dirs" ]; then
-            git add $pdf_dirs || true
-          fi
-
-          if git diff --cached --quiet; then
-            echo "Ni sprememb za objavo."
-            exit 0
-          fi
-
-          git commit -m "Auto update PDFs"
+          stage() {
+            git add index.json || true
+            pdf_dirs=$(find . -path ./.git -prune -o -type d -name pdf -print)
+            if [ -n "$pdf_dirs" ]; then
+              git add $pdf_dirs || true
+            fi
+          }
 
           for attempt in 1 2 3 4 5; do
-            if git pull --rebase --autostash origin "$GITHUB_REF_NAME" \
-               && git push origin "HEAD:$GITHUB_REF_NAME"; then
+            stage
+            if git diff --cached --quiet; then
+              echo "Ni sprememb za objavo."
+              exit 0
+            fi
+
+            git commit -q -m "Auto update PDFs"
+
+            if git push origin "HEAD:$GITHUB_REF_NAME"; then
               echo "Objavljeno (poskus $attempt)."
               exit 0
             fi
-            echo "Objava ni uspela (poskus $attempt), poskusim znova ..."
+
+            echo "Push zavrnjen (poskus $attempt): prevzamem najnovejsi $GITHUB_REF_NAME in ponovim."
             sleep $((attempt * 5))
+            git fetch -q origin "$GITHUB_REF_NAME"
+            git reset -q --hard "origin/$GITHUB_REF_NAME"
+            python scripts/build_project.py $FORCE_FLAG
+            python scripts/generate_index.py
           done
 
-          echo "Objava ni uspela niti po petih poskusih."
+          echo "::error::Objava ni uspela niti po petih poskusih."
           exit 1
 
-      # Obvesti WordPress vticnik, da so na voljo nove datoteke.
-      # Nastavi repository secrets WP_WEBHOOK_URL in WP_WEBHOOK_SECRET (neobvezno).
-      - name: Notify WordPress
-        if: ${{ success() && env.WP_WEBHOOK_URL != '' }}
-        env:
-          WP_WEBHOOK_URL: ${{ secrets.WP_WEBHOOK_URL }}
-          WP_WEBHOOK_SECRET: ${{ secrets.WP_WEBHOOK_SECRET }}
-        run: |
-          curl -sS -X POST "$WP_WEBHOOK_URL" \
-            -H "Content-Type: application/json" \
-            -H "X-Arhiv-Secret: $WP_WEBHOOK_SECRET" \
-            -d "{\"event\":\"build-complete\",\"repo\":\"$GITHUB_REPOSITORY\",\"sha\":\"$GITHUB_SHA\"}" \
-            || echo "Opozorilo: obvestilo WordPressu ni uspelo."
+      # WordPress se NE obvesca samodejno. Nove datoteke prenese vticnik
+      # sele, ko to zahtevas v admin panelu (vticnik prebere index.json).

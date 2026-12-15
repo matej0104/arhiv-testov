@@ -34,7 +34,12 @@ jobs:
       - name: Sync projects from Overleaf
         env:
           OVERLEAF_TOKEN: ${{ secrets.OVERLEAF_TOKEN }}
-        run: python scripts/sync_overleaf.py
+        run: |
+          if [ -z "$OVERLEAF_TOKEN" ]; then
+            echo "::error title=Manjka OVERLEAF_TOKEN::V GitHubu dodaj repository secret OVERLEAF_TOKEN (Settings -> Secrets and variables -> Actions). Token ustvaris v Overleafu: Account Settings -> Git Integration."
+            exit 1
+          fi
+          python scripts/sync_overleaf.py
 
       - name: Commit source files
         id: commit
