@@ -37,7 +37,11 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
         with:
-          # Cela zgodovina, da je mogoc rebase pred objavo.
+          # Vedno najnovejse stanje veje, ne commita, ki je sprozil zagon.
+          # Ko build poklice Sync Overleaf, je github.sha commit PRED
+          # sinhronizacijo -- brez tega bi se prevajale stare .tex datoteke,
+          # index.json pa bi kazal na .tex, ki jih ni vec (napake v vticniku).
+          ref: ${{ github.ref_name }}
           fetch-depth: 0
 
       - name: Set up Python
