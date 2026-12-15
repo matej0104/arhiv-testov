@@ -204,7 +204,7 @@ Ekstremi: \rule{3cm}{0.1mm}\end{center}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% naloga 6 -- graf in parametri
 \begin{naloga}[\hfill $\tockeF$] \addtocounter{tocke}{\numexpr\tockeF\relax}
-Na sliki je graf funkcije $f(x)=A\sin(bx+c)+d$, kjer je $A>0$, $b>0$ in $c\in(-\pi,\pi]$,\,$f(\dfrac{\pi}{6})=0$.
+Na sliki je graf funkcije $f(x)=A\sin(bx+c)+d$, kjer je $A>0$, $b>0$ in $c\in(-\pi,\pi]$,\,$f(\dfrac{\pi}{6})=1$.
 \begin{center}
 \begin{tikzpicture}[xscale=1.4,yscale=0.8,>=stealth]
 \draw[very thin,gray!30,xstep=0.523599,ystep=0.5] (-3.1416,-1.5) grid (6.2832,3.5);
@@ -230,6 +230,7 @@ Na sliki je graf funkcije $f(x)=A\sin(bx+c)+d$, kjer je $A>0$, $b>0$ in $c\in(-\
 \begin{scope}
 \clip (-3.1416,-1.5) rectangle (6.2832,3.5);
 \draw[red,line width=1.6pt,domain=-3.1416:6.2832,samples=150,smooth] plot (\x,{2*sin(deg(2*\x-pi/3))+1});
+\fill[blue] (0.523599,1) circle (2.5pt) node[above left,fill=white,inner sep=1pt] {\scriptsize $T\big(\tfrac{\pi}{6},1\big)$};
 \end{scope}
 \end{tikzpicture}
 \end{center}
