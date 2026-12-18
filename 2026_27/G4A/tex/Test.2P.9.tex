@@ -24,18 +24,18 @@
 \newcommand{\ora}{\overrightarrow}
 \renewcommand{\headrulewidth}{3pt}
 \renewcommand{\headrule}{\hbox to\headwidth{%
-  \color{gray}\leaders\hrule height \headrulewidth\hfill}}
+\color{gray}\leaders\hrule height \headrulewidth\hfill}}
 \renewcommand{\footrulewidth}{2pt}
 \renewcommand{\footrule}{\hbox to\headwidth{%
-  \color{brown}\leaders\hrule height \footrulewidth\hfill}}
+\color{brown}\leaders\hrule height \footrulewidth\hfill}}
 \usepackage{gensymb}
 \usepackage{amssymb}
-  \textwidth 20 true cm
-  \oddsidemargin -2 true cm
-  \evensidemargin -2 true cm
-  \topmargin -3.5 true cm
-  \textheight 27.5 true cm
-  \linespread{1.2}
+\textwidth 20 true cm
+\oddsidemargin -2 true cm
+\evensidemargin -2 true cm
+\topmargin -3.5 true cm
+\textheight 27.5 true cm
+\linespread{1.2}
 \renewcommand{\headrulewidth}{0.3pt}
 \renewcommand{\footrulewidth}{1.9pt}
 \definecolor{qqwuqq}{rgb}{1,0,0}
@@ -82,6 +82,62 @@ innerbottommargin=\topskip,
 \newwatermark[allpages,color=brown!2,angle=45,scale=5,
 xpos=-5,ypos=0]{matej.info}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%% slogi za grafe (limite)
+\pgfplotsset{
+  grafstil/.style={
+    width=8.6cm, height=5.9cm,
+    axis lines=middle,
+    xmin=-6.5, xmax=6.5, ymin=-4.5, ymax=4.5,
+    xtick={-6,...,6}, ytick={-4,...,4},
+    grid=both, grid style={gray!25},
+    tick label style={font=\scriptsize},
+    xlabel={$x$}, ylabel={$y$},
+    xlabel style={anchor=west}, ylabel style={anchor=south},
+    samples=70, clip=true,
+  },
+  mrezastil/.style={
+    width=9.4cm, height=7.4cm,
+    axis lines=middle,
+    xmin=-6.5, xmax=6.5, ymin=-5.5, ymax=5.5,
+    xtick={-6,...,6}, ytick={-5,...,5},
+    grid=both, grid style={gray!25},
+    tick label style={font=\scriptsize},
+    xlabel={$x$}, ylabel={$y$},
+    xlabel style={anchor=west}, ylabel style={anchor=south},
+    samples=70, clip=true,
+  },
+  krivulja/.style={thick, blue!70!black},
+  polna/.style={only marks, mark=*, mark size=2pt, blue!70!black},
+  prazna/.style={only marks, mark=*, mark size=2pt, blue!70!black, mark options={fill=white}},
+}
+\tikzset{asimptota/.style={dashed, gray!70!black}}
+
+% tabela za 1. nalogo: #1--#4 so tocke x_0
+\newcommand{\tabelalimit}[4]{%
+  {\renewcommand{\arraystretch}{1.75}\small
+  \begin{tabular}{|M{0.6cm}|M{1.6cm}|M{1.6cm}|M{1.6cm}|M{1.6cm}|}
+    \hline
+    \rowcolor{gray!20}$x_0$ & $\lim\limits_{x\to x_0^-}\!f(x)$ & $\lim\limits_{x\to x_0^+}\!f(x)$ & $\lim\limits_{x\to x_0}\!f(x)$ & $f(x_0)$ \\ \hline
+    $#1$ & & & & \\ \hline
+    $#2$ & & & & \\ \hline
+    $#3$ & & & & \\ \hline
+    $#4$ & & & & \\ \hline
+  \end{tabular}}\\[2mm]
+  $\lim\limits_{x\to-\infty}f(x)=\underline{\hspace{2cm}}$\qquad
+  $\lim\limits_{x\to\infty}f(x)=\underline{\hspace{2cm}}$
+}
+% resena tabela: vsaka vrstica #2..#5 = "x0 & levo & desno & limita & f(x0)"
+\newcommand{\tabelares}[7]{%
+  \textbf{#1)}\quad{\renewcommand{\arraystretch}{1.5}\small
+  \begin{tabular}{|c|c|c|c|c|}
+    \hline
+    \rowcolor{gray!20}$x_0$ & $\lim\limits_{x\to x_0^-}$ & $\lim\limits_{x\to x_0^+}$ & $\lim\limits_{x\to x_0}$ & $f(x_0)$ \\ \hline
+    #2 \\ \hline #3 \\ \hline #4 \\ \hline #5 \\ \hline
+  \end{tabular}}\\[1mm]
+  $\lim\limits_{x\to-\infty}f(x)=#6,\quad \lim\limits_{x\to\infty}f(x)=#7$
+}
+\newcommand{\nd}{\text{ne obst.}}
+\newcommand{\nidef}{\text{ni def.}}
 
 \begin{document}
 \pagestyle{fancy}
@@ -90,20 +146,15 @@ xpos=-5,ypos=0]{matej.info}
 \rfoot{\vspace*{-2\baselineskip}}
 \renewcommand{\vec}{\overrightarrow}
 %%%%%%%%%%%%%%%%%%%% podatki testa -- tu spreminjaj
-\def\programletnik{Gim - 4}
+\def\programletnik{3.\,N}
 \def\naslov{Test preverjanja - }
-\def\sklop{Zaporedja in vrste}
+\def\sklop{Limita funkcij}
 %%%%%%%%%%%%%%%%%%%% tocke po nalogah
-\def\tockeA{3+3}
-\def\tockeB{3}
+\def\tockeA{4+4+4+4}
+\def\tockeB{3+3+3+3}
 \def\tockeC{2+2+2}
-\def\tockeD{3+2}
-\def\tockeE{2+2}
-\def\tockeF{2+2}
-\def\tockeG{2+2+2+2}
-\def\tockeH{2+2+2}
-\def\tockeI{4+2+2}
-\def\tockeJ{3+3}
+\def\tockeD{2+2+2+2+2+2+2+2+2+2+2+2}
+\def\tockeE{2+2+2+2+2}
 %%%%%%%%%%%%%%%%%%%%
 \begin{minipage}{20cm}
 \begin{bclogo}[couleur=brown!30,
@@ -123,113 +174,224 @@ logo =\bcplume,
 \large{} \hfill $ $}}}}
 \end{bclogo}
 \end{minipage}
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% naloga 1
 \begin{naloga}[\hfill $\tockeA$] \addtocounter{tocke}{\numexpr\tockeA\relax}
-Dolo\v{c}i manjkajo\v{c}e \v{c}lene v zaporedju in pri vsakem primeru zapi\v{s}i splo\v{s}ni \v{c}len:
-\begin{enumerate}[a)]
-\item aritmeti\v{c}no zaporedje: $\dfrac{7}{3},\ \underline{\hspace{0.8cm}},\ \underline{\hspace{0.8cm}},\ \underline{\hspace{0.8cm}},\ -\dfrac{17}{3},\dots$
-\item geometrijsko zaporedje (poi\v{s}\v{c}i vse mo\v{z}nosti): $\dfrac{3}{16},\ \underline{\hspace{0.8cm}},\ \underline{\hspace{0.8cm}},\ \underline{\hspace{0.8cm}},\ 48,\dots$
-\end{enumerate}
+Z grafa funkcije $f$ razberi levo in desno limito, limito ter funkcijsko vrednost v to\v{c}kah $x_0$ iz tabele ter limiti funkcije v $-\infty$ in $\infty$. \v{C}e limita ne obstaja, zapi\v{s}i \emph{ne obstaja}; \v{c}e funkcija v to\v{c}ki ni definirana, zapi\v{s}i \emph{ni def.}
+
+\vspace{1mm}
+\textbf{a)}\\[-4mm]
+\begin{minipage}[c]{0.46\textwidth}
+\begin{tikzpicture}
+\begin{axis}[grafstil]
+  \addplot[asimptota, domain=-6.5:-4] {2};
+  \addplot[asimptota, domain=4:6.5] {-1};
+  \draw[asimptota] (axis cs:2,-4.5) -- (axis cs:2,4.5);
+  \addplot[krivulja, domain=-6.5:-4] {2+exp(x+4)};
+  \addplot[krivulja, domain=-4:-1] {x+3};
+  \addplot[krivulja, domain=-1:1.62] {3/(x-2)+3};
+  \addplot[krivulja, domain=2.4:4] {2/(x-2)};
+  \addplot[krivulja, domain=4:6.5] {-1-exp(-(x-4))};
+  \addplot[polna]  coordinates {(-4,3) (-1,-2) (4,1)};
+  \addplot[prazna] coordinates {(-4,-1) (-1,2) (4,-2)};
+\end{axis}
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.52\textwidth}
+  \tabelalimit{-4}{-1}{2}{4}
+\end{minipage}
+
+\textbf{b)}\\[-4mm]
+\begin{minipage}[c]{0.46\textwidth}
+\begin{tikzpicture}
+\begin{axis}[grafstil]
+  \addplot[asimptota, domain=-6.5:-3] {-1};
+  \draw[asimptota] (axis cs:-3,-4.5) -- (axis cs:-3,4.5);
+  \addplot[krivulja, domain=-6.5:-3.41] {-1+1/(x+3)^2};
+  \addplot[krivulja, domain=-1.66:0] {9/(x+3)^2};
+  \addplot[krivulja, domain=0:2] {x+1};
+  \addplot[krivulja, domain=2:6.5] {x-3};
+  \addplot[polna]  coordinates {(0,1) (5,-2)};
+  \addplot[prazna] coordinates {(2,3) (2,-1) (5,2)};
+\end{axis}
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.52\textwidth}
+  \tabelalimit{-3}{0}{2}{5}
+\end{minipage}
+
+\textbf{c)}\\[-4mm]
+\begin{minipage}[c]{0.46\textwidth}
+\begin{tikzpicture}
+\begin{axis}[grafstil]
+  \draw[asimptota] (axis cs:4,-4.5) -- (axis cs:4,4.5);
+  \addplot[krivulja, domain=-6.5:-5] {2^(x+5)};
+  \addplot[krivulja, domain=-5:-2] {-x-4};
+  \addplot[krivulja, domain=-2:1] {3-(x+1)^2};
+  \addplot[krivulja, domain=1:3.4] {3/(x-4)};
+  \addplot[krivulja, domain=4:6.5] {1-(x-4)^2};
+  \addplot[polna]  coordinates {(-5,1) (-2,2) (4,1)};
+  \addplot[prazna] coordinates {(-2,-2) (1,-1)};
+\end{axis}
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.52\textwidth}
+  \tabelalimit{-5}{-2}{1}{4}
+\end{minipage}
+
+\textbf{d)}\\[-4mm]
+\begin{minipage}[c]{0.46\textwidth}
+\begin{tikzpicture}
+\begin{axis}[grafstil]
+  \addplot[asimptota, domain=-6.5:6.5] {1};
+  \draw[asimptota] (axis cs:-4,-4.5) -- (axis cs:-4,4.5);
+  \draw[asimptota] (axis cs:4,-4.5) -- (axis cs:4,4.5);
+  \addplot[krivulja, domain=-6.5:-4.41] {1-1/(x+4)^2};
+  \addplot[krivulja, domain=-2.87:-1] {2-9/(x+4)^2};
+  \addplot[krivulja, domain=-1:4] {2-x};
+  \addplot[krivulja, domain=4.25:6.5] {1+1/(x-4)};
+  \addplot[polna]  coordinates {(-1,-2) (2,3) (4,-2)};
+  \addplot[prazna] coordinates {(-1,1) (-1,3) (2,0)};
+\end{axis}
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.52\textwidth}
+  \tabelalimit{-4}{-1}{2}{4}
+\end{minipage}
 \end{naloga}
 \newpage
 
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% naloga 2
 \begin{naloga}[\hfill $\tockeB$] \addtocounter{tocke}{\numexpr\tockeB\relax}
-Dolo\v{c}i $x$, da bo zaporedje $\log_3(x-2),\ 2,\ \log_3(2x+5)$ aritmeti\v{c}no. Zapi\v{s}i \v{c}lene zaporedja in dolo\v{c}i diferenco.
+Nari\v{s}i graf funkcije, podane s tremi predpisi. Na mejah med predpisi s polnim oz.\ praznim krogcem ozna\v{c}i, ali to\v{c}ka pripada grafu. V mejnih to\v{c}kah zapi\v{s}i levo in desno limito ter ugotovi, ali ima funkcija tam limito.
+
+\vspace{2mm}
+\begin{minipage}[t]{0.49\textwidth}
+\textbf{a)}\;
+$f(x)=\begin{cases}
+  x+3, & x<-1\\
+  -x+1, & -1\le x<2\\
+  2x-5, & x\ge 2
+\end{cases}$\\[1mm]
+\begin{tikzpicture}
+\begin{axis}[mrezastil]
+  \addplot[draw=none] coordinates {(0,0)};
+\end{axis}
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\textwidth}
+\textbf{b)}\;
+$f(x)=\begin{cases}
+  2^{x}, & x\le 0\\
+  3-x, & 0<x<3\\
+  -1, & x\ge 3
+\end{cases}$\\[1mm]
+\begin{tikzpicture}
+\begin{axis}[mrezastil]
+  \addplot[draw=none] coordinates {(0,0)};
+\end{axis}
+\end{tikzpicture}
+\end{minipage}
+
+\vspace{5mm}
+\begin{minipage}[t]{0.49\textwidth}
+\textbf{c)}\;
+$f(x)=\begin{cases}
+  (x+2)^2-1, & x\le -1\\
+  \left(\frac{1}{2}\right)^{x}, & -1<x\le 1\\
+  x-2, & x>1
+\end{cases}$\\[1mm]
+\begin{tikzpicture}
+\begin{axis}[mrezastil]
+  \addplot[draw=none] coordinates {(0,0)};
+\end{axis}
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\textwidth}
+\textbf{d)}\;
+$f(x)=\begin{cases}
+  \frac{1}{x}, & x<-1\\
+  \sqrt{x+1}, & -1\le x<3\\
+  2, & x\ge 3
+\end{cases}$\\[1mm]
+\begin{tikzpicture}
+\begin{axis}[mrezastil]
+  \addplot[draw=none] coordinates {(0,0)};
+\end{axis}
+\end{tikzpicture}
+\end{minipage}
 \end{naloga}
 \newpage
 
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% naloga 3
 \begin{naloga}[\hfill $\tockeC$] \addtocounter{tocke}{\numexpr\tockeC\relax}
-Re\v{s}itve ena\v{c}be $x^3-9x^2+11x+21=0$ so prvi trije \v{c}leni nara\v{s}\v{c}ajo\v{c}ega aritmeti\v{c}nega zaporedja.
+Dolo\v{c}i parameter $a$ tako, da bo imela funkcija $f$ v to\v{c}ki $x_0$ limito.
 \begin{enumerate}[a)]
-\item Zapi\v{s}i splo\v{s}ni \v{c}len in izra\v{c}unaj $40$. \v{c}len zaporedja.
-\item Izra\v{c}unaj vsoto $a_{10}+a_{11}+a_{12}+\dots+a_{30}$.
-\item Na katerem mestu je prvi\v{c} \v{c}len zaporedja ve\v{c}ji od $500$?
+\setlength\itemsep{55mm}
+\item $\ds f(x)=\begin{cases} ax+1, & x<2\\ x^2-1, & x\ge 2\end{cases}, \qquad x_0=2$
+\item $\ds f(x)=\begin{cases} 2^{x}+a, & x<1\\ 3x-a, & x>1\end{cases}, \qquad x_0=1$
+\item $\ds f(x)=\begin{cases} \frac{x^2-4}{x-2}, & x<2\\[1mm] ax^2, & x>2\end{cases}, \qquad x_0=2$
 \end{enumerate}
+\vspace{55mm}
 \end{naloga}
 \newpage
 
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% naloga 4
 \begin{naloga}[\hfill $\tockeD$] \addtocounter{tocke}{\numexpr\tockeD\relax}
-Produkt prvih treh \v{c}lenov geometrijskega zaporedja je enak $-216$, njihova vsota pa $14$.
-\begin{enumerate}[a)]
-\item Zapi\v{s}i vse mo\v{z}ne prve tri \v{c}lene in za vsako mo\v{z}nost izra\v{c}unaj vsoto prvih $6$ \v{c}lenov.
-\item Za katero mo\v{z}nost je geometrijska vrsta konvergentna? Izra\v{c}unaj njeno vsoto.
+Izra\v{c}unaj limite.
+
+\textbf{a)} Limite v to\v{c}ki:
+\begin{enumerate}[1.]
+\setlength\itemsep{9mm}
+\item $\ds\lim_{x\to 3}\frac{x^2-9}{x-3}$
+\item $\ds\lim_{x\to 2}\frac{x^2-5x+6}{x^2-4}$
+\item $\ds\lim_{x\to 1}\frac{x^3-1}{x^2-1}$
+\item $\ds\lim_{x\to 0}\frac{\sqrt{x+4}-2}{x}$
+\item $\ds\lim_{x\to -1}\frac{x+1}{\sqrt{x+5}-2}$
 \end{enumerate}
+
+\vspace{9mm}
+\textbf{b)} Limite v neskon\v{c}nosti:
+\begin{enumerate}[1.]
+\setlength\itemsep{9mm}
+\item $\ds\lim_{x\to \infty}\frac{3x^2-2x+1}{2x^2+5}$
+\item $\ds\lim_{x\to \infty}\frac{4x-1}{x^2+1}$
+\item $\ds\lim_{x\to \infty}\left(\sqrt{x^2+3x}-x\right)$
+\end{enumerate}
+
+\vspace{9mm}
+\textbf{c)} Neskon\v{c}ne limite (izra\v{c}unaj levo in desno limito):
+\begin{enumerate}[1.]
+\setlength\itemsep{9mm}
+\item $\ds\lim_{x\to 1}\frac{x+2}{x-1}$
+\item $\ds\lim_{x\to -3}\frac{x-1}{(x+3)^2}$
+\item $\ds\lim_{x\to \frac{\pi}{2}}\tan^2 x$
+\item $\ds\lim_{x\to 0}\frac{1}{\tan^2 x}$
+\end{enumerate}
+\vspace{9mm}
 \end{naloga}
 \newpage
 
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% naloga 5
 \begin{naloga}[\hfill $\tockeE$] \addtocounter{tocke}{\numexpr\tockeE\relax}
-Dano je zaporedje $\dfrac14,\ \dfrac37,\ \dfrac{5}{10},\ \dfrac{7}{13},\dots$
+Dolo\v{c}i parameter $a$ tako, da bo funkcija $f$ zvezna v to\v{c}ki $x_0$.
 \begin{enumerate}[a)]
-\item Zapi\v{s}i splo\v{s}ni \v{c}len in izra\v{c}unaj limito zaporedja.
-\item Koliko \v{c}lenov zaporedja se od limite razlikuje za ve\v{c} kot $0{,}01$?
+\setlength\itemsep{30mm}
+\item $\ds f(x)=\begin{cases} x^2+a, & x<1\\ 3x-1, & x\ge 1\end{cases}, \qquad x_0=1$
+\item $\ds f(x)=\begin{cases} ax-3, & x\le 2\\ x^2-a, & x>2\end{cases}, \qquad x_0=2$
+\item $\ds f(x)=\begin{cases} \frac{x^2-9}{x-3}, & x\ne 3\\[1mm] a, & x=3\end{cases}, \qquad x_0=3$
+\item $\ds f(x)=\begin{cases} 2^{x}+a, & x<0\\ ax+3, & x\ge 0\end{cases}, \qquad x_0=0$
+\item $\ds f(x)=\begin{cases} \frac{\sqrt{x}-2}{x-4}, & x\ne 4\\[1mm] a, & x=4\end{cases}, \qquad x_0=4$
 \end{enumerate}
-\end{naloga}
-\newpage
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\begin{naloga}[\hfill $\tockeF$] \addtocounter{tocke}{\numexpr\tockeF\relax}
-Izra\v{c}unaj:
-\begin{enumerate}[a)]
-\item $\ds\sum_{i=4}^{\infty}3\cdot\left(\frac23\right)^{i}$
-\item $\ds\sqrt{2\sqrt{8\sqrt{2\sqrt{8\sqrt{2\cdots}}}}}$
-\end{enumerate}
-\end{naloga}
-\newpage
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\begin{naloga}[\hfill $\tockeG$] \addtocounter{tocke}{\numexpr\tockeG\relax}
-Izra\v{c}unaj limite zaporedij:
-\begin{enumerate}[a)]
-\item $\ds\lim_{n\to\infty}\frac{3n^2-2n+1}{6n^2+5}$
-\item $\ds\lim_{n\to\infty}\frac{5^n+2^{2n+1}}{3\cdot5^n-4^n}$
-\item $\ds\lim_{n\to\infty}\left(\frac{3n-1}{3n+2}\right)^{2n}$
-\item $\ds\lim_{n\to\infty}\left(\sqrt{n^2+6n}-n\right)$
-\end{enumerate}
-\end{naloga}
-\newpage
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\begin{naloga}[\hfill $\tockeH$] \addtocounter{tocke}{\numexpr\tockeH\relax}
-Glavnica $4000$ \euro{} se obrestuje z letno obrestno mero $6\,\%$.
-\begin{enumerate}[a)]
-\item Kolik\v{s}ne so obresti po $8$ mesecih pri navadnem obrestovanju?
-\item Kolik\v{s}ne so obresti po $8$ mesecih pri konformnem obrestovanju?
-\item Po koliko letih naraste glavnica pri obrestnem obrestovanju z letno kapitalizacijo na $6000$ \euro?
-\end{enumerate}
-\end{naloga}
-
-\newpage
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\begin{naloga}[\hfill $\tockeI$] \addtocounter{tocke}{\numexpr\tockeI\relax}
-Tri \v{s}tevila, katerih vsota je $15$, so zaporedni \v{c}leni aritmeti\v{c}nega zaporedja. \v{C}e prvemu \v{s}tevilu pri\v{s}tejemo $1$, drugemu $1$, tretjemu pa $4$, dobimo zaporedne \v{c}lene geometrijskega zaporedja.
-\begin{enumerate}[a)]
-\item Dolo\v{c}i vse mo\v{z}ne trojice \v{s}tevil ter pripadajo\v{c}a aritmeti\v{c}na in geometrijska zaporedja.
-\item Za nara\v{s}\v{c}ajo\v{c}e geometrijsko zaporedje izra\v{c}unaj, koliko \v{c}lenov moramo se\v{s}teti, da bo vsota ve\v{c}ja od $3000$.
-\item Za padajo\v{c}e geometrijsko zaporedje izra\v{c}unaj vsoto geometrijske vrste.
-\end{enumerate}
-\end{naloga}
-
-
-\end{document}
-\newpage
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\begin{naloga}[\hfill $\tockeJ$] \addtocounter{tocke}{\numexpr\tockeJ\relax}
-S popolno indukcijo doka\v{z}i, da za vsako naravno \v{s}tevilo $n$ velja:
-\begin{enumerate}[a)]
-\item $\ds 1\cdot2+2\cdot3+3\cdot4+\dots+n(n+1)=\frac{n(n+1)(n+2)}{3}$,
-\item \v{s}tevilo $4^n+15n-1$ je deljivo z $9$.
-\end{enumerate}
+\vspace{25mm}
 \end{naloga}
 
 \vfill
-\begin{kriterij*} \begin{center} \renewcommand{\arraystretch}{2.5}
-\begin{tabular}{|>{\columncolor{gray!20}}c||c|c|c|c|c||c|c|c|} \hline Odstotki &$[0,45)$ & $[45,60)$ & $[60,75)$ & $[75,90)$ & $[90,100]$& \v{S}t. mo\v{z}nih to\v{c}k& Dose\v{z}ene to\v{c}ke & OCENA \\ \hline Ocena & 1 & 2 & 3 & 4 & 5 &\cellcolor{gray!20} $\thetocke$&\cellcolor{gray!20} \phantom{ocena} & \cellcolor{gray!20} \phantom{a} \\ \hline \end{tabular} \end{center} \vspace{0.3cm}  \end{kriterij*}
+\begin{kriterij*} \begin{center}
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{|>{\columncolor{gray!20}}c||c|c|c|c|c||c|c|} \hline
+Odstotki &$[0,45)$ & $[45,60)$ & $[60,75)$ & $[75,90)$ & $[90,100]$& \v{S}t. mo\v{z}nih to\v{c}k& Dose\v{z}ene to\v{c}ke & OCENA \\ \hline Ocena & 1 & 2 & 3 & 4 & 5 &\cellcolor{gray!20} $\thetocke$&\cellcolor{gray!20} \phantom{ocena} & \cellcolor{gray!20} \phantom{a} \\
+\hline \end{tabular} \end{center} \vspace{0.3cm}
+\end{kriterij*}
 
 
 \newpage
@@ -240,196 +402,185 @@ S popolno indukcijo doka\v{z}i, da za vsako naravno \v{s}tevilo $n$ velja:
 \begin{center}
 \small
 \renewcommand{\arraystretch}{2.1}
-\begin{tabular}{|>{\columncolor{gray!20}}c|c|c|c|c|}
+\begin{tabular}{|>{\columncolor{gray!20}}c|c|c|c|c|c|}
 \hline
-\textbf{Naloga} & \textbf{a)} & \textbf{b)} & \textbf{c)} & \textbf{d)} \\ \hline
-\textbf{1} & \begin{tabular}{@{}c@{}}$d=-2$: $\frac13,-\frac53,-\frac{11}{3}$\\ $a_n=-2n+\frac{13}{3}$\end{tabular} & \begin{tabular}{@{}c@{}}$q=4$: $\frac34,3,12$; $a_n=3\cdot4^{n-3}$\\ $q=-4$: $-\frac34,3,-12$; $a_n=\frac{3}{16}(-4)^{n-1}$\end{tabular} & -- & -- \\ \hline
-\textbf{2} & \begin{tabular}{@{}c@{}}$x=\frac{13}{2}$; $2-\log_32,\ 2,\ 2+\log_32$; $d=\log_32$\end{tabular} & -- & -- & -- \\ \hline
-\textbf{3} & $a_n=4n-5$, $a_{40}=155$ & $1575$ & $n=127$ & -- \\ \hline
-\textbf{4} & \begin{tabular}{@{}c@{}}$2,-6,18$: $s_6=-364$\\ $18,-6,2$: $s_6=\frac{364}{27}$\end{tabular} & $q=-\frac13$: $s=\frac{27}{2}$ & -- & -- \\ \hline
-\textbf{5} & $a_n=\frac{2n-1}{3n+1}$, $\lim a_n=\frac23$ & $55$ \v{c}lenov & -- & -- \\ \hline
-\textbf{6} & $\frac{16}{9}$ & $2\sqrt[3]{4}\approx3{,}17$ & -- & -- \\ \hline
-\textbf{7} & $\frac12$ & $\frac13$ & $e^{-2}\approx0{,}135$ & $3$ \\ \hline
-\textbf{8} & $o=160$ \euro & $o\approx158{,}44$ \euro & $n\approx6{,}96$ let & -- \\ \hline
-\textbf{9} & \begin{tabular}{@{}c@{}}$2,5,8\to3,6,12$ ($q=2$)\\ $11,5,-1\to12,6,3$ ($q=\frac12$)\end{tabular} & $n=10$ & $s=24$ & -- \\ \hline
-\textbf{10} & dokaz & dokaz & -- & -- \\ \hline
+\textbf{Naloga} & \textbf{a)} & \textbf{b)} & \textbf{c)} & \textbf{d)} & \textbf{e)} \\ \hline
+\textbf{1} & \multicolumn{5}{c|}{glej tabele pri analizi 1.\ naloge} \\ \hline
+\textbf{2} & zvezna & skoka v $0$ in $3$ & skoka v $-1$ in $1$ & skok v $-1$ & -- \\ \hline
+\textbf{3} & $a=1$ & $a=\frac12$ & $a=1$ & -- & -- \\ \hline
+\textbf{4a} & $6$ & $-\frac14$ & $\frac32$ & $\frac14$ & $4$ \\ \hline
+\textbf{4b} & $\frac32$ & $0$ & $\frac32$ & -- & -- \\ \hline
+\textbf{4c} & $-\infty,\ +\infty$ & $-\infty,\ -\infty$ & $+\infty,\ +\infty$ & $+\infty,\ +\infty$ & -- \\ \hline
+\textbf{5} & $a=1$ & $a=\frac73$ & $a=6$ & $a=2$ & $a=\frac14$ \\ \hline
 \end{tabular}
 \end{center}
 \vspace{0.2cm}
 
 %%%%%%%%%%%%%%%%%%%% naloga 1
-\begin{resitev}[-- manjkajo\v{c}i \v{c}leni aritmeti\v{c}nega in geometrijskega zaporedja]
-\textbf{a)} $a_1=\frac{7}{3}$, $a_5=-\frac{17}{3}$: $a_5=a_1+4d\Rightarrow 4d=-\dfrac{17}{3}-\dfrac73=-8\Rightarrow d=-2$.
-\[
-a_n=a_1+(n-1)d=\frac73-2(n-1)=-2n+\frac{13}{3}
-\]
-\[
-\boxed{\tfrac73,\ \tfrac13,\ -\tfrac53,\ -\tfrac{11}{3},\ -\tfrac{17}{3},\qquad a_n=-2n+\frac{13}{3}}
-\]
+\begin{resitev}[-- branje limit z grafa]
+\begin{minipage}[t]{0.49\textwidth}
+\tabelares{a}
+{$-4$ & $3$ & $-1$ & $\nd$ & $3$}
+{$-1$ & $2$ & $2$ & $2$ & $-2$}
+{$2$ & $-\infty$ & $+\infty$ & $\nd$ & $\nidef$}
+{$4$ & $1$ & $-2$ & $\nd$ & $1$}
+{2}{-1}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\textwidth}
+\tabelares{b}
+{$-3$ & $+\infty$ & $+\infty$ & $+\infty$ & $\nidef$}
+{$0$ & $1$ & $1$ & $1$ & $1$}
+{$2$ & $3$ & $-1$ & $\nd$ & $\nidef$}
+{$5$ & $2$ & $2$ & $2$ & $-2$}
+{-1}{\infty}
+\end{minipage}
 
-\textbf{b)} $a_1=\frac{3}{16}$, $a_5=48$: $q^4=\dfrac{48}{\frac{3}{16}}=256\Rightarrow q=\pm4$.
-\[
-\boxed{q=4:\ \tfrac{3}{16},\ \tfrac34,\ 3,\ 12,\ 48\qquad q=-4:\ \tfrac{3}{16},\ -\tfrac34,\ 3,\ -12,\ 48}
-\]
-Splo\v{s}ni \v{c}len $a_n=a_1q^{n-1}$:
-\[
-\boxed{q=4:\ a_n=\frac{3}{16}\cdot4^{n-1}=3\cdot4^{n-3}\qquad q=-4:\ a_n=\frac{3}{16}\cdot(-4)^{n-1}}
-\]
+\vspace{4mm}
+\begin{minipage}[t]{0.49\textwidth}
+\tabelares{c}
+{$-5$ & $1$ & $1$ & $1$ & $1$}
+{$-2$ & $-2$ & $2$ & $\nd$ & $2$}
+{$1$ & $-1$ & $-1$ & $-1$ & $\nidef$}
+{$4$ & $-\infty$ & $1$ & $\nd$ & $1$}
+{0}{-\infty}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\textwidth}
+\tabelares{d}
+{$-4$ & $-\infty$ & $-\infty$ & $-\infty$ & $\nidef$}
+{$-1$ & $1$ & $3$ & $\nd$ & $-2$}
+{$2$ & $0$ & $0$ & $0$ & $3$}
+{$4$ & $-2$ & $+\infty$ & $\nd$ & $-2$}
+{1}{1}
+\end{minipage}
 \end{resitev}
 
 %%%%%%%%%%%%%%%%%%%% naloga 2
-\begin{resitev}[-- aritmeti\v{c}no zaporedje z logaritmi]
-Pogoj $2a_2=a_1+a_3$:
-\[
-2\cdot2=\log_3(x-2)+\log_3(2x+5)=\log_3\big((x-2)(2x+5)\big)\ \Rightarrow\ (x-2)(2x+5)=81.
-\]
-\[
-2x^2+x-91=0\ \Rightarrow\ x_{1,2}=\frac{-1\pm\sqrt{1+728}}{4}=\frac{-1\pm27}{4}\ \Rightarrow\ x_1=\frac{13}{2},\ x_2=-7.
-\]
-Pogoj $x-2>0$ izlo\v{c}i $x_2=-7$, zato $x=\frac{13}{2}$. \v{C}leni:
-\[
-\log_3\tfrac92=2-\log_32,\qquad 2,\qquad \log_318=2+\log_32
-\]
-\[
-\boxed{x=\tfrac{13}{2},\qquad d=\log_32\approx0{,}631}
-\]
+\begin{resitev}[-- graf funkcije s tremi predpisi]
+\begin{minipage}[t]{0.49\textwidth}
+\textbf{a)}\\
+\begin{tikzpicture}
+\begin{axis}[mrezastil, width=8.6cm, height=6.6cm]
+  \addplot[krivulja, domain=-6.5:-1] {x+3};
+  \addplot[krivulja, domain=-1:2] {-x+1};
+  \addplot[krivulja, domain=2:5.25] {2*x-5};
+  \addplot[polna] coordinates {(-1,2) (2,-1)};
+\end{axis}
+\end{tikzpicture}\\
+$x_0=-1$: levo $2$, desno $2$ $\Rightarrow$ $\lim=2$\\
+$x_0=2$: levo $-1$, desno $-1$ $\Rightarrow$ $\lim=-1$\\
+Funkcija je zvezna.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\textwidth}
+\textbf{b)}\\
+\begin{tikzpicture}
+\begin{axis}[mrezastil, width=8.6cm, height=6.6cm]
+  \addplot[krivulja, domain=-6.5:0] {2^x};
+  \addplot[krivulja, domain=0:3] {3-x};
+  \addplot[krivulja, domain=3:6.5] {-1};
+  \addplot[polna] coordinates {(0,1) (3,-1)};
+  \addplot[prazna] coordinates {(0,3) (3,0)};
+\end{axis}
+\end{tikzpicture}\\
+$x_0=0$: levo $1$, desno $3$ $\Rightarrow$ limita ne obstaja\\
+$x_0=3$: levo $0$, desno $-1$ $\Rightarrow$ limita ne obstaja
+\end{minipage}
+
+\vspace{4mm}
+\begin{minipage}[t]{0.49\textwidth}
+\textbf{c)}\\
+\begin{tikzpicture}
+\begin{axis}[mrezastil, width=8.6cm, height=6.6cm]
+  \addplot[krivulja, domain=-4.45:-1] {(x+2)^2-1};
+  \addplot[krivulja, domain=-1:1] {0.5^x};
+  \addplot[krivulja, domain=1:6.5] {x-2};
+  \addplot[polna] coordinates {(-1,0) (1,0.5)};
+  \addplot[prazna] coordinates {(-1,2) (1,-1)};
+\end{axis}
+\end{tikzpicture}\\
+$x_0=-1$: levo $0$, desno $2$ $\Rightarrow$ limita ne obstaja\\
+$x_0=1$: levo $\frac12$, desno $-1$ $\Rightarrow$ limita ne obstaja
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\textwidth}
+\textbf{d)}\\
+\begin{tikzpicture}
+\begin{axis}[mrezastil, width=8.6cm, height=6.6cm]
+  \addplot[krivulja, domain=-6.5:-1] {1/x};
+  \addplot[krivulja, domain=-1:3] {sqrt(x+1)};
+  \addplot[krivulja, domain=3:6.5] {2};
+  \addplot[polna] coordinates {(-1,0) (3,2)};
+  \addplot[prazna] coordinates {(-1,-1)};
+\end{axis}
+\end{tikzpicture}\\
+$x_0=-1$: levo $-1$, desno $0$ $\Rightarrow$ limita ne obstaja\\
+$x_0=3$: levo $2$, desno $2$ $\Rightarrow$ $\lim=2$
+\end{minipage}
 \end{resitev}
 
 %%%%%%%%%%%%%%%%%%%% naloga 3
-\begin{resitev}[-- aritmeti\v{c}no zaporedje iz re\v{s}itev ena\v{c}be]
-Uganemo re\v{s}itev $x=-1$: \ $-1-9-11+21=0$. Hornerjev algoritem da
-\[
-x^3-9x^2+11x+21=(x+1)(x^2-10x+21)=(x+1)(x-3)(x-7).
-\]
-Nara\v{s}\v{c}ajo\v{c}e: $a_1=-1$, $a_2=3$, $a_3=7$, \ $d=4$.
+\begin{resitev}[-- parameter za obstoj limite]
+Limita obstaja, \v{c}e sta leva in desna limita enaki.
 
-\textbf{a)} $a_n=-1+4(n-1)=4n-5$, \quad $a_{40}=160-5=155$.
+\textbf{a)} $\ds\lim_{x\to2^-}(ax+1)=2a+1,\quad \lim_{x\to2^+}(x^2-1)=3$
+$\ \Rightarrow\ 2a+1=3\ \Rightarrow\ \boxed{a=1}$
 
-\textbf{b)} $a_{10}=35$, $a_{30}=115$, \v{c}lenov je $30-10+1=21$:
-\[
-a_{10}+\dots+a_{30}=\frac{21\,(35+115)}{2}=\boxed{1575}
-\]
+\textbf{b)} $\ds\lim_{x\to1^-}(2^x+a)=2+a,\quad \lim_{x\to1^+}(3x-a)=3-a$
+$\ \Rightarrow\ 2+a=3-a\ \Rightarrow\ \boxed{a=\tfrac12}$
 
-\textbf{c)} $4n-5>500\Rightarrow n>\dfrac{505}{4}=126{,}25\Rightarrow \boxed{n=127}$ \quad ($a_{127}=503$).
+\textbf{c)} $\ds\lim_{x\to2^-}\frac{(x-2)(x+2)}{x-2}=\lim_{x\to2^-}(x+2)=4,\quad \lim_{x\to2^+}ax^2=4a$
+$\ \Rightarrow\ 4a=4\ \Rightarrow\ \boxed{a=1}$
 \end{resitev}
 
 %%%%%%%%%%%%%%%%%%%% naloga 4
-\begin{resitev}[-- produkt in vsota \v{c}lenov geometrijskega zaporedja]
-\textbf{a)} $a_1a_2a_3=\dfrac{a_2}{q}\cdot a_2\cdot a_2q=a_2^3=-216\Rightarrow a_2=-6$.
+\begin{resitev}[-- ra\v{c}unanje limit]
+\textbf{a)}
 \[
-\frac{-6}{q}-6-6q=14\ /\cdot q\ \Rightarrow\ 6q^2+20q+6=0\ \Rightarrow\ 3q^2+10q+3=0\ \Rightarrow\ q_1=-3,\ q_2=-\frac13.
+\lim_{x\to 3}\frac{(x-3)(x+3)}{x-3}=\lim_{x\to3}(x+3)=\boxed{6},\qquad
+\lim_{x\to 2}\frac{(x-2)(x-3)}{(x-2)(x+2)}=\lim_{x\to2}\frac{x-3}{x+2}=\boxed{-\tfrac14}
 \]
 \[
-q=-3:\ 2,\ -6,\ 18,\qquad s_6=2\cdot\frac{(-3)^6-1}{-3-1}=2\cdot\frac{728}{-4}=\boxed{-364}
+\lim_{x\to 1}\frac{(x-1)(x^2+x+1)}{(x-1)(x+1)}=\lim_{x\to1}\frac{x^2+x+1}{x+1}=\boxed{\tfrac32}
 \]
 \[
-q=-\tfrac13:\ 18,\ -6,\ 2,\qquad s_6=18\cdot\frac{1-\left(-\frac13\right)^6}{1+\frac13}=18\cdot\frac{728}{729}\cdot\frac34=\boxed{\frac{364}{27}\approx13{,}48}
+\lim_{x\to 0}\frac{\sqrt{x+4}-2}{x}\cdot\frac{\sqrt{x+4}+2}{\sqrt{x+4}+2}=\lim_{x\to0}\frac{x}{x\left(\sqrt{x+4}+2\right)}=\boxed{\tfrac14}
 \]
-
-\textbf{b)} Vrsta je konvergentna, \v{c}e je $|q|<1$, torej le za $q=-\frac13$:
 \[
-s=\frac{a_1}{1-q}=\frac{18}{1+\frac13}=\boxed{\frac{27}{2}}
+\lim_{x\to -1}\frac{(x+1)\left(\sqrt{x+5}+2\right)}{x+5-4}=\lim_{x\to-1}\left(\sqrt{x+5}+2\right)=\boxed{4}
 \]
-Za $q=-3$ vrsta ni konvergentna.
+\textbf{b)}
+\[
+\lim_{x\to \infty}\frac{3-\frac2x+\frac1{x^2}}{2+\frac5{x^2}}=\boxed{\tfrac32},\qquad
+\lim_{x\to \infty}\frac{\frac4x-\frac1{x^2}}{1+\frac1{x^2}}=\boxed{0}
+\]
+\[
+\lim_{x\to \infty}\frac{x^2+3x-x^2}{\sqrt{x^2+3x}+x}=\lim_{x\to\infty}\frac{3x}{x\left(\sqrt{1+\frac3x}+1\right)}=\boxed{\tfrac32}
+\]
+\textbf{c)}
+\[
+\lim_{x\to 1^-}\frac{x+2}{x-1}=\left[\tfrac{3}{0^-}\right]=\boxed{-\infty},\quad
+\lim_{x\to 1^+}\frac{x+2}{x-1}=\left[\tfrac{3}{0^+}\right]=\boxed{+\infty}
+\]
+\[
+\lim_{x\to -3^\pm}\frac{x-1}{(x+3)^2}=\left[\tfrac{-4}{0^+}\right]=\boxed{-\infty}\quad\text{(z obeh strani)}
+\]
+\[
+\lim_{x\to \frac{\pi}{2}^\pm}\tan^2 x=\boxed{+\infty},\qquad
+\lim_{x\to 0^\pm}\frac{1}{\tan^2 x}=\left[\tfrac{1}{0^+}\right]=\boxed{+\infty}\quad\text{(kvadrat je vedno pozitiven)}
+\]
 \end{resitev}
 
 %%%%%%%%%%%%%%%%%%%% naloga 5
-\begin{resitev}[-- splo\v{s}ni \v{c}len, limita in $\varepsilon$-okolica]
-\textbf{a)} \v{S}tevci $1,3,5,7,\dots$ in imenovalci $4,7,10,13,\dots$ so aritmeti\v{c}na zaporedja:
-\[
-a_n=\frac{2n-1}{3n+1},\qquad \lim_{n\to\infty}a_n=\lim_{n\to\infty}\frac{2-\frac1n}{3+\frac1n}=\boxed{\frac23}
-\]
+\begin{resitev}[-- parameter za zveznost]
+Funkcija je zvezna v $x_0$, \v{c}e je $\lim\limits_{x\to x_0^-}f(x)=\lim\limits_{x\to x_0^+}f(x)=f(x_0)$.
 
-\textbf{b)}
-\[
-\left|a_n-\frac23\right|=\left|\frac{3(2n-1)-2(3n+1)}{3(3n+1)}\right|=\frac{5}{9n+3}>\frac{1}{100}
-\ \Rightarrow\ 9n+3<500\ \Rightarrow\ n<55{,}2
-\]
-Od limite se za ve\v{c} kot $0{,}01$ razlikuje $\boxed{55\ \text{\v{c}lenov}}$.
+\textbf{a)} $1+a=3\cdot1-1=2\ \Rightarrow\ \boxed{a=1}$
+
+\textbf{b)} $2a-3=4-a\ \Rightarrow\ 3a=7\ \Rightarrow\ \boxed{a=\tfrac73}$
+
+\textbf{c)} $\ds\lim_{x\to3}\frac{(x-3)(x+3)}{x-3}=6=f(3)\ \Rightarrow\ \boxed{a=6}$
+
+\textbf{d)} $\ds\lim_{x\to0^-}(2^x+a)=1+a,\quad f(0)=\lim_{x\to0^+}(ax+3)=3\ \Rightarrow\ \boxed{a=2}$
+
+\textbf{e)} $\ds\lim_{x\to4}\frac{\sqrt x-2}{(\sqrt x-2)(\sqrt x+2)}=\lim_{x\to4}\frac{1}{\sqrt x+2}=\frac14=f(4)\ \Rightarrow\ \boxed{a=\tfrac14}$
 \end{resitev}
-
-%%%%%%%%%%%%%%%%%%%% naloga 6
-\begin{resitev}[-- geometrijska vrsta in neskon\v{c}ni koren]
-\textbf{a)} Vrsta se za\v{c}ne pri $i=4$, zato je prvi \v{c}len $a_1=3\cdot\left(\frac23\right)^4=3\cdot\frac{16}{81}=\frac{16}{27}$, kvocient pa $q=\frac23$. Ker je $|q|<1$, je vrsta konvergentna:
-\[
-\sum_{i=4}^{\infty}3\cdot\left(\frac23\right)^{i}=\frac{16}{27}+\frac{32}{81}+\frac{64}{243}+\dots=\frac{a_1}{1-q}=\frac{\frac{16}{27}}{1-\frac23}=\boxed{\frac{16}{9}}
-\]
-
-\textbf{b)} Ozna\v{c}imo $x=\sqrt{2\sqrt{8\sqrt{2\cdots}}}$, potem $x=\sqrt{2\sqrt{8x}}\Rightarrow x^2=2\sqrt{8x}\Rightarrow x^4=32x\Rightarrow x^3=32$.
-\[
-x=\sqrt[3]{32}=\boxed{2\sqrt[3]{4}\approx3{,}17}
-\]
-Drugi na\v{c}in: $2^{\frac12+\frac18+\dots}\cdot8^{\frac14+\frac1{16}+\dots}=2^{\frac23}\cdot\left(2^3\right)^{\frac13}=2^{\frac53}$.
-\end{resitev}
-
-%%%%%%%%%%%%%%%%%%%% naloga 7
-\begin{resitev}[-- limite zaporedij]
-\textbf{a)} $\ds\lim_{n\to\infty}\frac{3-\frac2n+\frac1{n^2}}{6+\frac5{n^2}}=\boxed{\frac12}$
-
-\textbf{b)} Delimo s $5^n$ ($2^{2n+1}=2\cdot4^n$):
-\[
-\lim_{n\to\infty}\frac{1+2\left(\frac45\right)^n}{3-\left(\frac45\right)^n}=\frac{1+0}{3-0}=\boxed{\frac13}
-\]
-
-\textbf{c)} $\dfrac{3n-1}{3n+2}=1-\dfrac{3}{3n+2}=1+\dfrac{1}{-\frac{3n+2}{3}}$:
-\[
-\lim_{n\to\infty}\left[\left(1+\frac{1}{-\frac{3n+2}{3}}\right)^{-\frac{3n+2}{3}}\right]^{-\frac{6n}{3n+2}}=e^{-2}=\boxed{\frac{1}{e^2}\approx0{,}135}
-\]
-
-\textbf{d)} Racionaliziramo:
-\[
-\lim_{n\to\infty}\frac{n^2+6n-n^2}{\sqrt{n^2+6n}+n}=\lim_{n\to\infty}\frac{6}{\sqrt{1+\frac6n}+1}=\boxed{3}
-\]
-\end{resitev}
-
-%%%%%%%%%%%%%%%%%%%% naloga 8
-\begin{resitev}[-- navadno, konformno in obrestno obrestovanje]
-\textbf{a)} $\ds o=\frac{G_0\,p\,m}{100\cdot12}=\frac{4000\cdot6\cdot8}{1200}=\boxed{160\ \text{\euro}}$
-
-\textbf{b)} $\ds G_n=G_0\cdot1{,}06^{\frac{8}{12}}=4000\cdot1{,}06^{\frac23}\approx4158{,}44\ \text{\euro}$, \quad $o=G_n-G_0\approx\boxed{158{,}44\ \text{\euro}}$
-
-\textbf{c)} $4000\cdot1{,}06^n=6000\Rightarrow1{,}06^n=1{,}5$:
-\[
-n=\frac{\log1{,}5}{\log1{,}06}\approx\boxed{6{,}96\ \text{let}}
-\]
-(po $7$ letih glavnica prvi\v{c} prese\v{z}e $6000$ \euro).
-\end{resitev}
-
-%%%%%%%%%%%%%%%%%%%% naloga 9
-\begin{resitev}[-- aritmeti\v{c}no in geometrijsko zaporedje]
-\textbf{a)} \v{S}tevila zapi\v{s}emo kot $a-d,\ a,\ a+d$. Iz $3a=15$ sledi $a=5$, \v{s}tevila so $5-d,\ 5,\ 5+d$.\\
-Nova \v{s}tevila $6-d,\ 6,\ 9+d$ so geometrijsko zaporedje, zato velja $6^2=(6-d)(9+d)$:
-\[
-36=54-3d-d^2\ \Rightarrow\ d^2+3d-18=0\ \Rightarrow\ (d+6)(d-3)=0\ \Rightarrow\ d_1=3,\ d_2=-6.
-\]
-\[
-\boxed{d=3:\ 2,\ 5,\ 8\ \to\ 3,\ 6,\ 12\ (q=2)\qquad d=-6:\ 11,\ 5,\ -1\ \to\ 12,\ 6,\ 3\ \left(q=\tfrac12\right)}
-\]
-
-\textbf{b)} $b_1=3$, $q=2$: \ $\ds s_n=3\cdot\frac{2^n-1}{2-1}>3000\Rightarrow 2^n>1001$. Ker je $2^9=512$ in $2^{10}=1024$, je $\boxed{n=10}$.
-
-\textbf{c)} $b_1=12$, $q=\frac12$, $|q|<1$: \ $\ds s=\frac{12}{1-\frac12}=\boxed{24}$
-\end{resitev}
-
-%%%%%%%%%%%%%%%%%%%% naloga 10
-\begin{resitev}[-- popolna indukcija]
-\textbf{a)} \emph{Baza} ($n=1$): leva stran $1\cdot2=2$, desna stran $\frac{1\cdot2\cdot3}{3}=2$. Trditev velja.\\
-\emph{Induktivna predpostavka:} za neki $n$ velja $1\cdot2+\dots+n(n+1)=\frac{n(n+1)(n+2)}{3}$.\\
-\emph{Induktivni korak} ($n\to n+1$):
-\[
-\underbrace{1\cdot2+\dots+n(n+1)}_{\frac{n(n+1)(n+2)}{3}}+(n+1)(n+2)=(n+1)(n+2)\left(\frac n3+1\right)=\frac{(n+1)(n+2)(n+3)}{3},
-\]
-kar je trditev za $n+1$. Po principu popolne indukcije trditev velja za vsak $n\in\mathbb{N}$.
-
-\textbf{b)} \emph{Baza} ($n=1$): $4+15-1=18=9\cdot2$. Trditev velja.\\
-\emph{Induktivna predpostavka:} $4^n+15n-1=9k$ za neki $k\in\mathbb{Z}$, torej $4^n=9k-15n+1$.\\
-\emph{Induktivni korak} ($n\to n+1$):
-\[
-4^{n+1}+15(n+1)-1=4\cdot4^n+15n+14=4(9k-15n+1)+15n+14=36k-45n+18=9(4k-5n+2),
-\]
-kar je deljivo z $9$. Po principu popolne indukcije trditev velja za vsak $n\in\mathbb{N}$.
-\end{resitev}
-
-
 
 \end{document}

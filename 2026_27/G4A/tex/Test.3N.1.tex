@@ -1,0 +1,284 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[slovene]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=1.8cm]{geometry}
+\usepackage{enumitem}
+\usepackage{array}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\tikzset{asimptota/.style={dashed, gray!70!black}}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+
+% ---------- slogi za grafe ----------
+\pgfplotsset{
+  grafstil/.style={
+    width=8.2cm, height=6.6cm,
+    axis lines=middle,
+    xmin=-6.5, xmax=6.5, ymin=-4.5, ymax=4.5,
+    xtick={-6,...,6}, ytick={-4,...,4},
+    grid=both, grid style={gray!25},
+    tick label style={font=\scriptsize},
+    xlabel={$x$}, ylabel={$y$},
+    xlabel style={anchor=west}, ylabel style={anchor=south},
+    samples=70, clip=true,
+  },
+  mrezastil/.style={
+    width=8.2cm, height=6.6cm,
+    axis lines=middle,
+    xmin=-6.5, xmax=6.5, ymin=-5.5, ymax=5.5,
+    xtick={-6,...,6}, ytick={-5,...,5},
+    grid=both, grid style={gray!25},
+    tick label style={font=\scriptsize},
+    xlabel={$x$}, ylabel={$y$},
+    xlabel style={anchor=west}, ylabel style={anchor=south},
+  },
+  krivulja/.style={thick, blue!70!black},
+  asimptota/.style={dashed, gray!70!black},
+  polna/.style={only marks, mark=*, mark size=2pt, blue!70!black},
+  prazna/.style={only marks, mark=*, mark size=2pt, blue!70!black, mark options={fill=white}},
+}
+
+% ---------- tabela za 1. nalogo ----------
+\newcommand{\tabelalimit}[4]{%
+  {\renewcommand{\arraystretch}{1.9}\small
+  \begin{tabular}{|>{\centering\arraybackslash}m{0.5cm}|*{4}{>{\centering\arraybackslash}m{1.5cm}|}}
+    \hline
+    $x_0$ & $\lim\limits_{x\to x_0^-}\!f(x)$ & $\lim\limits_{x\to x_0^+}\!f(x)$ & $\lim\limits_{x\to x_0}\!f(x)$ & $f(x_0)$ \\ \hline
+    $#1$ & & & & \\ \hline
+    $#2$ & & & & \\ \hline
+    $#3$ & & & & \\ \hline
+    $#4$ & & & & \\ \hline
+  \end{tabular}}\\[3mm]
+  $\lim\limits_{x\to-\infty}f(x)=\underline{\hspace{1.8cm}}$\\[3mm]
+  $\lim\limits_{x\to\infty}f(x)=\underline{\hspace{1.8cm}}$
+}
+
+\newcommand{\tocke}[1]{\hfill\textit{(#1 t)}}
+
+\begin{document}
+
+% ================= GLAVA =================
+\begin{center}
+  {\Large\bfseries Test -- Limita funkcij}\\[2mm]
+  Razred: 3.\,N \qquad Datum: \underline{\hspace{3cm}}
+\end{center}
+Ime in priimek: \underline{\hspace{7cm}} \hfill Točke: \underline{\hspace{1.5cm}} \quad Ocena: \underline{\hspace{1.5cm}}
+
+\vspace{2mm}\hrule\vspace{4mm}
+
+% ================= 1. NALOGA =================
+\textbf{1. naloga.} Z grafa funkcije $f$ razberi leve in desne limite, limito ter funkcijsko vrednost v točkah $x_0$, zapisanih v tabeli, in limiti funkcije v $-\infty$ in $\infty$. Če limita ne obstaja, to zapiši (\emph{ne obstaja}); če funkcija v točki ni definirana, zapiši \emph{ni def.} \tocke{\phantom{00}}
+
+\vspace{3mm}
+
+% ---- graf a ----
+\textbf{a)}\\
+\begin{minipage}[c]{0.46\textwidth}
+\begin{tikzpicture}
+\begin{axis}[grafstil]
+  \addplot[asimptota, domain=-6.5:-4] {2};
+  \addplot[asimptota, domain=4:6.5] {-1};
+  \draw[asimptota] (axis cs:2,-4.5) -- (axis cs:2,4.5);
+  \addplot[krivulja, domain=-6.5:-4] {2+exp(x+4)};
+  \addplot[krivulja, domain=-4:-1] {x+3};
+  \addplot[krivulja, domain=-1:1.62] {3/(x-2)+3};
+  \addplot[krivulja, domain=2.4:4] {2/(x-2)};
+  \addplot[krivulja, domain=4:6.5] {-1-exp(-(x-4))};
+  \addplot[polna]  coordinates {(-4,3) (-1,-2) (4,1)};
+  \addplot[prazna] coordinates {(-4,-1) (-1,2) (4,-2)};
+\end{axis}
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.52\textwidth}
+  \tabelalimit{-4}{-1}{2}{4}
+\end{minipage}
+
+\vspace{5mm}
+
+% ---- graf b ----
+\textbf{b)}\\
+\begin{minipage}[c]{0.46\textwidth}
+\begin{tikzpicture}
+\begin{axis}[grafstil]
+  \addplot[asimptota, domain=-6.5:-3] {-1};
+  \draw[asimptota] (axis cs:-3,-4.5) -- (axis cs:-3,4.5);
+  \addplot[krivulja, domain=-6.5:-3.41] {-1+1/(x+3)^2};
+  \addplot[krivulja, domain=-1.66:0] {9/(x+3)^2};
+  \addplot[krivulja, domain=0:2] {x+1};
+  \addplot[krivulja, domain=2:6.5] {x-3};
+  \addplot[polna]  coordinates {(0,1) (5,-2)};
+  \addplot[prazna] coordinates {(2,3) (2,-1) (5,2)};
+\end{axis}
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.52\textwidth}
+  \tabelalimit{-3}{0}{2}{5}
+\end{minipage}
+
+\newpage
+
+% ---- graf c ----
+\textbf{c)}\\
+\begin{minipage}[c]{0.46\textwidth}
+\begin{tikzpicture}
+\begin{axis}[grafstil]
+  \draw[asimptota] (axis cs:4,-4.5) -- (axis cs:4,4.5);
+  \addplot[krivulja, domain=-6.5:-5] {2^(x+5)};
+  \addplot[krivulja, domain=-5:-2] {-x-4};
+  \addplot[krivulja, domain=-2:1] {3-(x+1)^2};
+  \addplot[krivulja, domain=1:3.4] {3/(x-4)};
+  \addplot[krivulja, domain=4:6.5] {1-(x-4)^2};
+  \addplot[polna]  coordinates {(-5,1) (-2,2) (4,1)};
+  \addplot[prazna] coordinates {(-2,-2) (1,-1)};
+\end{axis}
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.52\textwidth}
+  \tabelalimit{-5}{-2}{1}{4}
+\end{minipage}
+
+\vspace{5mm}
+
+% ---- graf d ----
+\textbf{d)}\\
+\begin{minipage}[c]{0.46\textwidth}
+\begin{tikzpicture}
+\begin{axis}[grafstil]
+  \addplot[asimptota, domain=-6.5:6.5] {1};
+  \draw[asimptota] (axis cs:-4,-4.5) -- (axis cs:-4,4.5);
+  \draw[asimptota] (axis cs:4,-4.5) -- (axis cs:4,4.5);
+  \addplot[krivulja, domain=-6.5:-4.41] {1-1/(x+4)^2};
+  \addplot[krivulja, domain=-2.87:-1] {2-9/(x+4)^2};
+  \addplot[krivulja, domain=-1:4] {2-x};
+  \addplot[krivulja, domain=4.25:6.5] {1+1/(x-4)};
+  \addplot[polna]  coordinates {(-1,-2) (2,3) (4,-2)};
+  \addplot[prazna] coordinates {(-1,1) (-1,3) (2,0)};
+\end{axis}
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.52\textwidth}
+  \tabelalimit{-4}{-1}{2}{4}
+\end{minipage}
+
+\newpage
+
+% ================= 2. NALOGA =================
+\textbf{2. naloga.} Nariši graf funkcije, podane s tremi predpisi. Na mejah med predpisi označi s polnim oz.\ praznim krogcem, ali točka pripada grafu. Zapiši levo in desno limito v mejnih točkah ter ugotovi, ali ima funkcija tam limito. \tocke{\phantom{00}}
+
+\vspace{3mm}
+\begin{minipage}[t]{0.48\textwidth}
+\textbf{a)}\;
+$f(x)=\begin{cases}
+  x+3, & x<-1\\[1mm]
+  -x+1, & -1\le x<2\\[1mm]
+  2x-5, & x\ge 2
+\end{cases}$\\[2mm]
+\begin{tikzpicture}
+\begin{axis}[mrezastil]
+  \addplot[draw=none] coordinates {(0,0)};
+\end{axis}
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\textwidth}
+\textbf{b)}\;
+$f(x)=\begin{cases}
+  2^{x}, & x\le 0\\[1mm]
+  3-x, & 0<x<3\\[1mm]
+  -1, & x\ge 3
+\end{cases}$\\[2mm]
+\begin{tikzpicture}
+\begin{axis}[mrezastil]
+  \addplot[draw=none] coordinates {(0,0)};
+\end{axis}
+\end{tikzpicture}
+\end{minipage}
+
+\vspace{6mm}
+\begin{minipage}[t]{0.48\textwidth}
+\textbf{c)}\;
+$f(x)=\begin{cases}
+  (x+2)^2-1, & x\le -1\\[1mm]
+  \left(\frac{1}{2}\right)^{x}, & -1<x\le 1\\[1mm]
+  x-2, & x>1
+\end{cases}$\\[2mm]
+\begin{tikzpicture}
+\begin{axis}[mrezastil]
+  \addplot[draw=none] coordinates {(0,0)};
+\end{axis}
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\textwidth}
+\textbf{d)}\;
+$f(x)=\begin{cases}
+  \dfrac{1}{x}, & x<-1\\[2mm]
+  \sqrt{x+1}, & -1\le x<3\\[1mm]
+  2, & x\ge 3
+\end{cases}$\\[2mm]
+\begin{tikzpicture}
+\begin{axis}[mrezastil]
+  \addplot[draw=none] coordinates {(0,0)};
+\end{axis}
+\end{tikzpicture}
+\end{minipage}
+
+\newpage
+
+% ================= 3. NALOGA =================
+\textbf{3. naloga.} Določi parameter $a$ tako, da bo imela funkcija $f$ v točki $x_0$ limito. \tocke{\phantom{00}}
+
+\begin{enumerate}[label=\textbf{\alph*)}, itemsep=40mm, topsep=6mm]
+  \item $f(x)=\begin{cases} ax+1, & x<2\\ x^2-1, & x\ge 2\end{cases}, \qquad x_0=2$
+  \item $f(x)=\begin{cases} 2^{x}+a, & x<1\\ 3x-a, & x>1\end{cases}, \qquad x_0=1$
+  \item $f(x)=\begin{cases} \dfrac{x^2-4}{x-2}, & x<2\\[2mm] ax^2, & x>2\end{cases}, \qquad x_0=2$
+\end{enumerate}
+
+\newpage
+
+% ================= 4. NALOGA =================
+\textbf{4. naloga.} Izračunaj limite. \tocke{\phantom{00}}
+
+\vspace{2mm}
+\textbf{a)} Limite v točki:
+\begin{enumerate}[label=\arabic*.,itemsep=10mm, topsep=4mm]
+  \item $\displaystyle\lim_{x\to 3}\frac{x^2-9}{x-3}$
+  \item $\displaystyle\lim_{x\to 2}\frac{x^2-5x+6}{x^2-4}$
+  \item $\displaystyle\lim_{x\to 1}\frac{x^3-1}{x^2-1}$
+  \item $\displaystyle\lim_{x\to 0}\frac{\sqrt{x+4}-2}{x}$
+  \item $\displaystyle\lim_{x\to -1}\frac{x+1}{\sqrt{x+5}-2}$
+\end{enumerate}
+
+\vspace{5mm}
+\textbf{b)} Limite v neskončnosti:
+\begin{enumerate}[label=\arabic*.,itemsep=10mm, topsep=4mm]
+  \item $\displaystyle\lim_{x\to \infty}\frac{3x^2-2x+1}{2x^2+5}$
+  \item $\displaystyle\lim_{x\to \infty}\frac{4x-1}{x^2+1}$
+  \item $\displaystyle\lim_{x\to \infty}\left(\sqrt{x^2+3x}-x\right)$
+\end{enumerate}
+
+\vspace{5mm}
+\textbf{c)} Neskončne limite (izračunaj levo in desno limito):
+\begin{enumerate}[label=\arabic*.,itemsep=10mm, topsep=4mm]
+  \item $\displaystyle\lim_{x\to 1}\frac{x+2}{x-1}$
+  \item $\displaystyle\lim_{x\to -3}\frac{x-1}{(x+3)^2}$
+  \item $\displaystyle\lim_{x\to \frac{\pi}{2}}\tan^2 x$
+  \item $\displaystyle\lim_{x\to 0}\frac{1}{\tan^2 x}$
+\end{enumerate}
+
+\newpage
+
+% ================= 5. NALOGA =================
+\textbf{5. naloga.} Določi parameter $a$ tako, da bo funkcija $f$ zvezna v točki $x_0$. \tocke{\phantom{00}}
+
+\begin{enumerate}[label=\textbf{\alph*)}, itemsep=14mm, topsep=4mm]
+  \item $f(x)=\begin{cases} x^2+a, & x<1\\ 3x-1, & x\ge 1\end{cases}, \qquad x_0=1$
+  \item $f(x)=\begin{cases} ax-3, & x\le 2\\ x^2-a, & x>2\end{cases}, \qquad x_0=2$
+  \item $f(x)=\begin{cases} \dfrac{x^2-9}{x-3}, & x\ne 3\\[2mm] a, & x=3\end{cases}, \qquad x_0=3$
+  \item $f(x)=\begin{cases} 2^{x}+a, & x<0\\ ax+3, & x\ge 0\end{cases}, \qquad x_0=0$
+  \item $f(x)=\begin{cases} \dfrac{\sqrt{x}-2}{x-4}, & x\ne 4\\[2mm] a, & x=4\end{cases}, \qquad x_0=4$
+\end{enumerate}
+
+\end{document}
